@@ -1,0 +1,72 @@
+.env
+__pycache__/
+*.pyc
+.DS_Store
+
+# temporary runtime files
+tmp/
+cache/
+
+# secrets
+*.key
+*.pem
+
+# Python virtual environment
+.venv/
+
+# Private evaluation files
+evaluation_private/
+
+# Experiment data and logs
+logs/
+executions/
+results/
+trajectories/
+repositories/
+
+# Additional secrets
+.env.*
+*.secret
+*credentials*
+*token*.json
+
+# Backup files
+*.bak
+
+.venv/
+evaluation_private/
+logs/
+executions/
+results/
+trajectories/
+repositories/
+*.bak
+.env.*
+
+# API credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.bak
+
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Large datasets and repositories
+repositories/
+trajectories/
+results/
+cache/
+tmp/
+
+# Runtime files
+*.log
+*.tar
+*.tar.gz
+*.zip

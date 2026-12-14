@@ -1,0 +1,27 @@
+```json
+{
+  "guidance": [
+    {
+      "subject": "File creation and registration",
+      "decision_scope": "All three required files plus Examples/CMakeLists.txt",
+      "requirement_line_ids": [9, 10, 11],
+      "content": "Create Examples/DCFValuation/DCFDemo.cpp, CMakeLists.txt, and README.md. Register the new subdirectory in Examples/CMakeLists.txt with add_subdirectory(DCFValuation) alongside the existing entries.",
+      "evidence_ids": []
+    },
+    {
+      "subject": "DCFDemo.cpp API usage",
+      "decision_scope": "QuantLib headers and function signatures to use",
+      "requirement_line_ids": [16, 17, 18, 19, 22, 23, 24, 25, 28, 29, 30],
+      "content": "Use FlatForward(referenceDate, rate, dayCounter, Continuous), FixedRateCoupon(payDate, nominal, rate, dc, startDate, endDate), SimpleCashFlow for terminal redemption, CashFlows::npv(leg, curve, false, settlementDate, npvDate), CashFlows::duration with Duration::Modified, and CashFlows::convexity; all signatures are confirmed in ql/cashflows/cashflows.hpp.",
+      "evidence_ids": []
+    },
+    {
+      "subject": "CMakeLists.txt dual-mode build",
+      "decision_scope": "In-tree vs standalone installed-library linking",
+      "requirement_line_ids": [33, 34, 35, 38],
+      "content": "Guard with if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR): call find_package(QuantLib CONFIG REQUIRED) and link QuantLib::QuantLib; otherwise link ql_library ${QL_THREAD_LIBRARIES}. Set target_compile_features(DCFDemo PRIVATE cxx_std_17).",
+      "evidence_ids": []
+    }
+  ]
+}
+```

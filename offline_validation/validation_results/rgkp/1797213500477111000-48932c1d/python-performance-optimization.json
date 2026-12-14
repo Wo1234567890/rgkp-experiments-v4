@@ -1,0 +1,160 @@
+{
+  "task_id": "python-performance-optimization",
+  "condition": "rgkp",
+  "commit": "5e14e32f8d43be38cf538cd104531494f508c6d4",
+  "image": "zhangyiiiiii/swe-skills-bench-rust",
+  "image_info": {
+    "id": "sha256:5f29f0a207963760087f3beccdc6cd287d79fb023eaff605c02ae12afa2f44d3",
+    "repo_digests": [
+      "zhangyiiiiii/swe-skills-bench-rust@sha256:5f29f0a207963760087f3beccdc6cd287d79fb023eaff605c02ae12afa2f44d3"
+    ],
+    "architecture": "amd64"
+  },
+  "workspace": "/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/restored_v2/rgkp/python-performance-optimization",
+  "execution_complete": true,
+  "screening_verdict": "UNVERIFIED",
+  "final_verdict": "NOT_ADJUDICATED",
+  "checks": [
+    {
+      "criterion": "required_path:examples/profiling_targets/cpu_bound.py",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "syntax:examples/profiling_targets/cpu_bound.py",
+      "status": "PASS",
+      "detail": "Parser accepted",
+      "kind": "static"
+    },
+    {
+      "criterion": "required_path:examples/profiling_targets/io_bound.py",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "syntax:examples/profiling_targets/io_bound.py",
+      "status": "PASS",
+      "detail": "Parser accepted",
+      "kind": "static"
+    },
+    {
+      "criterion": "required_path:examples/profiling_targets/README.md",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "required_path:scripts/analyze_profile.py",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "syntax:scripts/analyze_profile.py",
+      "status": "PASS",
+      "detail": "Parser accepted",
+      "kind": "static"
+    },
+    {
+      "criterion": "documented_command_1",
+      "status": "PASS",
+      "detail": "Exit 0",
+      "kind": "execution_evidence",
+      "command": {
+        "argv": [
+          "python3",
+          "examples/profiling_targets/cpu_bound.py"
+        ],
+        "cwd": "/work",
+        "exit_code": 0,
+        "stdout": "Starting CPU-bound profiling demo...\nRunning Fibonacci calculations...\n  fibonacci(30) = 832040\n  fibonacci(31) = 1346269\nRunning matrix multiplication...\n  Matrix size: 80x80\nRunning string processing...\n  Processed 103890 characters\nComputing primes...\n  Found 5133 primes\n\nCompleted in 1.03 seconds\n",
+        "stderr": "\n"
+      }
+    },
+    {
+      "criterion": "documented_command_2",
+      "status": "PASS",
+      "detail": "Exit 0",
+      "kind": "execution_evidence",
+      "command": {
+        "argv": [
+          "python3",
+          "examples/profiling_targets/io_bound.py"
+        ],
+        "cwd": "/work",
+        "exit_code": 0,
+        "stdout": "Starting I/O-bound profiling demo...\nRunning file operations...\n  Completed 5 files\nSimulating network requests...\n  3 requests completed\nRunning threaded I/O operations...\n  9 operations from threads\nRunning concurrent read operations...\n  5 reads completed\n\nCompleted in 0.76 seconds\n",
+        "stderr": "\n"
+      }
+    },
+    {
+      "criterion": "remaining_core_requirements",
+      "status": "UNVERIFIED",
+      "detail": "Independently test profile analysis with known speedscope/SVG fixture, CPU/I/O examples and docs.",
+      "kind": "coverage_gap"
+    }
+  ],
+  "evidence": {
+    "tracked_diff_bytes": 0,
+    "untracked_files": 4,
+    "omitted_untracked": [],
+    "truncated": false,
+    "binary_diff_present": false,
+    "ignored_files_not_collected": true,
+    "benchmark_verifier_executed": false,
+    "judge_api_executed": false
+  },
+  "patch_sha256": "e2c1c88811393f5fdb462a58a3acd3e6e6587c69bf402e0105e61ae8dfe5da6e",
+  "no_diff": false,
+  "source_patch_hash_verified": true,
+  "replayed_patch_sha": "e2c1c88811393f5fdb462a58a3acd3e6e6587c69bf402e0105e61ae8dfe5da6e",
+  "patch_byte_identical": true,
+  "patch_content_verified": true,
+  "restored_status": "?? examples/profiling_targets/README.md\n?? examples/profiling_targets/cpu_bound.py\n?? examples/profiling_targets/io_bound.py\n?? scripts/analyze_profile.py\n",
+  "status": "SCREENED",
+  "docker_command": [
+    "docker",
+    "run",
+    "--rm",
+    "--name",
+    "rgkp-offline-3826c1c5ee5c4633",
+    "--pull=never",
+    "--platform",
+    "linux/amd64",
+    "--network",
+    "none",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--read-only",
+    "--pids-limit",
+    "256",
+    "--memory",
+    "4g",
+    "--cpus",
+    "2",
+    "--init",
+    "--user",
+    "502:20",
+    "--tmpfs",
+    "/tmp:rw,exec,nosuid,nodev,size=1g",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/validation_runs/python-performance-optimization-l0v_tslq/work,dst=/work",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation_v1,dst=/validator,readonly",
+    "--workdir",
+    "/work",
+    "--entrypoint",
+    "/bin/sh",
+    "sha256:5f29f0a207963760087f3beccdc6cd287d79fb023eaff605c02ae12afa2f44d3",
+    "-c",
+    "exec env -i PATH=\"$PATH\" HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 python3 -I -B /validator/worker.py \"$1\"",
+    "offline-validation",
+    "python-performance-optimization"
+  ],
+  "container_exit_code": 0,
+  "container_stderr": ""
+}

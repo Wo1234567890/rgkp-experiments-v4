@@ -1,0 +1,48 @@
+{
+  "condition": "rgkp",
+  "tasks": [
+    "analyze-ci",
+    "bash-defensive-patterns",
+    "distributed-tracing",
+    "github-actions-templates",
+    "gitops-workflow",
+    "grafana-dashboards",
+    "istio-traffic-management",
+    "k8s-manifest-generator",
+    "prometheus-configuration",
+    "python-packaging",
+    "python-resilience",
+    "tdd-workflow"
+  ],
+  "full_cohort": false,
+  "profile_sha256": "42d299197fd4167fe0f826c6ba53745d9788368160a56ea4bf9aba760ffb4c37",
+  "worker_sha256": "42f8e75761effd687665466eb4ecccca1c4322900e5106dd0be78a729ede5cdb",
+  "runner_sha256": "56ef8d48ecbd6b6597aaefb0333f9ec7361f58cc4ce4823bcb23188b56c68a6f",
+  "restoration_reference_sha256": "7cc54d37cf8739c7e785234a1191d13c9dfa7f068e66e7171162f0ac5e5c2f60",
+  "images": {
+    "zhangyiiiiii/swe-skills-bench-golang": {
+      "id": "sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966",
+      "repo_digests": [
+        "swe-skills-bench-golang-stable@sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966",
+        "zhangyiiiiii/swe-skills-bench-golang@sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966"
+      ],
+      "architecture": "amd64"
+    },
+    "zhangyiiiiii/swe-skills-bench-python": {
+      "id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+      "repo_digests": [
+        "zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+      ],
+      "architecture": "amd64"
+    }
+  },
+  "resources": {
+    "memory": "4g",
+    "cpus": "2",
+    "workers": 2
+  },
+  "network": "none",
+  "verifier_executed": false,
+  "llm_api_executed": false,
+  "mode": "targeted supplemental evidence, not final task evaluation"
+}

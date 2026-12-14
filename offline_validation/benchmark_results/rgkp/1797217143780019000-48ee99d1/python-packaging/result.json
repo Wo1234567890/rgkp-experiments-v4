@@ -1,0 +1,61 @@
+{
+  "task_id": "python-packaging",
+  "status": "fail",
+  "execution_complete": true,
+  "patch_sha256": "47d1726bb01a3132f320aaa9d72fffd05b7f468c0c2c210089561f1791b901ff",
+  "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+  "commit": "5d3ab595f9e1d564e7c48a2253c96ac38444ae63",
+  "replayed_patch_sha": "47d1726bb01a3132f320aaa9d72fffd05b7f468c0c2c210089561f1791b901ff",
+  "patch_byte_identical": true,
+  "patch_content_verified": true,
+  "restored_status": "?? scripts/demo_packaging.py\n?? tests/test_version_edge_cases.py\n",
+  "verifier_sha256": {
+    "test_python_packaging.py": "a81feadd8ae9c7742b44298317f96d352f7d744bd70cd573752e0d36ff99fba2",
+    "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+  },
+  "evaluation_config": [
+    {
+      "level": "L2",
+      "method": "unit_test",
+      "enabled": true,
+      "params": {
+        "test_command": "python -m pytest /workspace/tests/test_python_packaging.py -v --tb=short",
+        "min_pass_rate": 1.0,
+        "timeout": 300
+      }
+    }
+  ],
+  "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+  "evaluation": {
+    "instance_id": "batch1/python-packaging",
+    "status": "fail",
+    "passed": false,
+    "checks": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_python_packaging.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        },
+        "command": "python -m pytest /workspace/tests/test_python_packaging.py -v --tb=short --junitxml=/tmp/rgkp-5f6b2fe176fe406ea568cfaa22f6ac71.xml",
+        "exit_code": 1,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace\nplugins: anyio-4.12.1\ncollecting ... collected 11 items\n\n../tests/test_python_packaging.py::TestPythonPackaging::test_edge_case_tests_exist PASSED [  9%]\n../tests/test_python_packaging.py::TestPythonPackaging::test_demo_script_exists PASSED [ 18%]\n../tests/test_python_packaging.py::TestPythonPackaging::test_edge_case_tests_compile PASSED [ 27%]\n../tests/test_python_packaging.py::TestPythonPackaging::test_demo_script_compiles PASSED [ 36%]\n../tests/test_python_packaging.py::TestPythonPackaging::test_demo_script_runs PASSED [ 45%]\n../tests/test_python_packaging.py::TestPythonPackaging::test_edge_case_tests_pass FAILED [ 54%]\n../tests/test_python_packaging.py::TestPythonPackaging::test_prerelease_versions_covered PASSED [ 63%]\n../tests/test_python_packaging.py::TestPythonPackaging::test_epoch_version_covered PASSED [ 72%]\n../tests/test_python_packaging.py::TestPythonPackaging::test_local_version_covered PASSED [ 81%]\n../tests/test_python_packaging.py::TestPythonPackaging::test_post_and_dev_versions_covered PASSED [ 90%]\n../tests/test_python_packaging.py::TestPythonPackaging::test_demo_shows_comparison PASSED [100%]\n\n=================================== FAILURES ===================================\n________________ TestPythonPackaging.test_edge_case_tests_pass _________________\n../tests/test_python_packaging.py:85: in test_edge_case_tests_pass\n    assert (\nE   AssertionError: Edge case tests failed:\nE     != '1.1'\nE     E     Left contains one more item: '1.1'\nE     E     \nE     E     Full diff:\nE     E       [\nE     E           '1.0',...\nE     E     \nE     E     ...Full output truncated (3 lines hidden), use '-vv' to show\nE             matching   = ['1.0', '1.1.dev1', '1.1']\nE             self       = <tests.test_version_edge_cases.TestVersionSpecifiers object at 0x7ffffdcaf3b0>\nE             spec_set   = <SpecifierSet('<2.0,>=1.0')>\nE             versions   = ['1.0.dev1', '1.0a1', '1.0b1', '1.0', '1.1.dev1', '1.1', ...]\nE     ____________ TestVersionComparison.test_version_sorting_mixed_types ____________\nE     tests/test_version_edge_cases.py:253: in test_version_sorting_mixed_types\nE         assert [str(v) for v in sorted_versions] == expected\nE     E   AssertionError: assert ['1.0.dev1', ... '1.1', '2.0'] == ['1.0.dev1', ...', '1.1', ...]\nE     E     \nE     E     At index 3 diff: '1.0.post1' != '1.0'\nE     E     Right contains one more item: '2.0'\nE     E     \nE     E     Full diff:\nE     E       [\nE     E           '1.0.dev1',...\nE     E     \nE     E     ...Full output truncated (7 lines hidden), use '-vv' to show\nE             expected   = ['1.0.dev1', '1.0a1', '1.0rc1', '1.0', '1.0.post1', '1.1', ...]\nE             self       = <tests.test_version_edge_cases.TestVersionComparison object at 0x7ffffdcb8da0>\nE             sorted_versions = [<Version('1.0.dev1')>, <Version('1.0a1')>, <Version('1.0rc1')>, <Version('1.0.post1')>, <Version('1.1')>, <Version('2.0')>]\nE             versions   = [<Version('2.0')>, <Version('1.0a1')>, <Version('1.0.dev1')>, <Version('1.0rc1')>, <Version('1.1')>, <Version('1.0.post1')>]\nE             versions_str = ['2.0', '1.0a1', '1.0.dev1', '1.0rc1', '1.1', '1.0.post1']\nE     =========================== short test summary info ============================\nE     FAILED tests/test_version_edge_cases.py::TestVersionEdgeCases::test_invalid_version_raises\nE     FAILED tests/test_version_edge_cases.py::TestVersionSpecifiers::test_specifier_set_filtering\nE     FAILED tests/test_version_edge_cases.py::TestVersionComparison::test_version_sorting_mixed_types\nE     ========================= 3 failed, 26 passed in 0.07s =========================\nE     \nE     \nE   assert 1 == 0\nE    +  where 1 = CompletedProcess(args=['python', '-m', 'pytest', 'tests/test_version_edge_cases.py', '-v', '--tb=short'], returncode=1, stdout='============================= test session starts ==============================\\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python\\ncachedir: .pytest_cache\\nsysconfig platform: linux-x86_64\\nrootdir: /workspace/packaging\\nconfigfile: pyproject.toml\\nplugins: anyio-4.12.1\\ncollecting ... collected 29 items\\n\\ntests/test_version_edge_cases.py::TestVersionEdgeCases::test_prerelease_versions PASSED [  3%]\\ntests/test_version_edge_cases.py::TestVersionEdgeCases::test_prerelease_ordering PASSED [  6%]\\ntests/test_version_edge_cases.py::TestVersionEdgeCases::test_local_version_identifiers PASSED [ 10%]\\ntests/test_version_edge_cases.py::TestVersionEdgeCases::test_local_version_comparison PASSED [ 13%]\\ntests/test_version_edge_cases.py::TestVersionEdgeCases::test_epoch_versions PASSED [ 17%]\\ntests/test_version_edge_cases.py::TestVersionEdgeCases::test_epoch_ordering PASSED [ 20%]\\ntests/test_version_edge_cases.py::TestVersionEdgeCases::test_post_release_versions PASSED [ 24%]\\ntests/test_version_edge_cases.py::TestVersionEdgeCases:...\\nE       [\\nE           \\'1.0.dev1\\',...\\nE     \\nE     ...Full output truncated (7 lines hidden), use \\'-vv\\' to show\\n        expected   = [\\'1.0.dev1\\', \\'1.0a1\\', \\'1.0rc1\\', \\'1.0\\', \\'1.0.post1\\', \\'1.1\\', ...]\\n        self       = <tests.test_version_edge_cases.TestVersionComparison object at 0x7ffffdcb8da0>\\n        sorted_versions = [<Version(\\'1.0.dev1\\')>, <Version(\\'1.0a1\\')>, <Version(\\'1.0rc1\\')>, <Version(\\'1.0.post1\\')>, <Version(\\'1.1\\')>, <Version(\\'2.0\\')>]\\n        versions   = [<Version(\\'2.0\\')>, <Version(\\'1.0a1\\')>, <Version(\\'1.0.dev1\\')>, <Version(\\'1.0rc1\\')>, <Version(\\'1.1\\')>, <Version(\\'1.0.post1\\')>]\\n        versions_str = [\\'2.0\\', \\'1.0a1\\', \\'1.0.dev1\\', \\'1.0rc1\\', \\'1.1\\', \\'1.0.post1\\']\\n=========================== short test summary info ============================\\nFAILED tests/test_version_edge_cases.py::TestVersionEdgeCases::test_invalid_version_raises\\nFAILED tests/test_version_edge_cases.py::TestVersionSpecifiers::test_specifier_set_filtering\\nFAILED tests/test_version_edge_cases.py::TestVersionComparison::test_version_sorting_mixed_types\\n========================= 3 failed, 26 passed in 0.07s =========================\\n', stderr='').returncode\n------ generated xml file: /tmp/rgkp-5f6b2fe176fe406ea568cfaa22f6ac71.xml ------\n=========================== short test summary info ============================\nFAILED ../tests/test_python_packaging.py::TestPythonPackaging::test_edge_case_tests_pass\n========================= 1 failed, 10 passed in 0.99s =========================\n",
+        "stderr": "",
+        "status": "fail",
+        "passed": 10,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0,
+        "pass_rate": 0.9090909090909091,
+        "min_pass_rate": 1.0
+      }
+    ],
+    "verifier_sha256": {
+      "test_python_packaging.py": "a81feadd8ae9c7742b44298317f96d352f7d744bd70cd573752e0d36ff99fba2",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    }
+  },
+  "offline_dependency_suspected": false
+}

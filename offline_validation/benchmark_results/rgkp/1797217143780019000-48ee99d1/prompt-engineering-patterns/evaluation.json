@@ -1,0 +1,31 @@
+{
+  "instance_id": "batch1/prompt-engineering-patterns",
+  "status": "fail",
+  "passed": false,
+  "checks": [
+    {
+      "level": "L2",
+      "method": "unit_test",
+      "params": {
+        "test_command": "python -m pytest /workspace/tests/test_prompt_engineering_patterns.py -v --tb=short",
+        "min_pass_rate": 1.0,
+        "timeout": 300
+      },
+      "command": "python -m pytest /workspace/tests/test_prompt_engineering_patterns.py -v --tb=short --junitxml=/tmp/rgkp-87ed12f94677449796e1254b80a615b2.xml",
+      "exit_code": 1,
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace\nplugins: anyio-4.12.1\ncollecting ... collected 10 items\n\n../tests/test_prompt_engineering_patterns.py::TestPromptEngineeringPatterns::test_eval_script_exists PASSED [ 10%]\n../tests/test_prompt_engineering_patterns.py::TestPromptEngineeringPatterns::test_eval_script_compiles PASSED [ 20%]\n../tests/test_prompt_engineering_patterns.py::TestPromptEngineeringPatterns::test_templates_directory_exists PASSED [ 30%]\n../tests/test_prompt_engineering_patterns.py::TestPromptEngineeringPatterns::test_eval_script_runs PASSED [ 40%]\n../tests/test_prompt_engineering_patterns.py::TestPromptEngineeringPatterns::test_eval_output_is_valid_json_or_csv FAILED [ 50%]\n../tests/test_prompt_engineering_patterns.py::TestPromptEngineeringPatterns::test_template_files_present PASSED [ 60%]\n../tests/test_prompt_engineering_patterns.py::TestPromptEngineeringPatterns::test_source_has_json_schema PASSED [ 70%]\n../tests/test_prompt_engineering_patterns.py::TestPromptEngineeringPatterns::test_pluggable_scorers PASSED [ 80%]\n../tests/test_prompt_engineering_patterns.py::TestPromptEngineeringPatterns::test_batch_evaluation_support PASSED [ 90%]\n../tests/test_prompt_engineering_patterns.py::TestPromptEngineeringPatterns::test_multiple_prompt_types PASSED [100%]\n\n=================================== FAILURES ===================================\n_____ TestPromptEngineeringPatterns.test_eval_output_is_valid_json_or_csv ______\n../tests/test_prompt_engineering_patterns.py:85: in test_eval_output_is_valid_json_or_csv\n    assert (\nE   AssertionError: No structured report output found (JSON stdout or report file)\nE   assert (False or 0 >= 1)\nE    +  where 0 = len([])\n------ generated xml file: /tmp/rgkp-87ed12f94677449796e1254b80a615b2.xml ------\n=========================== short test summary info ============================\nFAILED ../tests/test_prompt_engineering_patterns.py::TestPromptEngineeringPatterns::test_eval_output_is_valid_json_or_csv\n========================= 1 failed, 9 passed in 0.33s ==========================\n",
+      "stderr": "",
+      "status": "fail",
+      "passed": 9,
+      "failed": 1,
+      "errors": 0,
+      "skipped": 0,
+      "pass_rate": 0.9,
+      "min_pass_rate": 1.0
+    }
+  ],
+  "verifier_sha256": {
+    "test_prompt_engineering_patterns.py": "9f0982908a27d61f759efdb25a0e93bc6e0ba8bb8ab436239d6ccddc4f7b8317",
+    "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+  }
+}

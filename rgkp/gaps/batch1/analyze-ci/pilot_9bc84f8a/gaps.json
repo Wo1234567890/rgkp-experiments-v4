@@ -1,0 +1,20 @@
+{
+  "execution_gaps": [],
+  "environment_blockers": [
+    {
+      "description": "The repository's pre-commit hooks require .venv/bin/pre-commit, which is not available in the environment. The agent attempted to create a minimal .venv but could not install pre-commit.",
+      "evidence_lines": [
+        56,
+        57
+      ]
+    },
+    {
+      "description": "pip is not available in the environment's Python installation, preventing package installation.",
+      "evidence_lines": [
+        65,
+        66
+      ]
+    }
+  ],
+  "potential_concerns": []
+}

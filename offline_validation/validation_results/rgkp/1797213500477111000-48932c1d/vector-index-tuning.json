@@ -1,0 +1,120 @@
+{
+  "task_id": "vector-index-tuning",
+  "condition": "rgkp",
+  "commit": "0759009bd7ddf290170c930c70a722badd05aa7d",
+  "image": "zhangyiiiiii/swe-skills-bench-python",
+  "image_info": {
+    "id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+    "repo_digests": [
+      "zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+    ],
+    "architecture": "amd64"
+  },
+  "workspace": "/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/restored_v2/rgkp/vector-index-tuning",
+  "execution_complete": false,
+  "screening_verdict": "UNVERIFIED",
+  "final_verdict": "NOT_ADJUDICATED",
+  "checks": [
+    {
+      "criterion": "required_path:benchs/index_tuning_demo.py",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "syntax:benchs/index_tuning_demo.py",
+      "status": "PASS",
+      "detail": "Parser accepted",
+      "kind": "static"
+    },
+    {
+      "criterion": "required_path:examples/index_tuning",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "documented_command_1",
+      "status": "UNVERIFIED",
+      "detail": "Command failed or unavailable; inspect logs and distinguish infrastructure from implementation",
+      "kind": "execution_evidence",
+      "command": {
+        "argv": [
+          "python3",
+          "benchs/index_tuning_demo.py"
+        ],
+        "cwd": "/work",
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "\nTraceback (most recent call last):\n  File \"/work/benchs/index_tuning_demo.py\", line 11, in <module>\n    import numpy as np\nModuleNotFoundError: No module named 'numpy'\n"
+      }
+    },
+    {
+      "criterion": "remaining_core_requirements",
+      "status": "UNVERIFIED",
+      "detail": "Check recall@10/100 against brute-force neighbors, IVF/HNSW/PQ parameters, latency/memory and report.",
+      "kind": "coverage_gap"
+    }
+  ],
+  "evidence": {
+    "tracked_diff_bytes": 0,
+    "untracked_files": 10,
+    "omitted_untracked": [],
+    "truncated": false,
+    "binary_diff_present": false,
+    "ignored_files_not_collected": true,
+    "benchmark_verifier_executed": false,
+    "judge_api_executed": false
+  },
+  "patch_sha256": "b1e060d7f7e0777147da97d97276c422bd4f226f13db45d1bcc041a4817e4af8",
+  "no_diff": false,
+  "source_patch_hash_verified": false,
+  "replayed_patch_sha": "b1e060d7f7e0777147da97d97276c422bd4f226f13db45d1bcc041a4817e4af8",
+  "patch_byte_identical": true,
+  "patch_content_verified": true,
+  "restored_status": "?? benchs/index_tuning_demo.py\n?? benchs/test_index_tuning_demo.py\n?? examples/index_tuning/QUICKSTART.md\n?? examples/index_tuning/README.md\n?? examples/index_tuning/STRUCTURE.md\n?? examples/index_tuning/__init__.py\n?? examples/index_tuning/custom_benchmark.py\n?? examples/index_tuning/example_flat_vs_ivf.py\n?? examples/index_tuning/example_hnsw_tuning.py\n?? examples/index_tuning/example_pq_compression.py\n",
+  "status": "SCREENED",
+  "docker_command": [
+    "docker",
+    "run",
+    "--rm",
+    "--name",
+    "rgkp-offline-50b4817d270d46f4",
+    "--pull=never",
+    "--platform",
+    "linux/amd64",
+    "--network",
+    "none",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--read-only",
+    "--pids-limit",
+    "256",
+    "--memory",
+    "4g",
+    "--cpus",
+    "2",
+    "--init",
+    "--user",
+    "502:20",
+    "--tmpfs",
+    "/tmp:rw,exec,nosuid,nodev,size=1g",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/validation_runs/vector-index-tuning-1s8b05ox/work,dst=/work",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation_v1,dst=/validator,readonly",
+    "--workdir",
+    "/work",
+    "--entrypoint",
+    "/bin/sh",
+    "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+    "-c",
+    "exec env -i PATH=\"$PATH\" HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 python3 -I -B /validator/worker.py \"$1\"",
+    "offline-validation",
+    "vector-index-tuning"
+  ],
+  "container_exit_code": 0,
+  "container_stderr": ""
+}

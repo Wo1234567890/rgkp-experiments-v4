@@ -1,0 +1,122 @@
+{
+  "task_id": "gitlab-ci-patterns",
+  "condition": "rgkp",
+  "commit": "d91b0b33f4c63b5f4b7307059a9b70d9b82a7b41",
+  "image": "zhangyiiiiii/swe-skills-bench-ruby",
+  "image_info": {
+    "id": "sha256:88ff7d856c0fc5b3cda6218d2ec3d6137524b1da656d7dfaadfad78abe4e1774",
+    "repo_digests": [
+      "zhangyiiiiii/swe-skills-bench-ruby@sha256:88ff7d856c0fc5b3cda6218d2ec3d6137524b1da656d7dfaadfad78abe4e1774"
+    ],
+    "architecture": "amd64"
+  },
+  "workspace": "/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/restored_v2/rgkp/gitlab-ci-patterns",
+  "execution_complete": true,
+  "screening_verdict": "UNVERIFIED",
+  "final_verdict": "NOT_ADJUDICATED",
+  "checks": [
+    {
+      "criterion": "required_path:lib/gitlab/ci/templates/Security/SAST.gitlab-ci.yml",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "syntax:lib/gitlab/ci/templates/Security/SAST.gitlab-ci.yml",
+      "status": "PASS",
+      "detail": "Parser accepted",
+      "kind": "static"
+    },
+    {
+      "criterion": "required_path:lib/gitlab/ci/templates/Security/Dependency-Scanning.gitlab-ci.yml",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "syntax:lib/gitlab/ci/templates/Security/Dependency-Scanning.gitlab-ci.yml",
+      "status": "PASS",
+      "detail": "Parser accepted",
+      "kind": "static"
+    },
+    {
+      "criterion": "required_path:lib/gitlab/ci/templates/Security/Secret-Detection.gitlab-ci.yml",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "syntax:lib/gitlab/ci/templates/Security/Secret-Detection.gitlab-ci.yml",
+      "status": "PASS",
+      "detail": "Parser accepted",
+      "kind": "static"
+    },
+    {
+      "criterion": "remaining_core_requirements",
+      "status": "UNVERIFIED",
+      "detail": "Resolve includes/extends, check effective rules, stages, artifact reports and sensible variables under GitLab CI semantics.",
+      "kind": "coverage_gap"
+    }
+  ],
+  "evidence": {
+    "tracked_diff_bytes": 15273,
+    "untracked_files": 0,
+    "omitted_untracked": [],
+    "truncated": false,
+    "binary_diff_present": false,
+    "ignored_files_not_collected": true,
+    "benchmark_verifier_executed": false,
+    "judge_api_executed": false
+  },
+  "patch_sha256": "564e9482c4df4f0dddd761d24391d2f9165d8ad8bf5cbb6c6ac7dd8b76497d0d",
+  "no_diff": false,
+  "source_patch_hash_verified": true,
+  "replayed_patch_sha": "aee63766140a61cc993afac6bb539658d62f94feba2d5a877b5894512ec35162",
+  "patch_byte_identical": false,
+  "patch_content_verified": true,
+  "restored_status": " M lib/gitlab/ci/templates/Security/Dependency-Scanning.gitlab-ci.yml\n M lib/gitlab/ci/templates/Security/SAST.gitlab-ci.yml\n M lib/gitlab/ci/templates/Security/Secret-Detection.gitlab-ci.yml\n",
+  "status": "SCREENED",
+  "docker_command": [
+    "docker",
+    "run",
+    "--rm",
+    "--name",
+    "rgkp-offline-b77ab994810e4738",
+    "--pull=never",
+    "--platform",
+    "linux/amd64",
+    "--network",
+    "none",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--read-only",
+    "--pids-limit",
+    "256",
+    "--memory",
+    "4g",
+    "--cpus",
+    "2",
+    "--init",
+    "--user",
+    "502:20",
+    "--tmpfs",
+    "/tmp:rw,exec,nosuid,nodev,size=1g",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/validation_runs/gitlab-ci-patterns-fb6tkk2n/work,dst=/work",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation_v1,dst=/validator,readonly",
+    "--workdir",
+    "/work",
+    "--entrypoint",
+    "/bin/sh",
+    "sha256:88ff7d856c0fc5b3cda6218d2ec3d6137524b1da656d7dfaadfad78abe4e1774",
+    "-c",
+    "exec env -i PATH=\"$PATH\" HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 python3 -I -B /validator/worker.py \"$1\"",
+    "offline-validation",
+    "gitlab-ci-patterns"
+  ],
+  "container_exit_code": 0,
+  "container_stderr": ""
+}

@@ -1,0 +1,12 @@
+{
+  "total_tasks": 1,
+  "statuses": {
+    "fail": 1
+  },
+  "verified_pass_fraction_all": 0.0,
+  "pass_fraction_among_adjudicated": 0.0,
+  "unresolved": 0,
+  "offline_dependency_suspected": 0,
+  "additional_llm_api_calls": 0,
+  "note": "Reconstructed artifact evaluation; original verifier thresholds, offline network differs from original bridge. Errors and incomplete executions kept separate; not directly comparable to historical results without protocol matching."
+}

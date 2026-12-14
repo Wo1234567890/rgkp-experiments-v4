@@ -1,0 +1,61 @@
+{
+  "task_id": "fix",
+  "status": "fail",
+  "execution_complete": true,
+  "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+  "commit": "5f292188e9b427a96d3573b29e5677e4cdce58ea",
+  "replayed_patch_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "patch_byte_identical": true,
+  "patch_content_verified": true,
+  "restored_status": "",
+  "verifier_sha256": {
+    "test_fix.py": "fa2157b0c65b1372e56e1323fdb872455ce1ad1695c24590eed78caf7c58d5f3",
+    "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+  },
+  "evaluation_config": [
+    {
+      "level": "L2",
+      "method": "unit_test",
+      "enabled": true,
+      "params": {
+        "test_command": "python -m pytest /workspace/tests/test_fix.py -v --tb=short",
+        "min_pass_rate": 1.0,
+        "timeout": 600
+      }
+    }
+  ],
+  "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+  "evaluation": {
+    "instance_id": "batch1/fix",
+    "status": "fail",
+    "passed": false,
+    "checks": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_fix.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 600
+        },
+        "command": "python -m pytest /workspace/tests/test_fix.py -v --tb=short --junitxml=/tmp/rgkp-5a2f98d302324240860bee680d65497d.xml",
+        "exit_code": 1,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace\nplugins: anyio-4.12.1\ncollecting ... collected 12 items\n\n../tests/test_fix.py::TestFix::test_src_directory_exists PASSED          [  8%]\n../tests/test_fix.py::TestFix::test_package_json_exists PASSED           [ 16%]\n../tests/test_fix.py::TestFix::test_ts_files_exist_in_src PASSED         [ 25%]\n../tests/test_fix.py::TestFix::test_npm_run_lint_exit_code FAILED        [ 33%]\n../tests/test_fix.py::TestFix::test_no_eslint_errors_in_stdout PASSED    [ 41%]\n../tests/test_fix.py::TestFix::test_no_unused_vars_in_src SKIPPED (E...) [ 50%]\n../tests/test_fix.py::TestFix::test_no_explicit_any_in_src SKIPPED (...) [ 58%]\n../tests/test_fix.py::TestFix::test_no_eqeqeq_violations_in_src SKIPPED  [ 66%]\n../tests/test_fix.py::TestFix::test_no_loose_equality_operators FAILED   [ 75%]\n../tests/test_fix.py::TestFix::test_no_new_lint_warnings_introduced PASSED [ 83%]\n../tests/test_fix.py::TestFix::test_test_files_not_modified PASSED       [ 91%]\n../tests/test_fix.py::TestFix::test_existing_tests_still_pass FAILED     [100%]\n\n=================================== FAILURES ===================================\n_____________________ TestFix.test_npm_run_lint_exit_code ______________________\n../tests/test_fix.py:62: in test_npm_run_lint_exit_code\n    assert result.returncode == 0, (\nE   AssertionError: npm run lint failed (rc=127):\nE     stdout=\nE     > word-factory@0.0.0 lint\nE     > eslint .\nE     \nE     \nE     stderr=sh: 1: eslint: not found\nE     \nE   assert 127 == 0\nE    +  where 127 = CompletedProcess(args=['npm', 'run', 'lint'], returncode=127, stdout='\\n> word-factory@0.0.0 lint\\n> eslint .\\n\\n', stderr='sh: 1: eslint: not found\\n').returncode\n___________________ TestFix.test_no_loose_equality_operators ___________________\n../tests/test_fix.py:166: in test_no_loose_equality_operators\n    pytest.fail(\nE   Failed: Loose equality in src/hooks/useGameEngine.ts:251: if (state.currentInput.length !== state.selectedLength) {\n____________________ TestFix.test_existing_tests_still_pass ____________________\n../tests/test_fix.py:221: in test_existing_tests_still_pass\n    assert (\nE   AssertionError: Existing tests failed (rc=127):\nE     sh: 1: vitest: not found\nE     \nE   assert 127 == 0\nE    +  where 127 = CompletedProcess(args=['npm', 'test'], returncode=127, stdout='\\n> word-factory@0.0.0 test\\n> vitest --exclude \"tests/e2e/**\"\\n\\n', stderr='sh: 1: vitest: not found\\n').returncode\n------ generated xml file: /tmp/rgkp-5a2f98d302324240860bee680d65497d.xml ------\n=========================== short test summary info ============================\nFAILED ../tests/test_fix.py::TestFix::test_npm_run_lint_exit_code - Assertion...\nFAILED ../tests/test_fix.py::TestFix::test_no_loose_equality_operators - Fail...\nFAILED ../tests/test_fix.py::TestFix::test_existing_tests_still_pass - Assert...\n============== 3 failed, 6 passed, 3 skipped in 286.03s (0:04:46) ==============\n",
+        "stderr": "",
+        "status": "fail",
+        "passed": 6,
+        "failed": 3,
+        "errors": 0,
+        "skipped": 3,
+        "pass_rate": 0.6666666666666666,
+        "min_pass_rate": 1.0
+      }
+    ],
+    "verifier_sha256": {
+      "test_fix.py": "fa2157b0c65b1372e56e1323fdb872455ce1ad1695c24590eed78caf7c58d5f3",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    }
+  },
+  "offline_dependency_suspected": false
+}

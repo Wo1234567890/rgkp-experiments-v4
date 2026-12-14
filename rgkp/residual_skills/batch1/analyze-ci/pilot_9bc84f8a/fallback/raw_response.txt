@@ -1,0 +1,20 @@
+```json
+{
+  "guidance": [
+    {
+      "subject": "Acceptance verification",
+      "decision_scope": "final verification of CLI command and output",
+      "requirement_line_ids": [37, 38, 39],
+      "content": "Run `python scripts/analyze_ci_failures.py --input sample_pytest_output.log --output report.json` and confirm exit code 0. Then verify report.json contains all three keys: `failed_tests`, `error_type`, and `stack_summary`.",
+      "evidence_ids": []
+    },
+    {
+      "subject": "Sample log file gitignore exception",
+      "decision_scope": "ensure sample_pytest_output.log is tracked despite *.log exclusion",
+      "requirement_line_ids": [9, 29, 30],
+      "content": "Confirm `.gitignore` contains `!/sample_pytest_output.log` after the `*.log` rule so the required sample file is not ignored by git.",
+      "evidence_ids": []
+    }
+  ]
+}
+```

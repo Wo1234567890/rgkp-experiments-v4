@@ -1,0 +1,12 @@
+{
+  "execution_gaps": [],
+  "environment_blockers": [
+    {
+      "description": "Bundle install failed with PermissionError when attempting to write gems to /var/lib/gems/3.2.0/cache/. The agent worked around this by installing to /tmp/github-changelog-generator-bundle.",
+      "evidence_lines": [
+        39
+      ]
+    }
+  ],
+  "potential_concerns": []
+}

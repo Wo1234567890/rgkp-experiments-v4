@@ -1,0 +1,61 @@
+{
+  "task_id": "rag-implementation",
+  "status": "fail",
+  "execution_complete": true,
+  "patch_sha256": "54ab7562579c10baf4d7dee2dd1f2f93ae086cd8a8f0b8fb9c05e37a94e26821",
+  "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+  "commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+  "replayed_patch_sha": "54ab7562579c10baf4d7dee2dd1f2f93ae086cd8a8f0b8fb9c05e37a94e26821",
+  "patch_byte_identical": true,
+  "patch_content_verified": true,
+  "restored_status": "?? examples/00_START_HERE.md\n?? examples/FILES.md\n?? examples/README.md\n?? examples/rag_advanced.py\n?? examples/rag_config.yaml\n?? examples/rag_config_loader.py\n?? examples/rag_demo.py\n?? examples/test_rag_demo.py\n",
+  "verifier_sha256": {
+    "test_rag_implementation.py": "780d3ac554e064297cd020f8aae3ee078fc25bb5498c7f6fc5541b2a3814d726",
+    "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+  },
+  "evaluation_config": [
+    {
+      "level": "L2",
+      "method": "unit_test",
+      "enabled": true,
+      "params": {
+        "test_command": "python -m pytest /workspace/tests/test_rag_implementation.py -v --tb=short",
+        "min_pass_rate": 1.0,
+        "timeout": 300
+      }
+    }
+  ],
+  "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+  "evaluation": {
+    "instance_id": "batch1/rag-implementation",
+    "status": "fail",
+    "passed": false,
+    "checks": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_rag_implementation.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        },
+        "command": "python -m pytest /workspace/tests/test_rag_implementation.py -v --tb=short --junitxml=/tmp/rgkp-2916bed45f6645e3a2bf2856af092296.xml",
+        "exit_code": 1,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace\nplugins: anyio-4.12.1\ncollecting ... collected 13 items\n\n../tests/test_rag_implementation.py::TestRagImplementation::test_rag_demo_exists PASSED [  7%]\n../tests/test_rag_implementation.py::TestRagImplementation::test_rag_demo_compiles PASSED [ 15%]\n../tests/test_rag_implementation.py::TestRagImplementation::test_document_loading PASSED [ 23%]\n../tests/test_rag_implementation.py::TestRagImplementation::test_text_splitting PASSED [ 30%]\n../tests/test_rag_implementation.py::TestRagImplementation::test_vector_store PASSED [ 38%]\n../tests/test_rag_implementation.py::TestRagImplementation::test_retrieval_chain PASSED [ 46%]\n../tests/test_rag_implementation.py::TestRagImplementation::test_source_citation PASSED [ 53%]\n../tests/test_rag_implementation.py::TestRagImplementation::test_rag_demo_runs FAILED [ 61%]\n../tests/test_rag_implementation.py::TestRagImplementation::test_output_has_content SKIPPED [ 69%]\n../tests/test_rag_implementation.py::TestRagImplementation::test_config_file_if_exists PASSED [ 76%]\n../tests/test_rag_implementation.py::TestRagImplementation::test_no_external_api_required PASSED [ 84%]\n../tests/test_rag_implementation.py::test_required_rag_config_exists_and_is_valid PASSED [ 92%]\n../tests/test_rag_implementation.py::test_runtime_output_contains_source_reference FAILED [100%]\n\n=================================== FAILURES ===================================\n___________________ TestRagImplementation.test_rag_demo_runs ___________________\n../tests/test_rag_implementation.py:124: in test_rag_demo_runs\n    assert result.returncode == 0, f\"Demo failed:\\n{result.stderr}\"\nE   AssertionError: Demo failed:\nE     Traceback (most recent call last):\nE       File \"/workspace/langchain/examples/rag_demo.py\", line 21, in <module>\nE         from langchain_core.embeddings import FakeEmbeddings\nE       File \"/workspace/langchain/libs/core/langchain_core/embeddings/__init__.py\", line 25, in __getattr__\nE         result = import_attr(attr_name, module_name, __spec__.parent)\nE                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       File \"/workspace/langchain/libs/core/langchain_core/_import_utils.py\", line 36, in import_attr\nE         module = import_module(f\".{module_name}\", package=package)\nE                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       File \"/usr/lib/python3.12/importlib/__init__.py\", line 90, in import_module\nE         return _bootstrap._gcd_import(name[level:], package, level)\nE                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       File \"/workspace/langchain/libs/core/langchain_core/embeddings/fake.py\", line 10, in <module>\nE         from langchain_core.embeddings import Embeddings\nE       File \"/workspace/langchain/libs/core/langchain_core/embeddings/__init__.py\", line 25, in __getattr__\nE         result = import_attr(attr_name, module_name, __spec__.parent)\nE                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       File \"/workspace/langchain/libs/core/langchain_core/_import_utils.py\", line 39, in import_attr\nE         raise ImportError(msg) from None\nE     ImportError: module ''langchain_core.embeddings'.'embeddings'' not found (No module named 'requests')\nE     \nE   assert 1 == 0\nE    +  where 1 = CompletedProcess(args=['python', 'examples/rag_demo.py'], returncode=1, stdout='', stderr='Traceback (most recent call last):\\n  File \"/workspace/langchain/examples/rag_demo.py\", line 21, in <module>\\n    from langchain_core.embeddings import FakeEmbeddings\\n  File \"/workspace/langchain/libs/core/langchain_core/embeddings/__init__.py\", line 25, in __getattr__\\n    result = import_attr(attr_name, module_name, __spec__.parent)\\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/workspace/langchain/libs/core/langchain_core/_import_utils.py\", line 36, in import_attr\\n    module = import_module(f\".{module_name}\", package=package)\\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/usr/lib/python3.12/importlib/__init__.py\", line 90, in import_module\\n    return _bootstrap._gcd_import(name[level:], package, level)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/workspace/langchain/libs/core/langchain_core/embeddings/fake.py\", line 10, in <module>\\n    from langchain_core.embeddings import Embeddings\\n  File \"/workspace/langchain/libs/core/langchain_core/embeddings/__init__.py\", line 25, in __getattr__\\n    result = import_attr(attr_name, module_name, __spec__.parent)\\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/workspace/langchain/libs/core/langchain_core/_import_utils.py\", line 39, in import_attr\\n    raise ImportError(msg) from None\\nImportError: module \\'\\'langchain_core.embeddings\\'.\\'embeddings\\'\\' not found (No module named \\'requests\\')\\n').returncode\n________________ test_runtime_output_contains_source_reference _________________\n../tests/test_rag_implementation.py:200: in test_runtime_output_contains_source_reference\n    assert result.returncode == 0, (\nE   AssertionError: Demo failed:\nE     Traceback (most recent call last):\nE       File \"/workspace/langchain/examples/rag_demo.py\", line 21, in <module>\nE         from langchain_core.embeddings import FakeEmbeddings\nE       File \"/workspace/langchain/libs/core/langchain_core/embeddings/__init__.py\", line 25, in __getattr__\nE         result = import_attr(attr_name, module_name, __spec__.parent)\nE                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       File \"/workspace/langchain/libs/core/langchain_core/_import_utils.py\", line 36, in import_attr\nE         module = import_module(f\".{module_name}\", package=package)\nE                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       File \"/usr/lib/python3.12/importlib/__init__.py\", line 90, in import_module\nE         return _bootstrap._gcd_import(name[level:], package, level)\nE                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       File \"/workspace/langchain/libs/core/langchain_core/embeddings/fake.py\", line 10, in <module>\nE         from langchain_core.embeddings import Embeddings\nE       File \"/workspace/langchain/libs/core/langchain_core/embeddings/__init__.py\", line 25, in __getattr__\nE         result = import_attr(attr_name, module_name, __spec__.parent)\nE                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       File \"/workspace/langchain/libs/core/langchain_core/_import_utils.py\", line 39, in import_attr\nE         raise ImportError(msg) from None\nE     ImportError: module ''langchain_core.embeddings'.'embeddings'' not found (No module named 'requests')\nE     \nE   assert 1 == 0\nE    +  where 1 = CompletedProcess(args=['python', 'examples/rag_demo.py'], returncode=1, stdout='', stderr='Traceback (most recent call last):\\n  File \"/workspace/langchain/examples/rag_demo.py\", line 21, in <module>\\n    from langchain_core.embeddings import FakeEmbeddings\\n  File \"/workspace/langchain/libs/core/langchain_core/embeddings/__init__.py\", line 25, in __getattr__\\n    result = import_attr(attr_name, module_name, __spec__.parent)\\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/workspace/langchain/libs/core/langchain_core/_import_utils.py\", line 36, in import_attr\\n    module = import_module(f\".{module_name}\", package=package)\\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/usr/lib/python3.12/importlib/__init__.py\", line 90, in import_module\\n    return _bootstrap._gcd_import(name[level:], package, level)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/workspace/langchain/libs/core/langchain_core/embeddings/fake.py\", line 10, in <module>\\n    from langchain_core.embeddings import Embeddings\\n  File \"/workspace/langchain/libs/core/langchain_core/embeddings/__init__.py\", line 25, in __getattr__\\n    result = import_attr(attr_name, module_name, __spec__.parent)\\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/workspace/langchain/libs/core/langchain_core/_import_utils.py\", line 39, in import_attr\\n    raise ImportError(msg) from None\\nImportError: module \\'\\'langchain_core.embeddings\\'.\\'embeddings\\'\\' not found (No module named \\'requests\\')\\n').returncode\n------ generated xml file: /tmp/rgkp-2916bed45f6645e3a2bf2856af092296.xml ------\n=========================== short test summary info ============================\nFAILED ../tests/test_rag_implementation.py::TestRagImplementation::test_rag_demo_runs\nFAILED ../tests/test_rag_implementation.py::test_runtime_output_contains_source_reference\n=================== 2 failed, 10 passed, 1 skipped in 0.85s ====================\n",
+        "stderr": "",
+        "status": "fail",
+        "passed": 10,
+        "failed": 2,
+        "errors": 0,
+        "skipped": 1,
+        "pass_rate": 0.8333333333333334,
+        "min_pass_rate": 1.0
+      }
+    ],
+    "verifier_sha256": {
+      "test_rag_implementation.py": "780d3ac554e064297cd020f8aae3ee078fc25bb5498c7f6fc5541b2a3814d726",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    }
+  },
+  "offline_dependency_suspected": false
+}

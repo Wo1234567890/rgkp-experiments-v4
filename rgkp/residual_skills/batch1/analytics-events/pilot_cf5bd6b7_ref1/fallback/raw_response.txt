@@ -1,0 +1,27 @@
+```json
+{
+  "guidance": [
+    {
+      "subject": "AnalyticsEvent interface and payload types",
+      "decision_scope": "frontend/src/metabase/lib/analytics.ts",
+      "requirement_line_ids": [28, 29, 30, 31, 32, 37, 38, 50],
+      "content": "Export the `AnalyticsEvent` interface with fields `event_name: string`, `payload: Record<string, unknown>`, and `timestamp: number`. Define a named TypeScript type for each event's payload (e.g. `DashboardViewedPayload`, `QuestionSavedPayload`, `FilterAppliedPayload`) using `snake_case` field names exactly as specified.",
+      "evidence_ids": []
+    },
+    {
+      "subject": "Event constructor functions and timestamp generation",
+      "decision_scope": "frontend/src/metabase/lib/analytics.ts",
+      "requirement_line_ids": [17, 20, 23, 42, 43, 44, 45, 46, 51, 52, 53],
+      "content": "Implement one constructor per event returning a typed `AnalyticsEvent`. Set `timestamp` via `Date.now()`. All payload field names must be `snake_case` matching the spec: `dashboard_id`, `view_duration_ms`, `card_count`; `question_id`, `question_type`, `database_id`, `save_duration_ms`; `dashboard_id`, `filter_type`, `filter_value_count`.",
+      "evidence_ids": []
+    },
+    {
+      "subject": "Unit test file location and Jest discovery",
+      "decision_scope": "frontend/test/metabase/lib/analytics.test.ts",
+      "requirement_line_ids": [10, 42, 43, 45],
+      "content": "Place tests at `frontend/test/metabase/lib/analytics.test.ts`. Jest's `testMatch` covers `*.unit.spec.{js,jsx,ts,tsx}`; use the suffix `analytics.unit.spec.ts` instead if `analytics.test.ts` is not matched. Verify each constructor produces correct payload fields and a numeric timestamp.",
+      "evidence_ids": []
+    }
+  ]
+}
+```

@@ -1,0 +1,185 @@
+{
+  "diagnostic_questions": [
+    {
+      "target_id": "G1_KT1",
+      "status": "ready",
+      "question": "When using `api.macros/defendpoint` in Metabase, where is the Malli schema for query/body parameter validation attached?",
+      "options": {
+        "A": "As a metadata map on the `defendpoint` macro call itself using ^:schema",
+        "B": "As a :- annotation directly on the binding vector entry for the parameter map",
+        "C": "As a separate top-level `def` referenced by name inside the function body",
+        "D": "As a pre-condition `:pre` assertion inside the function body after the bindings"
+      },
+      "correct_answer": "B",
+      "reference_explanation": "The evidence shows that in `api.macros/defendpoint` forms, Malli schemas are attached inline using the :- annotation directly on the binding vector entry. For example: `{:keys [archived user_id]} :- [:map [:archived ...] [:user_id ...]]` and `body :- ::NotificationApiInput`. The schema is part of the binding vector, not a separate def or metadata.",
+      "evidence_ids": [
+        "G1_E3",
+        "G1_E4"
+      ],
+      "alternate_questions": [
+        "A developer is writing a new `api.macros/defendpoint` endpoint and needs to add Malli validation to the query parameter map `{:keys [page limit]}`. Based on established patterns in the codebase, how should the schema be attached?",
+        "You are reviewing a pull request that adds Malli schema validation to an `api.macros/defendpoint` handler. The schema for the body parameter `{:keys [card_id channels]}` needs to be declared. Which approach matches the pattern used in the existing codebase?"
+      ],
+      "coverage_reason": "The question tests the entire decision: whether the schema is attached inline as :- on the binding vs. alternatives (separate def, macro metadata, pre-condition). All four options cover distinct approaches, and only the inline :- annotation matches the evidence.",
+      "subject": "defendpoint-schema-binding",
+      "decision_scope": "Whether Malli schema is attached inline as :- on the binding vector rather than as a separate def",
+      "variants": [
+        {
+          "question_id": "G1_KT1_Q1",
+          "question": "When using `api.macros/defendpoint` in Metabase, where is the Malli schema for query/body parameter validation attached?",
+          "options": {
+            "A": "As a metadata map on the `defendpoint` macro call itself using ^:schema",
+            "B": "As a :- annotation directly on the binding vector entry for the parameter map",
+            "C": "As a separate top-level `def` referenced by name inside the function body",
+            "D": "As a pre-condition `:pre` assertion inside the function body after the bindings"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "question_id": "G1_KT1_Q2",
+          "question": "A developer is writing a new `api.macros/defendpoint` endpoint and needs to add Malli validation to the query parameter map `{:keys [page limit]}`. Based on established patterns in the codebase, how should the schema be attached?",
+          "options": {
+            "A": "As a pre-condition `:pre` assertion inside the function body after the bindings",
+            "B": "As a :- annotation directly on the binding vector entry for the parameter map",
+            "C": "As a separate top-level `def` referenced by name inside the function body",
+            "D": "As a metadata map on the `defendpoint` macro call itself using ^:schema"
+          },
+          "correct_answer": "B"
+        },
+        {
+          "question_id": "G1_KT1_Q3",
+          "question": "You are reviewing a pull request that adds Malli schema validation to an `api.macros/defendpoint` handler. The schema for the body parameter `{:keys [card_id channels]}` needs to be declared. Which approach matches the pattern used in the existing codebase?",
+          "options": {
+            "A": "As a :- annotation directly on the binding vector entry for the parameter map",
+            "B": "As a pre-condition `:pre` assertion inside the function body after the bindings",
+            "C": "As a metadata map on the `defendpoint` macro call itself using ^:schema",
+            "D": "As a separate top-level `def` referenced by name inside the function body"
+          },
+          "correct_answer": "A"
+        }
+      ],
+      "question_id": "G1_KT1_Q1"
+    },
+    {
+      "target_id": "G1_KT2",
+      "status": "ready",
+      "question": "When defining a Malli schema for a required positive integer field (such as a card ID or route parameter ID) in a Metabase `api.macros/defendpoint` handler, which schema type from `metabase.util.malli.schema` is used?",
+      "options": {
+        "A": "ms/IntGreaterThanOrEqualToOne",
+        "B": "ms/IntGreaterThanZero",
+        "C": "ms/PositiveInt",
+        "D": "ms/NonNegativeInt"
+      },
+      "correct_answer": "C",
+      "reference_explanation": "Multiple evidence snippets show `ms/PositiveInt` being used for positive integer fields: `[:user_id {:optional true} [:maybe ms/PositiveInt]]`, `[:id ms/PositiveInt]` for a route param, and `[:collection_position {:optional true} [:maybe ms/PositiveInt]]`. This is the established base type from `metabase.util.malli.schema` for positive integer validation.",
+      "evidence_ids": [
+        "G1_E3",
+        "G1_E4",
+        "G1_E8"
+      ],
+      "alternate_questions": [
+        "A developer needs to add a Malli schema for a `card_id` field that must be a positive integer inside a [:map ...] schema in a Metabase API endpoint. Which `metabase.util.malli.schema` type should they use?",
+        "In a Metabase `defendpoint` binding, you need to validate that a route parameter `:id` is a positive integer using the project's existing schema utilities. Which type from `metabase.util.malli.schema` appears in the codebase for this purpose?"
+      ],
+      "coverage_reason": "The question tests the complete decision: which specific symbol from metabase.util.malli.schema represents a positive integer. All four options are plausible schema names for the same concept, and only ms/PositiveInt is supported by the evidence.",
+      "subject": "ms/PositiveInt",
+      "decision_scope": "Which schema type from metabase.util.malli.schema represents a required positive integer",
+      "variants": [
+        {
+          "question_id": "G1_KT2_Q1",
+          "question": "When defining a Malli schema for a required positive integer field (such as a card ID or route parameter ID) in a Metabase `api.macros/defendpoint` handler, which schema type from `metabase.util.malli.schema` is used?",
+          "options": {
+            "A": "ms/IntGreaterThanOrEqualToOne",
+            "B": "ms/IntGreaterThanZero",
+            "C": "ms/PositiveInt",
+            "D": "ms/NonNegativeInt"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": "G1_KT2_Q2",
+          "question": "A developer needs to add a Malli schema for a `card_id` field that must be a positive integer inside a [:map ...] schema in a Metabase API endpoint. Which `metabase.util.malli.schema` type should they use?",
+          "options": {
+            "A": "ms/NonNegativeInt",
+            "B": "ms/IntGreaterThanOrEqualToOne",
+            "C": "ms/IntGreaterThanZero",
+            "D": "ms/PositiveInt"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": "G1_KT2_Q3",
+          "question": "In a Metabase `defendpoint` binding, you need to validate that a route parameter `:id` is a positive integer using the project's existing schema utilities. Which type from `metabase.util.malli.schema` appears in the codebase for this purpose?",
+          "options": {
+            "A": "ms/NonNegativeInt",
+            "B": "ms/IntGreaterThanZero",
+            "C": "ms/PositiveInt",
+            "D": "ms/IntGreaterThanOrEqualToOne"
+          },
+          "correct_answer": "C"
+        }
+      ],
+      "question_id": "G1_KT2_Q1"
+    },
+    {
+      "target_id": "G1_KT3",
+      "status": "ready",
+      "question": "In Metabase's alert API, when converting a notification to the alert API response format, which mapping is used for the `alert_condition` field?",
+      "options": {
+        "A": "send_condition :has_result → \"rows\"; send_condition :goal_above → \"goal\"",
+        "B": "send_condition :row_count → \"rows\"; send_condition :goal_met → \"goal\"",
+        "C": "send_condition :has_result → \"goal\"; send_condition :goal_above → \"rows\"",
+        "D": "send_condition :has_rows → \"rows\"; send_condition :goal_above → \"goal\""
+      },
+      "correct_answer": "A",
+      "reference_explanation": "The evidence in `src/metabase/pulse/api/alert.clj` lines 30-31 shows: `:alert_condition (if (-> notification-card :send_condition (= :has_result)) \"rows\" \"goal\")` and `:alert_above_goal (if (-> notification-card :send_condition (= :goal_above)) true nil)`. This confirms that `:has_result` maps to \"rows\" and `:goal_above` maps to \"goal\".",
+      "evidence_ids": [
+        "G1_E2",
+        "G1_E8"
+      ],
+      "alternate_questions": [
+        "A developer is implementing logic to translate a notification model's `send_condition` field into the alert API's `alert_condition` string. Based on the existing codebase, which translation is correct?",
+        "When serializing an alert notification into the REST API response shape, the code needs to convert internal `send_condition` keyword values to `alert_condition` strings. Which pairing correctly reflects the implemented mapping?"
+      ],
+      "coverage_reason": "The question tests the complete two-value mapping for alert_condition (both \"rows\" and \"goal\" and their corresponding send_condition keywords). The distractors use plausible but incorrect keyword names or reversed mappings, ensuring the entire decision rule is tested rather than just one half.",
+      "subject": "alert_condition-mapping",
+      "decision_scope": "What the two valid alert_condition string values are and how they map to model fields",
+      "variants": [
+        {
+          "question_id": "G1_KT3_Q1",
+          "question": "In Metabase's alert API, when converting a notification to the alert API response format, which mapping is used for the `alert_condition` field?",
+          "options": {
+            "A": "send_condition :has_result → \"rows\"; send_condition :goal_above → \"goal\"",
+            "B": "send_condition :row_count → \"rows\"; send_condition :goal_met → \"goal\"",
+            "C": "send_condition :has_result → \"goal\"; send_condition :goal_above → \"rows\"",
+            "D": "send_condition :has_rows → \"rows\"; send_condition :goal_above → \"goal\""
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": "G1_KT3_Q2",
+          "question": "A developer is implementing logic to translate a notification model's `send_condition` field into the alert API's `alert_condition` string. Based on the existing codebase, which translation is correct?",
+          "options": {
+            "A": "send_condition :has_result → \"rows\"; send_condition :goal_above → \"goal\"",
+            "B": "send_condition :row_count → \"rows\"; send_condition :goal_met → \"goal\"",
+            "C": "send_condition :has_rows → \"rows\"; send_condition :goal_above → \"goal\"",
+            "D": "send_condition :has_result → \"goal\"; send_condition :goal_above → \"rows\""
+          },
+          "correct_answer": "A"
+        },
+        {
+          "question_id": "G1_KT3_Q3",
+          "question": "When serializing an alert notification into the REST API response shape, the code needs to convert internal `send_condition` keyword values to `alert_condition` strings. Which pairing correctly reflects the implemented mapping?",
+          "options": {
+            "A": "send_condition :has_result → \"goal\"; send_condition :goal_above → \"rows\"",
+            "B": "send_condition :has_rows → \"rows\"; send_condition :goal_above → \"goal\"",
+            "C": "send_condition :has_result → \"rows\"; send_condition :goal_above → \"goal\"",
+            "D": "send_condition :row_count → \"rows\"; send_condition :goal_met → \"goal\""
+          },
+          "correct_answer": "C"
+        }
+      ],
+      "question_id": "G1_KT3_Q1"
+    }
+  ]
+}

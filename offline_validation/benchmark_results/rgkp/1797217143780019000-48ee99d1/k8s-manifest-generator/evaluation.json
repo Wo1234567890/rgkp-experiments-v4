@@ -1,0 +1,45 @@
+{
+  "instance_id": "batch1/k8s-manifest-generator",
+  "status": "fail",
+  "passed": false,
+  "checks": [
+    {
+      "level": "L1",
+      "method": "build_check",
+      "params": {
+        "build_command": "go build ./...",
+        "expected_exit_code": 0,
+        "timeout": 300
+      },
+      "command": "go build ./...",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "go: downloading go1.25.0 (linux/amd64)\ngo: download go1.25.0: golang.org/toolchain@v0.0.1-go1.25.0.linux-amd64: Get \"https://proxy.golang.org/golang.org/toolchain/@v/v0.0.1-go1.25.0.linux-amd64.zip\": dial tcp: lookup proxy.golang.org on 192.168.65.7:53: dial udp 192.168.65.7:53: connect: network is unreachable\n",
+      "status": "fail"
+    },
+    {
+      "level": "L2",
+      "method": "unit_test",
+      "params": {
+        "test_command": "python -m pytest /workspace/tests/test_k8s_manifest_generator.py -v --tb=short",
+        "min_pass_rate": 1.0,
+        "timeout": 60
+      },
+      "command": "python -m pytest /workspace/tests/test_k8s_manifest_generator.py -v --tb=short --junitxml=/tmp/rgkp-4d7a431fdf1c439f96d838e96c654983.xml",
+      "exit_code": 0,
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace\nplugins: anyio-4.12.1\ncollecting ... collected 14 items\n\n../tests/test_k8s_manifest_generator.py::TestK8sManifestGenerator::test_base_kustomization_exists PASSED [  7%]\n../tests/test_k8s_manifest_generator.py::TestK8sManifestGenerator::test_base_deployment_exists PASSED [ 14%]\n../tests/test_k8s_manifest_generator.py::TestK8sManifestGenerator::test_overlay_kustomization_exists[dev] PASSED [ 21%]\n../tests/test_k8s_manifest_generator.py::TestK8sManifestGenerator::test_overlay_kustomization_exists[staging] PASSED [ 28%]\n../tests/test_k8s_manifest_generator.py::TestK8sManifestGenerator::test_overlay_kustomization_exists[production] PASSED [ 35%]\n../tests/test_k8s_manifest_generator.py::TestK8sManifestGenerator::test_base_kustomization_has_resources PASSED [ 42%]\n../tests/test_k8s_manifest_generator.py::TestK8sManifestGenerator::test_overlay_references_base[dev] PASSED [ 50%]\n../tests/test_k8s_manifest_generator.py::TestK8sManifestGenerator::test_overlay_references_base[staging] PASSED [ 57%]\n../tests/test_k8s_manifest_generator.py::TestK8sManifestGenerator::test_overlay_references_base[production] PASSED [ 64%]\n../tests/test_k8s_manifest_generator.py::TestK8sManifestGenerator::test_kustomize_build_succeeds[dev] PASSED [ 71%]\n../tests/test_k8s_manifest_generator.py::TestK8sManifestGenerator::test_kustomize_build_succeeds[staging] PASSED [ 78%]\n../tests/test_k8s_manifest_generator.py::TestK8sManifestGenerator::test_kustomize_build_succeeds[production] PASSED [ 85%]\n../tests/test_k8s_manifest_generator.py::TestK8sManifestGenerator::test_production_has_higher_replicas PASSED [ 92%]\n../tests/test_k8s_manifest_generator.py::TestK8sManifestGenerator::test_namespace_differs_between_envs PASSED [100%]\n\n------ generated xml file: /tmp/rgkp-4d7a431fdf1c439f96d838e96c654983.xml ------\n============================== 14 passed in 0.53s ==============================\n",
+      "stderr": "",
+      "status": "pass",
+      "passed": 14,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "pass_rate": 1.0,
+      "min_pass_rate": 1.0
+    }
+  ],
+  "verifier_sha256": {
+    "test_k8s_manifest_generator.py": "079a4bbdb9d4bd0bc863bf6eb207fa8c16f227035a1d9d39b4d461508060a29c",
+    "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+  }
+}

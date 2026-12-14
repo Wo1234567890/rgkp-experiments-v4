@@ -1,0 +1,75 @@
+{
+  "input": {
+    "question": "In the Metabase codebase, what is the Malli schema definition for `AlertConditions` as defined in `metabase.pulse.models.pulse`, which is used to validate the `alert_condition` field?",
+    "options": {
+      "A": "`ms/NonBlankString`",
+      "B": "`[:or :string :keyword]`",
+      "C": "`[:enum \"rows\" \"goal\"]`",
+      "D": "`[:enum \"rows\" \"goal\" \"progress\"]`"
+    }
+  },
+  "model": "gpt-6.1-terra",
+  "provider": "openai",
+  "reasoning_effort": "medium",
+  "raw_response": "C",
+  "answer": "C",
+  "valid": true,
+  "stop_reason": "end_turn",
+  "response_status": "completed",
+  "wall_time_sec": 5.172643249970861,
+  "usage": {
+    "input_tokens": 151,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 163,
+    "output_tokens_details": {
+      "reasoning_tokens": 156
+    },
+    "total_tokens": 314
+  },
+  "attempt_count": 1,
+  "attempts": [
+    {
+      "input": {
+        "question": "In the Metabase codebase, what is the Malli schema definition for `AlertConditions` as defined in `metabase.pulse.models.pulse`, which is used to validate the `alert_condition` field?",
+        "options": {
+          "A": "`ms/NonBlankString`",
+          "B": "`[:or :string :keyword]`",
+          "C": "`[:enum \"rows\" \"goal\"]`",
+          "D": "`[:enum \"rows\" \"goal\" \"progress\"]`"
+        }
+      },
+      "model": "gpt-6.1-terra",
+      "provider": "openai",
+      "reasoning_effort": "medium",
+      "raw_response": "C",
+      "answer": "C",
+      "valid": true,
+      "stop_reason": "end_turn",
+      "response_status": "completed",
+      "wall_time_sec": 5.172643249970861,
+      "usage": {
+        "input_tokens": 151,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          }
+        },
+        "output_tokens": 163,
+        "output_tokens_details": {
+          "reasoning_tokens": 156
+        },
+        "total_tokens": 314
+      }
+    }
+  ]
+}

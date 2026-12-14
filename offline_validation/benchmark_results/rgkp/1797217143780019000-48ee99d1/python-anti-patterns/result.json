@@ -1,0 +1,61 @@
+{
+  "task_id": "python-anti-patterns",
+  "status": "pass",
+  "execution_complete": true,
+  "patch_sha256": "3890a521ec89d95bb0ee16414dafa18ee83a43f01a4720099d4b1d46b89533ea",
+  "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+  "commit": "207651ee6055aabd0d9cdeac2e00140cdc208d44",
+  "replayed_patch_sha": "3890a521ec89d95bb0ee16414dafa18ee83a43f01a4720099d4b1d46b89533ea",
+  "patch_byte_identical": true,
+  "patch_content_verified": true,
+  "restored_status": " M boltons/iterutils.py\n M boltons/strutils.py\n",
+  "verifier_sha256": {
+    "test_python_anti_patterns.py": "b09a0ce0b57b6ca5642bfeb62245bbbb8b81f17d273847138635f0d805234237",
+    "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+  },
+  "evaluation_config": [
+    {
+      "level": "L2",
+      "method": "unit_test",
+      "enabled": true,
+      "params": {
+        "test_command": "python -m pytest /workspace/tests/test_python_anti_patterns.py -v --tb=short",
+        "min_pass_rate": 1.0,
+        "timeout": 300
+      }
+    }
+  ],
+  "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+  "evaluation": {
+    "instance_id": "batch1/python-anti-patterns",
+    "status": "pass",
+    "passed": true,
+    "checks": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_python_anti_patterns.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        },
+        "command": "python -m pytest /workspace/tests/test_python_anti_patterns.py -v --tb=short --junitxml=/tmp/rgkp-0d928f28a0684cf2b172f1f5b84e3b53.xml",
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace\nplugins: anyio-4.12.1\ncollecting ... collected 10 items\n\n../tests/test_python_anti_patterns.py::TestPythonAntiPatterns::test_iterutils_exists PASSED [ 10%]\n../tests/test_python_anti_patterns.py::TestPythonAntiPatterns::test_strutils_exists PASSED [ 20%]\n../tests/test_python_anti_patterns.py::TestPythonAntiPatterns::test_iterutils_compiles PASSED [ 30%]\n../tests/test_python_anti_patterns.py::TestPythonAntiPatterns::test_strutils_compiles PASSED [ 40%]\n../tests/test_python_anti_patterns.py::TestPythonAntiPatterns::test_iterutils_uses_fstrings PASSED [ 50%]\n../tests/test_python_anti_patterns.py::TestPythonAntiPatterns::test_strutils_uses_fstrings PASSED [ 60%]\n../tests/test_python_anti_patterns.py::TestPythonAntiPatterns::test_no_type_eq_checks_iterutils PASSED [ 70%]\n../tests/test_python_anti_patterns.py::TestPythonAntiPatterns::test_no_type_eq_checks_strutils PASSED [ 80%]\n../tests/test_python_anti_patterns.py::TestPythonAntiPatterns::test_no_bare_except_strutils PASSED [ 90%]\n../tests/test_python_anti_patterns.py::TestPythonAntiPatterns::test_existing_tests_pass PASSED [100%]\n\n------ generated xml file: /tmp/rgkp-0d928f28a0684cf2b172f1f5b84e3b53.xml ------\n============================== 10 passed in 2.55s ==============================\n",
+        "stderr": "",
+        "status": "pass",
+        "passed": 10,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "pass_rate": 1.0,
+        "min_pass_rate": 1.0
+      }
+    ],
+    "verifier_sha256": {
+      "test_python_anti_patterns.py": "b09a0ce0b57b6ca5642bfeb62245bbbb8b81f17d273847138635f0d805234237",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    }
+  },
+  "offline_dependency_suspected": false
+}

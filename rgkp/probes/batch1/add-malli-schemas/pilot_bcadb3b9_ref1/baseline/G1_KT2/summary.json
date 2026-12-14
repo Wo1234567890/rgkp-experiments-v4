@@ -1,0 +1,55 @@
+{
+  "target_id": "G1_KT2",
+  "question_id": "G1_KT2_Q1",
+  "reference_answer": "C",
+  "variant_questions": [
+    {
+      "question_id": "G1_KT2_Q1",
+      "question": "When defining a Malli schema for a required positive integer field (such as a card ID or route parameter ID) in a Metabase `api.macros/defendpoint` handler, which schema type from `metabase.util.malli.schema` is used?",
+      "options": {
+        "A": "ms/IntGreaterThanOrEqualToOne",
+        "B": "ms/IntGreaterThanZero",
+        "C": "ms/PositiveInt",
+        "D": "ms/NonNegativeInt"
+      },
+      "correct_answer": "C"
+    },
+    {
+      "question_id": "G1_KT2_Q2",
+      "question": "A developer needs to add a Malli schema for a `card_id` field that must be a positive integer inside a [:map ...] schema in a Metabase API endpoint. Which `metabase.util.malli.schema` type should they use?",
+      "options": {
+        "A": "ms/NonNegativeInt",
+        "B": "ms/IntGreaterThanOrEqualToOne",
+        "C": "ms/IntGreaterThanZero",
+        "D": "ms/PositiveInt"
+      },
+      "correct_answer": "D"
+    },
+    {
+      "question_id": "G1_KT2_Q3",
+      "question": "In a Metabase `defendpoint` binding, you need to validate that a route parameter `:id` is a positive integer using the project's existing schema utilities. Which type from `metabase.util.malli.schema` appears in the codebase for this purpose?",
+      "options": {
+        "A": "ms/NonNegativeInt",
+        "B": "ms/IntGreaterThanZero",
+        "C": "ms/PositiveInt",
+        "D": "ms/IntGreaterThanOrEqualToOne"
+      },
+      "correct_answer": "C"
+    }
+  ],
+  "reference_answers": [
+    "C",
+    "D",
+    "C"
+  ],
+  "answers": [
+    "B",
+    "D",
+    "C"
+  ],
+  "repetitions": 3,
+  "valid_count": 3,
+  "correct_count": 2,
+  "baseline_state": 1,
+  "status": "completed"
+}

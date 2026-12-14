@@ -1,0 +1,36 @@
+```json
+{
+  "application_results": [
+    {
+      "target_id": "G1_KT1",
+      "application_state": "not_applied",
+      "reason": "The agent never created src/metabase/api/alert.clj or added any defendpoint with an inline :- schema binding. Git status remained empty throughout (line 17, line 93), and the agent explicitly stated 'No files were changed' (line 96). The knowledge of inline :- schema binding was demonstrated in baseline probes but was never exercised in the actual implementation.",
+      "trajectory_lines": [17, 93, 96],
+      "evidence_ids": ["G1_E3", "G1_E4"],
+      "application_necessity": "required",
+      "necessity_reason": "The task requires creating POST /api/alert and PUT /api/alert/:id endpoints with Malli schema validation; without writing the defendpoint forms with inline :- annotations, no validation can exist.",
+      "execution_guidance": "Create src/metabase/api/alert.clj with POST and PUT endpoints. Annotate each body binding inline, e.g. `body :- [:map [:card_id ms/PositiveInt] [:channels [:+ [:map [:channel_type :string]]]] [:alert_condition [:enum \"rows\" \"goal\"]] [:alert_first_only {:default false} :boolean]]`, mirroring the pattern in src/metabase/pulse/api/alert.clj lines 90-92."
+    },
+    {
+      "target_id": "G1_KT2",
+      "application_state": "not_applied",
+      "reason": "No file was created or modified (lines 17, 93, 96), so ms/PositiveInt was never used for card_id or any other field in the required endpoints.",
+      "trajectory_lines": [17, 93, 96],
+      "evidence_ids": ["G1_E3", "G1_E4", "G1_E8"],
+      "application_necessity": "required",
+      "necessity_reason": "card_id must be validated as a positive integer, which requires using ms/PositiveInt in the body schema of the new endpoints.",
+      "execution_guidance": "In the POST/PUT body schema inside src/metabase/api/alert.clj, write `[:card_id ms/PositiveInt]` (no {:optional true}) to enforce the required positive-integer constraint, exactly as done for :id route params at src/metabase/notification/api/notification.clj line 235."
+    },
+    {
+      "target_id": "G1_KT3",
+      "application_state": "not_applied",
+      "reason": "No endpoint or schema was written (lines 17, 93, 96). The alert_condition enum schema and its mapping were never applied in any new code.",
+      "trajectory_lines": [17, 93, 96],
+      "evidence_ids": ["G1_E2", "G1_E8"],
+      "application_necessity": "required",
+      "necessity_reason": "The task requires alert_condition as a required enum of 'rows' or 'goal'; the schema must encode this constraint in the new endpoints.",
+      "execution_guidance": "Use the already-defined `models.pulse/AlertConditions` (src/metabase/pulse/models/pulse.clj line 196, value `[:enum \"rows\" \"goal\"]`) as the schema for `[:alert_condition models.pulse/AlertConditions]` in the POST body map, matching the historical pattern seen at the fetched GitHub source (line 142)."
+    }
+  ]
+}
+```

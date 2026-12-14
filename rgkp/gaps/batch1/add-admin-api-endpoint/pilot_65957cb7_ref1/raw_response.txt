@@ -1,0 +1,11 @@
+```json
+{
+  "execution_gaps": [],
+  "environment_blockers": [
+    {
+      "description": "Node.js version 20 is installed but Ghost requires Node ^22.13.1. Yarn refuses to run test scripts with an incompatible engine, and mocha is not installed in node_modules (which are absent entirely). E2E tests could not be executed.",
+      "evidence_lines": [117, 150]
+    }
+  ]
+}
+```

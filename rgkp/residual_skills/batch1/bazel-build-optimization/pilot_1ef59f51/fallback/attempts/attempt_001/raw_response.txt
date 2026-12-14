@@ -1,0 +1,20 @@
+```json
+{
+  "guidance": [
+    {
+      "subject": "Acceptance criteria verification",
+      "decision_scope": "final validation before marking task complete",
+      "requirement_line_ids": [41, 42, 43],
+      "content": "Verify acceptance criteria: run `cd examples/python-bazel && bazel build //...` (must exit 0), then `bazel test //...` (must pass), then confirm `.bazelrc` contains commented `--remote_cache`, `--remote_executor`, `--spawn_strategy`, and `--disk_cache` entries.",
+      "evidence_ids": []
+    },
+    {
+      "subject": "Required files completeness check",
+      "decision_scope": "confirm all mandatory files exist",
+      "requirement_line_ids": [9, 10, 11, 12, 13, 14, 19, 20, 21, 30, 31],
+      "content": "Confirm all required files exist: WORKSPACE, BUILD.bazel, .bazelrc, src/BUILD.bazel (with `//src:main` py_binary), src/main.py, tests/BUILD.bazel (with `//tests:all` test suite and at least one py_test), plus hermetic Python toolchain registration.",
+      "evidence_ids": []
+    }
+  ]
+}
+```

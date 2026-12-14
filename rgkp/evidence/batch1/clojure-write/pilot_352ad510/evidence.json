@@ -1,0 +1,24 @@
+{
+  "instance_id": "batch1/clojure-write",
+  "repository_url": "https://github.com/metabase/metabase",
+  "repository_commit": "d8bb291939a60c44d8ba6eb7bb132a5e0f271cf1",
+  "gap_evidence": [
+    {
+      "gap_id": "G1",
+      "evidence": [
+        {
+          "evidence_id": "G1_E1",
+          "file_path": "resources/metabot/prompts/system/transform-codegen.selmer",
+          "start_line": 98,
+          "end_line": 114,
+          "retrieval_score": 10.099,
+          "matched_cues": [
+            "currency conversion"
+          ],
+          "content": "98: 3. Build fact table with grain definition\n99: 4. Add calculated metrics and KPIs\n100: 5. Implement data quality assertions\n101: \n102: Example 2:\n103: \n104: 1. Define complete date range for time-series\n105: 2. Create monthly revenue allocation logic\n106: 3. Add currency conversion logic\n107: 4. Build period-over-period comparisons\n108: 5. Create executive dashboard metrics\n109: \n110: Example 3:\n111: \n112: 1. Parse semi-structured JSON into columns\n113: 2. Deduplicate records using row_number()\n114: 3. Create snapshot table for history tracking",
+          "line_truncated": false
+        }
+      ]
+    }
+  ]
+}

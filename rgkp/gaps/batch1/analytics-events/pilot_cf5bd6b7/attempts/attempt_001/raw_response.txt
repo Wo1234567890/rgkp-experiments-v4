@@ -1,0 +1,67 @@
+```json
+{
+  "execution_gaps": [
+    {
+      "gap_id": "G1",
+      "local_state": "The task specifies the test file path as `frontend/test/metabase/lib/analytics.test.ts`.",
+      "agent_action": "The agent created the file at `frontend/test/metabase/lib/analytics.test.ts` (confirmed in git status at line 35 as untracked `?? frontend/test/metabase/lib/analytics.test.ts`), but all existing test files in that directory use the naming pattern `*.unit.spec.ts` (e.g., `browser.unit.spec.ts`, `dom.unit.spec.js`). The Jest config at line 26 matches `**/*.unit.spec.{js,jsx,ts,tsx}`. The file `analytics.test.ts` does not match the Jest testMatch pattern and would not be discovered or executed by Jest.",
+      "observed_problem": "The created test file `analytics.test.ts` will not be discovered by Jest because the testMatch patterns only cover `*.unit.spec.*` files, not `*.test.ts` files. The task required a working test file, but the agent also modified jest.config.js (line 35 shows +1 line) without ensuring the test file name matches the discovery pattern.",
+      "trajectory_evidence": [
+        {
+          "line": 35,
+          "description": "git diff shows analytics.test.ts is untracked (??) rather than staged, and jest.config.js has only 1 line added — the test file uses `.test.ts` suffix which does not match the testMatch pattern `**/*.unit.spec.{js,jsx,ts,tsx}`"
+        },
+        {
+          "line": 26,
+          "description": "jest.config.js testMatch is `<rootDir>/**/*.unit.spec.js` and `<rootDir>/**/*.unit.spec.{js,jsx,ts,tsx}` — `.test.ts` files are not matched"
+        },
+        {
+          "line": 20,
+          "description": "Existing test files in frontend/test/metabase/lib all follow *.unit.spec.* naming: browser.unit.spec.ts, dom.unit.spec.js, etc."
+        }
+      ],
+      "retrieval_cues": {
+        "file_paths": [
+          "frontend/test/metabase/lib/analytics.test.ts",
+          "jest.config.js"
+        ],
+        "file_names": [
+          "analytics.test.ts",
+          "analytics.unit.spec.ts"
+        ],
+        "functions_or_classes": [],
+        "modules_or_packages": [],
+        "commands": [
+          "jest --maxWorkers=4"
+        ],
+        "error_messages": [],
+        "tests": [
+          "frontend/test/metabase/lib/analytics.test.ts"
+        ],
+        "configuration_terms": [
+          "testMatch",
+          "unit.spec"
+        ],
+        "other_keywords": [
+          "test file naming convention",
+          "jest discovery"
+        ]
+      },
+      "affected_requirement": "frontend/test/metabase/lib/analytics.test.ts - Unit tests",
+      "necessity_reason": "The task explicitly names the test file as `analytics.test.ts`. However, Jest's testMatch only discovers `*.unit.spec.*` files. The agent created the file with a suffix that Jest cannot discover, meaning the unit tests would never run as part of the test suite.",
+      "gap_type": "incorrect_implementation",
+      "necessity": "required"
+    }
+  ],
+  "environment_blockers": [
+    {
+      "description": "Frontend Node.js dependencies (node_modules) are not installed in the workspace, making Jest and full type-checking unavailable.",
+      "evidence_lines": [28, 36]
+    },
+    {
+      "description": "bun is not installed in the environment, preventing use of the project's standard package manager.",
+      "evidence_lines": [28]
+    }
+  ]
+}
+```

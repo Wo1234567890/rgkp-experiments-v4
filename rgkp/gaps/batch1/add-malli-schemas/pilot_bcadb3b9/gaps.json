@@ -1,0 +1,67 @@
+{
+  "execution_gaps": [
+    {
+      "gap_id": "G1",
+      "local_state": "The agent confirmed that `src/metabase/pulse/api/alert.clj` exists but contains only GET and DELETE endpoints; no POST or PUT endpoints are present.",
+      "agent_action": "The agent explored the codebase, examined historical versions of the file, and concluded the write endpoints were removed, then stopped without creating them or the required test file.",
+      "observed_problem": "The task requires adding POST /api/alert and PUT /api/alert/:id endpoints with Malli schema validation, but the agent never modified `src/metabase/pulse/api/alert.clj` to add these endpoints and never created `test/metabase/api/alert_malli_test.clj`.",
+      "affected_requirement": "Endpoints to Add Schema:\n   - POST /api/alert\n   - PUT /api/alert/:id",
+      "necessity_reason": "The task explicitly mandates creating these two write endpoints with Malli input validation. The agent identified the absence of these endpoints but produced no code changes, leaving the core requirement entirely unmet.",
+      "gap_type": "unmet_requirement",
+      "necessity": "required",
+      "trajectory_evidence": [
+        {
+          "line": 67,
+          "description": "Git history confirms POST and PUT endpoints were removed; current file only has GET and DELETE defendpoints."
+        },
+        {
+          "line": 96,
+          "description": "Agent explicitly states 'No files were changed' and asks for clarification instead of implementing the required endpoints."
+        },
+        {
+          "line": 17,
+          "description": "git status --short returns empty output, confirming no files were modified throughout the entire trajectory."
+        }
+      ],
+      "retrieval_cues": {
+        "file_paths": [
+          "src/metabase/pulse/api/alert.clj",
+          "test/metabase/api/alert_malli_test.clj"
+        ],
+        "file_names": [
+          "alert.clj",
+          "alert_malli_test.clj"
+        ],
+        "functions_or_classes": [
+          "api.macros/defendpoint",
+          "create-notification!",
+          "update-notification!"
+        ],
+        "modules_or_packages": [
+          "metabase.pulse.api.alert",
+          "metabase.notification.api.notification",
+          "metabase.util.malli.schema"
+        ],
+        "commands": [],
+        "error_messages": [],
+        "tests": [
+          "metabase.api.alert-malli-test"
+        ],
+        "configuration_terms": [
+          "card_id",
+          "channels",
+          "alert_condition",
+          "alert_first_only"
+        ],
+        "other_keywords": [
+          "POST /api/alert",
+          "PUT /api/alert/:id",
+          "ms/PositiveInt",
+          "ms/BooleanValue",
+          "AlertConditions"
+        ]
+      }
+    }
+  ],
+  "environment_blockers": []
+}

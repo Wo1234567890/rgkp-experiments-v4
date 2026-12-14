@@ -1,0 +1,110 @@
+{
+  "task_id": "github-actions-templates",
+  "condition": "rgkp",
+  "commit": "affda94109f2228d5a7f542a28d23272ae31e00b",
+  "image": "zhangyiiiiii/swe-skills-bench-python",
+  "image_info": {
+    "id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+    "repo_digests": [
+      "zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+    ],
+    "architecture": "amd64"
+  },
+  "workspace": "/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/restored_v2/rgkp/github-actions-templates",
+  "execution_complete": true,
+  "screening_verdict": "UNVERIFIED",
+  "final_verdict": "NOT_ADJUDICATED",
+  "checks": [
+    {
+      "criterion": "trigger_push",
+      "status": "UNVERIFIED",
+      "detail": "RuntimeError: Default-branch placeholder present; supports repository default after expansion, literal dual-branch requirement unresolved: ['$default-branch']",
+      "kind": "independent"
+    },
+    {
+      "criterion": "trigger_pull_request",
+      "status": "UNVERIFIED",
+      "detail": "RuntimeError: Default-branch placeholder present; supports repository default after expansion, literal dual-branch requirement unresolved: ['$default-branch']",
+      "kind": "independent"
+    },
+    {
+      "criterion": "matrix_steps",
+      "status": "PASS",
+      "detail": "Required matrix, OS and steps present",
+      "kind": "independent"
+    },
+    {
+      "criterion": "template_metadata",
+      "status": "PASS",
+      "detail": "metadata fields: True",
+      "kind": "independent"
+    },
+    {
+      "criterion": "remaining_core_requirements",
+      "status": "UNVERIFIED",
+      "detail": "Check workflow triggers, matrix, dependency cache, pytest coverage and metadata; independent structured check provided.",
+      "kind": "coverage_gap"
+    }
+  ],
+  "evidence": {
+    "tracked_diff_bytes": 0,
+    "untracked_files": 2,
+    "omitted_untracked": [],
+    "truncated": false,
+    "binary_diff_present": false,
+    "ignored_files_not_collected": true,
+    "benchmark_verifier_executed": false,
+    "judge_api_executed": false
+  },
+  "patch_sha256": "94568fad5d1a149e8e509d4a7026228e67dc6beeaac3931a3f54a17398a1c250",
+  "no_diff": false,
+  "source_patch_hash_verified": true,
+  "replayed_patch_sha": "94568fad5d1a149e8e509d4a7026228e67dc6beeaac3931a3f54a17398a1c250",
+  "patch_byte_identical": true,
+  "patch_content_verified": true,
+  "restored_status": "?? ci/properties/python-pytest.properties.json\n?? ci/python-pytest.yml\n",
+  "status": "SCREENED",
+  "docker_command": [
+    "docker",
+    "run",
+    "--rm",
+    "--name",
+    "rgkp-offline-e49f49b812ec4c8d",
+    "--pull=never",
+    "--platform",
+    "linux/amd64",
+    "--network",
+    "none",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--read-only",
+    "--pids-limit",
+    "256",
+    "--memory",
+    "4g",
+    "--cpus",
+    "2",
+    "--init",
+    "--user",
+    "502:20",
+    "--tmpfs",
+    "/tmp:rw,exec,nosuid,nodev,size=1g",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/validation_runs/github-actions-templates-4fnhb7wp/work,dst=/work",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation_v2,dst=/validator,readonly",
+    "--workdir",
+    "/work",
+    "--entrypoint",
+    "/bin/sh",
+    "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+    "-c",
+    "exec env -i PATH=\"$PATH\" HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 python3 -I -B /validator/worker.py \"$1\"",
+    "offline-validation",
+    "github-actions-templates"
+  ],
+  "container_exit_code": 0,
+  "container_stderr": ""
+}

@@ -1,0 +1,31 @@
+{
+  "instance_id": "batch1/changelog-automation",
+  "status": "fail",
+  "passed": false,
+  "checks": [
+    {
+      "level": "L2",
+      "method": "unit_test",
+      "params": {
+        "test_command": "python -m pytest /workspace/tests/test_changelog_automation.py -v --tb=short",
+        "min_pass_rate": 1.0,
+        "timeout": 300
+      },
+      "command": "python -m pytest /workspace/tests/test_changelog_automation.py -v --tb=short --junitxml=/tmp/rgkp-0b20ffc6ffd94de0b9aa8604b5fa3209.xml",
+      "exit_code": 1,
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace\nplugins: anyio-4.12.1\ncollecting ... collected 10 items\n\n../tests/test_changelog_automation.py::TestChangelogAutomation::test_config_file_exists PASSED [ 10%]\n../tests/test_changelog_automation.py::TestChangelogAutomation::test_template_exists PASSED [ 20%]\n../tests/test_changelog_automation.py::TestChangelogAutomation::test_config_has_sections FAILED [ 30%]\n../tests/test_changelog_automation.py::TestChangelogAutomation::test_git_integration PASSED [ 40%]\n../tests/test_changelog_automation.py::TestChangelogAutomation::test_output_format PASSED [ 50%]\n../tests/test_changelog_automation.py::TestChangelogAutomation::test_version_extraction PASSED [ 60%]\n../tests/test_changelog_automation.py::TestChangelogAutomation::test_label_mapping FAILED [ 70%]\n../tests/test_changelog_automation.py::TestChangelogAutomation::test_ci_integration PASSED [ 80%]\n../tests/test_changelog_automation.py::TestChangelogAutomation::test_exclusion_patterns FAILED [ 90%]\n../tests/test_changelog_automation.py::TestChangelogAutomation::test_at_least_3_config_options PASSED [100%]\n\n=================================== FAILURES ===================================\n_______________ TestChangelogAutomation.test_config_has_sections _______________\n../tests/test_changelog_automation.py:88: in test_config_has_sections\n    assert found >= 3, f\"Only {found} changelog categories found, need >= 3\"\nE   AssertionError: Only 0 changelog categories found, need >= 3\nE   assert 0 >= 3\n__________________ TestChangelogAutomation.test_label_mapping __________________\n../tests/test_changelog_automation.py:189: in test_label_mapping\n    assert found, \"No label-to-section mapping found\"\nE   AssertionError: No label-to-section mapping found\nE   assert False\n_______________ TestChangelogAutomation.test_exclusion_patterns ________________\n../tests/test_changelog_automation.py:245: in test_exclusion_patterns\n    assert found, \"No exclusion patterns found in config\"\nE   AssertionError: No exclusion patterns found in config\nE   assert False\n------ generated xml file: /tmp/rgkp-0b20ffc6ffd94de0b9aa8604b5fa3209.xml ------\n=========================== short test summary info ============================\nFAILED ../tests/test_changelog_automation.py::TestChangelogAutomation::test_config_has_sections\nFAILED ../tests/test_changelog_automation.py::TestChangelogAutomation::test_label_mapping\nFAILED ../tests/test_changelog_automation.py::TestChangelogAutomation::test_exclusion_patterns\n========================= 3 failed, 7 passed in 0.05s ==========================\n",
+      "stderr": "",
+      "status": "fail",
+      "passed": 7,
+      "failed": 3,
+      "errors": 0,
+      "skipped": 0,
+      "pass_rate": 0.7,
+      "min_pass_rate": 1.0
+    }
+  ],
+  "verifier_sha256": {
+    "test_changelog_automation.py": "3ef56acb699dc34333a787d71bf48ff4173b582ad4d161cc090594c7091fd0f8",
+    "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+  }
+}

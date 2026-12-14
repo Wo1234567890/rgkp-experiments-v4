@@ -1,0 +1,1561 @@
+[
+  {
+    "task_id": "analyze-ci",
+    "condition": "rgkp",
+    "commit": "6cabd8cddd3bfb4657c19ef7119b3293f7866bce",
+    "image": "zhangyiiiiii/swe-skills-bench-python",
+    "image_info": {
+      "id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+      "repo_digests": [
+        "zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+      ],
+      "architecture": "amd64"
+    },
+    "workspace": "/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/restored_v2/rgkp/analyze-ci",
+    "execution_complete": true,
+    "screening_verdict": "UNVERIFIED",
+    "final_verdict": "NOT_ADJUDICATED",
+    "checks": [
+      {
+        "criterion": "two_failure_cli",
+        "status": "PASS",
+        "detail": "Independent two-failure fixture",
+        "kind": "independent",
+        "command": {
+          "argv": [
+            "python3",
+            "scripts/analyze_ci_failures.py",
+            "--input",
+            "/tmp/tmp7d6qfwm9/input.log",
+            "--output",
+            "/tmp/tmp7d6qfwm9/result.json"
+          ],
+          "cwd": "/work",
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "\n"
+        }
+      },
+      {
+        "criterion": "multi_failure_extraction",
+        "status": "PASS",
+        "detail": "Two failures extracted without including passing test",
+        "kind": "independent"
+      },
+      {
+        "criterion": "remaining_core_requirements",
+        "status": "UNVERIFIED",
+        "detail": "Check supplied sample log and original CLI contract; independent injected pytest fixture checks extraction.",
+        "kind": "coverage_gap"
+      }
+    ],
+    "evidence": {
+      "tracked_diff_bytes": 0,
+      "untracked_files": 1,
+      "omitted_untracked": [],
+      "truncated": false,
+      "binary_diff_present": false,
+      "ignored_files_not_collected": true,
+      "benchmark_verifier_executed": false,
+      "judge_api_executed": false
+    },
+    "patch_sha256": "20aca26de0940e469842117843cb4451369e5f4169a189e3d44d0537865b579d",
+    "no_diff": false,
+    "source_patch_hash_verified": true,
+    "replayed_patch_sha": "d06c95cab8b35124f6c5d27186c0026b26dcda63f0a7c708693410585ba490b7",
+    "patch_byte_identical": false,
+    "patch_content_verified": true,
+    "restored_status": "?? scripts/analyze_ci_failures.py\n",
+    "status": "SCREENED",
+    "docker_command": [
+      "docker",
+      "run",
+      "--rm",
+      "--name",
+      "rgkp-offline-958e9c57a1a34af8",
+      "--pull=never",
+      "--platform",
+      "linux/amd64",
+      "--network",
+      "none",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--read-only",
+      "--pids-limit",
+      "256",
+      "--memory",
+      "4g",
+      "--cpus",
+      "2",
+      "--init",
+      "--user",
+      "502:20",
+      "--tmpfs",
+      "/tmp:rw,exec,nosuid,nodev,size=1g",
+      "--mount",
+      "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/validation_runs/analyze-ci-zh_jay77/work,dst=/work",
+      "--mount",
+      "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation_v2,dst=/validator,readonly",
+      "--workdir",
+      "/work",
+      "--entrypoint",
+      "/bin/sh",
+      "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+      "-c",
+      "exec env -i PATH=\"$PATH\" HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 python3 -I -B /validator/worker.py \"$1\"",
+      "offline-validation",
+      "analyze-ci"
+    ],
+    "container_exit_code": 0,
+    "container_stderr": ""
+  },
+  {
+    "task_id": "bash-defensive-patterns",
+    "condition": "rgkp",
+    "commit": "cd41f794383b6159757575c9debbf198426b21aa",
+    "image": "zhangyiiiiii/swe-skills-bench-python",
+    "image_info": {
+      "id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+      "repo_digests": [
+        "zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+      ],
+      "architecture": "amd64"
+    },
+    "workspace": "/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/restored_v2/rgkp/bash-defensive-patterns",
+    "execution_complete": true,
+    "screening_verdict": "FAIL_CANDIDATE",
+    "final_verdict": "NOT_ADJUDICATED",
+    "checks": [
+      {
+        "criterion": "required_shellcheck:test/safe_backup.sh",
+        "status": "FAIL",
+        "detail": "Exact required warning-level lint on named file",
+        "kind": "independent",
+        "command": {
+          "argv": [
+            "shellcheck",
+            "--severity=warning",
+            "test/safe_backup.sh"
+          ],
+          "cwd": "/work",
+          "exit_code": 1,
+          "stdout": "\nIn test/safe_backup.sh line 11:\ndeclare -r SCRIPT_NAME=\"$(basename \"${BASH_SOURCE[0]}\")\"\n           ^---------^ SC2155 (warning): Declare and assign separately to avoid masking return values.\n\n\nIn test/safe_backup.sh line 15:\ndeclare -i MAX_BACKUP_SIZE=0\n           ^-------------^ SC2034 (warning): MAX_BACKUP_SIZE appears unused. Verify use (or export if used externally).\n\n\nIn test/safe_backup.sh line 182:\n\t\t\t\tLOG_LEVEL=$LOG_INFO\n                                ^-------^ SC2034 (warning): LOG_LEVEL appears unused. Verify use (or export if used externally).\n\nFor more information:\n  https://www.shellcheck.net/wiki/SC2034 -- LOG_LEVEL appears unused. Verify ...\n  https://www.shellcheck.net/wiki/SC2155 -- Declare and assign separately to ...\n",
+          "stderr": "\n"
+        }
+      },
+      {
+        "criterion": "required_shellcheck:test/common_utils.sh",
+        "status": "FAIL",
+        "detail": "Exact required warning-level lint on named file",
+        "kind": "independent",
+        "command": {
+          "argv": [
+            "shellcheck",
+            "--severity=warning",
+            "test/common_utils.sh"
+          ],
+          "cwd": "/work",
+          "exit_code": 1,
+          "stdout": "\nIn test/common_utils.sh line 13:\ndeclare -r LOG_ERROR=1\n           ^-------^ SC2034 (warning): LOG_ERROR appears unused. Verify use (or export if used externally).\n\n\nIn test/common_utils.sh line 102:\n\t\t\t\tARG_NAME=\"$OPTARG\"\n                                ^------^ SC2034 (warning): ARG_NAME appears unused. Verify use (or export if used externally).\n\n\nIn test/common_utils.sh line 105:\n\t\t\t\tARG_VERBOSE=1\n                                ^---------^ SC2034 (warning): ARG_VERBOSE appears unused. Verify use (or export if used externally).\n\n\nIn test/common_utils.sh line 108:\n\t\t\t\tARG_DRY_RUN=1\n                                ^---------^ SC2034 (warning): ARG_DRY_RUN appears unused. Verify use (or export if used externally).\n\nFor more information:\n  https://www.shellcheck.net/wiki/SC2034 -- ARG_DRY_RUN appears unused. Verif...\n",
+          "stderr": "\n"
+        }
+      },
+      {
+        "criterion": "strict_mode_declaration",
+        "status": "PASS",
+        "detail": "Strict-mode declaration present (not proof of all defensive behavior)",
+        "kind": "independent"
+      },
+      {
+        "criterion": "remaining_core_requirements",
+        "status": "UNVERIFIED",
+        "detail": "Review strict mode, quoting, cleanup, invalid directory handling, reusable logging and parsing; run backup with controlled temporary files.",
+        "kind": "coverage_gap"
+      }
+    ],
+    "evidence": {
+      "tracked_diff_bytes": 0,
+      "untracked_files": 2,
+      "omitted_untracked": [],
+      "truncated": false,
+      "binary_diff_present": false,
+      "ignored_files_not_collected": true,
+      "benchmark_verifier_executed": false,
+      "judge_api_executed": false
+    },
+    "patch_sha256": "c226680a8ff936a0b4d636354c40e175d688fdc23bb8cc34721956e6d5303b0d",
+    "no_diff": false,
+    "source_patch_hash_verified": true,
+    "replayed_patch_sha": "c226680a8ff936a0b4d636354c40e175d688fdc23bb8cc34721956e6d5303b0d",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "?? test/common_utils.sh\n?? test/safe_backup.sh\n",
+    "status": "SCREENED",
+    "docker_command": [
+      "docker",
+      "run",
+      "--rm",
+      "--name",
+      "rgkp-offline-187782be0cdd4c10",
+      "--pull=never",
+      "--platform",
+      "linux/amd64",
+      "--network",
+      "none",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--read-only",
+      "--pids-limit",
+      "256",
+      "--memory",
+      "4g",
+      "--cpus",
+      "2",
+      "--init",
+      "--user",
+      "502:20",
+      "--tmpfs",
+      "/tmp:rw,exec,nosuid,nodev,size=1g",
+      "--mount",
+      "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/validation_runs/bash-defensive-patterns-pljc44re/work,dst=/work",
+      "--mount",
+      "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation_v2,dst=/validator,readonly",
+      "--workdir",
+      "/work",
+      "--entrypoint",
+      "/bin/sh",
+      "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+      "-c",
+      "exec env -i PATH=\"$PATH\" HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 python3 -I -B /validator/worker.py \"$1\"",
+      "offline-validation",
+      "bash-defensive-patterns"
+    ],
+    "container_exit_code": 0,
+    "container_stderr": ""
+  },
+  {
+    "task_id": "distributed-tracing",
+    "condition": "rgkp",
+    "commit": "01ca8295bb51a66326354322b829b1e2cd2cf7aa",
+    "image": "zhangyiiiiii/swe-skills-bench-golang",
+    "image_info": {
+      "id": "sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966",
+      "repo_digests": [
+        "swe-skills-bench-golang-stable@sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966",
+        "zhangyiiiiii/swe-skills-bench-golang@sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966"
+      ],
+      "architecture": "amd64"
+    },
+    "workspace": "/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/restored_v2/rgkp/distributed-tracing",
+    "execution_complete": true,
+    "screening_verdict": "UNVERIFIED",
+    "final_verdict": "NOT_ADJUDICATED",
+    "checks": [
+      {
+        "criterion": "pipeline_traces",
+        "status": "PASS",
+        "detail": "{'receivers': ['otlp', 'jaeger'], 'processors': ['memory_limiter', 'batch', 'attributes'], 'exporters': ['otlp', 'logging']}",
+        "kind": "independent"
+      },
+      {
+        "criterion": "pipeline_metrics",
+        "status": "PASS",
+        "detail": "{'receivers': ['otlp', 'prometheus'], 'processors': ['memory_limiter', 'batch'], 'exporters': ['prometheus', 'logging']}",
+        "kind": "independent"
+      },
+      {
+        "criterion": "pipeline_logs",
+        "status": "PASS",
+        "detail": "{'receivers': ['otlp'], 'processors': ['memory_limiter', 'batch', 'filter'], 'exporters': ['logging']}",
+        "kind": "independent"
+      },
+      {
+        "criterion": "remaining_core_requirements",
+        "status": "UNVERIFIED",
+        "detail": "Validate actual collector distribution compatibility, receiver/processor/exporter options and documentation.",
+        "kind": "coverage_gap"
+      }
+    ],
+    "evidence": {
+      "tracked_diff_bytes": 0,
+      "untracked_files": 4,
+      "omitted_untracked": [],
+      "truncated": false,
+      "binary_diff_present": false,
+      "ignored_files_not_collected": true,
+      "benchmark_verifier_executed": false,
+      "judge_api_executed": false
+    },
+    "patch_sha256": "978630174b169542680703aeec9dedea43d695601f504c9b5a6181018075e6aa",
+    "no_diff": false,
+    "source_patch_hash_verified": true,
+    "replayed_patch_sha": "978630174b169542680703aeec9dedea43d695601f504c9b5a6181018075e6aa",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "?? examples/pipeline-demo/README.md\n?? examples/pipeline-demo/config.yaml\n?? examples/pipeline-demo/docker-compose.yaml\n?? examples/pipeline-demo/prometheus.yaml\n",
+    "status": "SCREENED",
+    "docker_command": [
+      "docker",
+      "run",
+      "--rm",
+      "--name",
+      "rgkp-offline-7dd0ec17a17340a5",
+      "--pull=never",
+      "--platform",
+      "linux/amd64",
+      "--network",
+      "none",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--read-only",
+      "--pids-limit",
+      "256",
+      "--memory",
+      "4g",
+      "--cpus",
+      "2",
+      "--init",
+      "--user",
+      "502:20",
+      "--tmpfs",
+      "/tmp:rw,exec,nosuid,nodev,size=1g",
+      "--mount",
+      "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/validation_runs/distributed-tracing-8fl2pbsr/work,dst=/work",
+      "--mount",
+      "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation_v2,dst=/validator,readonly",
+      "--workdir",
+      "/work",
+      "--entrypoint",
+      "/bin/sh",
+      "sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966",
+      "-c",
+      "exec env -i PATH=\"$PATH\" HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 python3 -I -B /validator/worker.py \"$1\"",
+      "offline-validation",
+      "distributed-tracing"
+    ],
+    "container_exit_code": 0,
+    "container_stderr": ""
+  },
+  {
+    "task_id": "github-actions-templates",
+    "condition": "rgkp",
+    "commit": "affda94109f2228d5a7f542a28d23272ae31e00b",
+    "image": "zhangyiiiiii/swe-skills-bench-python",
+    "image_info": {
+      "id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+      "repo_digests": [
+        "zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+      ],
+      "architecture": "amd64"
+    },
+    "workspace": "/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/restored_v2/rgkp/github-actions-templates",
+    "execution_complete": true,
+    "screening_verdict": "UNVERIFIED",
+    "final_verdict": "NOT_ADJUDICATED",
+    "checks": [
+      {
+        "criterion": "trigger_push",
+        "status": "UNVERIFIED",
+        "detail": "RuntimeError: Default-branch placeholder present; supports repository default after expansion, literal dual-branch requirement unresolved: ['$default-branch']",
+        "kind": "independent"
+      },
+      {
+        "criterion": "trigger_pull_request",
+        "status": "UNVERIFIED",
+        "detail": "RuntimeError: Default-branch placeholder present; supports repository default after expansion, literal dual-branch requirement unresolved: ['$default-branch']",
+        "kind": "independent"
+      },
+      {
+        "criterion": "matrix_steps",
+        "status": "PASS",
+        "detail": "Required matrix, OS and steps present",
+        "kind": "independent"
+      },
+      {
+        "criterion": "template_metadata",
+        "status": "PASS",
+        "detail": "metadata fields: True",
+        "kind": "independent"
+      },
+      {
+        "criterion": "remaining_core_requirements",
+        "status": "UNVERIFIED",
+        "detail": "Check workflow triggers, matrix, dependency cache, pytest coverage and metadata; independent structured check provided.",
+        "kind": "coverage_gap"
+      }
+    ],
+    "evidence": {
+      "tracked_diff_bytes": 0,
+      "untracked_files": 2,
+      "omitted_untracked": [],
+      "truncated": false,
+      "binary_diff_present": false,
+      "ignored_files_not_collected": true,
+      "benchmark_verifier_executed": false,
+      "judge_api_executed": false
+    },
+    "patch_sha256": "94568fad5d1a149e8e509d4a7026228e67dc6beeaac3931a3f54a17398a1c250",
+    "no_diff": false,
+    "source_patch_hash_verified": true,
+    "replayed_patch_sha": "94568fad5d1a149e8e509d4a7026228e67dc6beeaac3931a3f54a17398a1c250",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "?? ci/properties/python-pytest.properties.json\n?? ci/python-pytest.yml\n",
+    "status": "SCREENED",
+    "docker_command": [
+      "docker",
+      "run",
+      "--rm",
+      "--name",
+      "rgkp-offline-e49f49b812ec4c8d",
+      "--pull=never",
+      "--platform",
+      "linux/amd64",
+      "--network",
+      "none",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--read-only",
+      "--pids-limit",
+      "256",
+      "--memory",
+      "4g",
+      "--cpus",
+      "2",
+      "--init",
+      "--user",
+      "502:20",
+      "--tmpfs",
+      "/tmp:rw,exec,nosuid,nodev,size=1g",
+      "--mount",
+      "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/validation_runs/github-actions-templates-4fnhb7wp/work,dst=/work",
+      "--mount",
+      "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation_v2,dst=/validator,readonly",
+      "--workdir",
+      "/work",
+      "--entrypoint",
+      "/bin/sh",
+      "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+      "-c",
+      "exec env -i PATH=\"$PATH\" HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 python3 -I -B /validator/worker.py \"$1\"",
+      "offline-validation",
+      "github-actions-templates"
+    ],
+    "container_exit_code": 0,
+    "container_stderr": ""
+  },
+  {
+    "task_id": "gitops-workflow",
+    "condition": "rgkp",
+    "commit": "d9f51d047dbb2e3184539ca40740f7b6f808f8d7",
+    "image": "zhangyiiiiii/swe-skills-bench-golang",
+    "image_info": {
+      "id": "sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966",
+      "repo_digests": [
+        "swe-skills-bench-golang-stable@sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966",
+        "zhangyiiiiii/swe-skills-bench-golang@sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966"
+      ],
+      "architecture": "amd64"
+    },
+    "workspace": "/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/restored_v2/rgkp/gitops-workflow",
+    "execution_complete": true,
+    "screening_verdict": "UNVERIFIED",
+    "final_verdict": "NOT_ADJUDICATED",
+    "checks": [
+      {
+        "criterion": "positive_script_control",
+        "status": "PASS",
+        "detail": "Script accepts intact example",
+        "kind": "independent",
+        "command": {
+          "argv": [
+            "bash",
+            "hack/verify-gitops-demo.sh"
+          ],
+          "cwd": "/work",
+          "exit_code": 0,
+          "stdout": "\u001b[1;33mVerifying Flux GitOps Demo Configuration\u001b[0m\n\n\u001b[1;33mChecking required files...\u001b[0m\n\u001b[0;32m✓\u001b[0m apps/base/deployment.yaml\n\u001b[0;32m✓\u001b[0m apps/base/service.yaml\n\u001b[0;32m✓\u001b[0m apps/base/kustomization.yaml\n\u001b[0;32m✓\u001b[0m apps/overlays/dev/kustomization.yaml\n\u001b[0;32m✓\u001b[0m apps/overlays/dev/patch-replicas.yaml\n\u001b[0;32m✓\u001b[0m clusters/dev/flux-system/gotk-components.yaml\n\u001b[0;32m✓\u001b[0m clusters/dev/flux-system/kustomization.yaml\n\n\u001b[1;33mRunning kustomize build for apps/overlays/dev...\u001b[0m\n\u001b[0;32m✓ kustomize build succeeded\u001b[0m\n\n\u001b[1;33mVerifying manifest contents...\u001b[0m\n\u001b[0;32m✓ Deployment resource found\u001b[0m\n\u001b[0;32m✓ Service resource found\u001b[0m\n\u001b[0;32m✓ Overlay patch applied (replicas: 1 for dev environment)\u001b[0m\n\u001b[0;32m✓ App labels present\u001b[0m\n\n\u001b[0;32mAll verifications passed!\u001b[0m\n",
+          "stderr": "\n"
+        }
+      },
+      {
+        "criterion": "missing_service_negative_control",
+        "status": "PASS",
+        "detail": "Script must reject a missing required service manifest",
+        "kind": "independent",
+        "command": {
+          "argv": [
+            "bash",
+            "hack/verify-gitops-demo.sh"
+          ],
+          "cwd": "/work",
+          "exit_code": 1,
+          "stdout": "\u001b[1;33mVerifying Flux GitOps Demo Configuration\u001b[0m\n\n\u001b[1;33mChecking required files...\u001b[0m\n\u001b[0;32m✓\u001b[0m apps/base/deployment.yaml\n\u001b[0;31m✗\u001b[0m apps/base/service.yaml - FILE NOT FOUND\n\u001b[0;32m✓\u001b[0m apps/base/kustomization.yaml\n\u001b[0;32m✓\u001b[0m apps/overlays/dev/kustomization.yaml\n\u001b[0;32m✓\u001b[0m apps/overlays/dev/patch-replicas.yaml\n\u001b[0;32m✓\u001b[0m clusters/dev/flux-system/gotk-components.yaml\n\u001b[0;32m✓\u001b[0m clusters/dev/flux-system/kustomization.yaml\n\n\u001b[1;33mRunning kustomize build for apps/overlays/dev...\u001b[0m\n\u001b[0;31m✗ kustomize build failed\u001b[0m\n# Warning: 'bases' is deprecated. Please use 'resources' instead. Run 'kustomize edit fix' to update your Kustomization automatically.\n# Warning: 'patchesStrategicMerge' is deprecated. Please use 'patches' instead. Run 'kustomize edit fix' to update your Kustomization automatically.\nError: accumulating resources: accumulation err='accumulating resources from '../../base': '/work/hack/gitops-demo/apps/base' must resolve to a file': recursed accumulation of path '/work/hack/gitops-demo/apps/base': accumulating resources: accumulation err='accumulating resources from 'service.yaml': evalsymlink failure on '/work/hack/gitops-demo/apps/base/service.yaml' : lstat /work/hack/gitops-demo/apps/base/service.yaml: no such file or directory': must build at directory: not a valid directory: evalsymlink failure on '/work/hack/gitops-demo/apps/base/service.yaml' : lstat /work/hack/gitops-demo/apps/base/service.yaml: no such file or directory\n\n\u001b[1;33mVerifying manifest contents...\u001b[0m\n\u001b[0;31m✗ Deployment resource not found\u001b[0m\n\u001b[0;31m✗ Service resource not found\u001b[0m\n\u001b[0;31m✗ Overlay patch not applied correctly\u001b[0m\n\u001b[0;31m✗ App labels not found\u001b[0m\n\n\u001b[0;31mSome verifications failed!\u001b[0m\n",
+          "stderr": "\n"
+        }
+      },
+      {
+        "criterion": "remaining_core_requirements",
+        "status": "UNVERIFIED",
+        "detail": "Independently build overlay and inspect Deployment/Service and replica patch; verify bootstrap and failure handling.",
+        "kind": "coverage_gap"
+      }
+    ],
+    "evidence": {
+      "tracked_diff_bytes": 0,
+      "untracked_files": 8,
+      "omitted_untracked": [],
+      "truncated": false,
+      "binary_diff_present": false,
+      "ignored_files_not_collected": true,
+      "benchmark_verifier_executed": false,
+      "judge_api_executed": false
+    },
+    "patch_sha256": "e8e2b0886df339681cfce2d98d125ec4c2dc66e7a19400d8aae018a33cc7335c",
+    "no_diff": false,
+    "source_patch_hash_verified": true,
+    "replayed_patch_sha": "e8e2b0886df339681cfce2d98d125ec4c2dc66e7a19400d8aae018a33cc7335c",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "?? hack/gitops-demo/apps/base/deployment.yaml\n?? hack/gitops-demo/apps/base/kustomization.yaml\n?? hack/gitops-demo/apps/base/service.yaml\n?? hack/gitops-demo/apps/overlays/dev/kustomization.yaml\n?? hack/gitops-demo/apps/overlays/dev/patch-replicas.yaml\n?? hack/gitops-demo/clusters/dev/flux-system/gotk-components.yaml\n?? hack/gitops-demo/clusters/dev/flux-system/kustomization.yaml\n?? hack/verify-gitops-demo.sh\n",
+    "status": "SCREENED",
+    "docker_command": [
+      "docker",
+      "run",
+      "--rm",
+      "--name",
+      "rgkp-offline-0024a7a4fea641e3",
+      "--pull=never",
+      "--platform",
+      "linux/amd64",
+      "--network",
+      "none",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--read-only",
+      "--pids-limit",
+      "256",
+      "--memory",
+      "4g",
+      "--cpus",
+      "2",
+      "--init",
+      "--user",
+      "502:20",
+      "--tmpfs",
+      "/tmp:rw,exec,nosuid,nodev,size=1g",
+      "--mount",
+      "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/validation_runs/gitops-workflow-fv0lx14i/work,dst=/work",
+      "--mount",
+      "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation_v2,dst=/validator,readonly",
+      "--workdir",
+      "/work",
+      "--entrypoint",
+      "/bin/sh",
+      "sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966",
+      "-c",
+      "exec env -i PATH=\"$PATH\" HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 python3 -I -B /validator/worker.py \"$1\"",
+      "offline-validation",
+      "gitops-workflow"
+    ],
+    "container_exit_code": 0,
+    "container_stderr": ""
+  },
+  {
+    "task_id": "grafana-dashboards",
+    "condition": "rgkp",
+    "commit": "311636cc570127168117962c2f4e258a09d5eb2b",
+    "image": "zhangyiiiiii/swe-skills-bench-golang",
+    "image_info": {
+      "id": "sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966",
+      "repo_digests": [
+        "swe-skills-bench-golang-stable@sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966",
+        "zhangyiiiiii/swe-skills-bench-golang@sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966"
+      ],
+      "architecture": "amd64"
+    },
+    "workspace": "/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/restored_v2/rgkp/grafana-dashboards",
+    "execution_complete": true,
+    "screening_verdict": "FAIL_CANDIDATE",
+    "final_verdict": "NOT_ADJUDICATED",
+    "checks": [
+      {
+        "criterion": "explicit_histogram_panel",
+        "status": "FAIL",
+        "detail": "histogram panel present: actual=False, expected=True",
+        "kind": "independent"
+      },
+      {
+        "criterion": "observed_panel_types",
+        "status": "OBSERVED",
+        "detail": "[[\"Request Rate\", \"timeseries\"], [\"Error Rate\", \"stat\"], [\"Latency Distribution\", \"timeseries\"], [\"Top Endpoints by Request Count\", \"table\"]]",
+        "kind": "observation"
+      },
+      {
+        "criterion": "dashboard_variables",
+        "status": "PASS",
+        "detail": "variables present: True",
+        "kind": "independent"
+      },
+      {
+        "criterion": "dashboard_time_range",
+        "status": "PASS",
+        "detail": "time.from: 'now-1h'",
+        "kind": "independent"
+      },
+      {
+        "criterion": "provider_config",
+        "status": "PASS",
+        "detail": "provider settings: True",
+        "kind": "independent"
+      },
+      {
+        "criterion": "datasource_config",
+        "status": "PASS",
+        "detail": "datasource settings: True",
+        "kind": "independent"
+      },
+      {
+        "criterion": "remaining_core_requirements",
+        "status": "UNVERIFIED",
+        "detail": "Verify UID uniqueness, query correctness, panels, variables, default range and provisioning paths.",
+        "kind": "coverage_gap"
+      }
+    ],
+    "evidence": {
+      "tracked_diff_bytes": 0,
+      "untracked_files": 3,
+      "omitted_untracked": [],
+      "truncated": false,
+      "binary_diff_present": false,
+      "ignored_files_not_collected": true,
+      "benchmark_verifier_executed": false,
+      "judge_api_executed": false
+    },
+    "patch_sha256": "12d25037aae5b21ed0e7ba368f7ae3a44b8f4fa9c9fb016192bb5118a6d37f05",
+    "no_diff": false,
+    "source_patch_hash_verified": true,
+    "replayed_patch_sha": "465187941d4af7ef26bbd9a9b09e73733e27b4b6b6d5cdc54a60e3ecdb6913dc",
+    "patch_byte_identical": false,
+    "patch_content_verified": true,
+    "restored_status": "?? devenv/dev-dashboards/infra/service_metrics.json\n?? devenv/provisioning/dashboards/infra.yaml\n?? devenv/provisioning/datasources/prometheus.yaml\n",
+    "status": "SCREENED",
+    "docker_command": [
+      "docker",
+      "run",
+      "--rm",
+      "--name",
+      "rgkp-offline-f91066eae66f46da",
+      "--pull=never",
+      "--platform",
+      "linux/amd64",
+      "--network",
+      "none",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--read-only",
+      "--pids-limit",
+      "256",
+      "--memory",
+      "4g",
+      "--cpus",
+      "2",
+      "--init",
+      "--user",
+      "502:20",
+      "--tmpfs",
+      "/tmp:rw,exec,nosuid,nodev,size=1g",
+      "--mount",
+      "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/validation_runs/grafana-dashboards-93s5li2s/work,dst=/work",
+      "--mount",
+      "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation_v2,dst=/validator,readonly",
+      "--workdir",
+      "/work",
+      "--entrypoint",
+      "/bin/sh",
+      "sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966",
+      "-c",
+      "exec env -i PATH=\"$PATH\" HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 python3 -I -B /validator/worker.py \"$1\"",
+      "offline-validation",
+      "grafana-dashboards"
+    ],
+    "container_exit_code": 0,
+    "container_stderr": ""
+  },
+  {
+    "task_id": "istio-traffic-management",
+    "condition": "rgkp",
+    "commit": "f9e2236290e696a1ffae4c6c4e41ec3253fafb1e",
+    "image": "zhangyiiiiii/swe-skills-bench-python",
+    "image_info": {
+      "id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+      "repo_digests": [
+        "zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+      ],
+      "architecture": "amd64"
+    },
+    "workspace": "/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/restored_v2/rgkp/istio-traffic-management",
+    "execution_complete": true,
+    "screening_verdict": "UNVERIFIED",
+    "final_verdict": "NOT_ADJUDICATED",
+    "checks": [
+      {
+        "criterion": "virtual_service_api_version",
+        "status": "PASS",
+        "detail": "apiVersion: 'networking.istio.io/v1beta1'",
+        "kind": "independent"
+      },
+      {
+        "criterion": "routing_retry_timeout",
+        "status": "PASS",
+        "detail": "at least one route with retry and timeout: True",
+        "kind": "independent"
+      },
+      {
+        "criterion": "routing_match",
+        "status": "PASS",
+        "detail": "header or URI match: True",
+        "kind": "independent"
+      },
+      {
+        "criterion": "destination_policy",
+        "status": "PASS",
+        "detail": "traffic policy settings: True",
+        "kind": "independent"
+      },
+      {
+        "criterion": "deployment_version_labels",
+        "status": "PASS",
+        "detail": "stable and canary pod labels: True",
+        "kind": "independent"
+      },
+      {
+        "criterion": "service_selects_both",
+        "status": "PASS",
+        "detail": "Service selects both versions",
+        "kind": "independent"
+      },
+      {
+        "criterion": "remaining_core_requirements",
+        "status": "UNVERIFIED",
+        "detail": "Verify route weights, references, stable/canary labels, service, retry/timeout and connection policies.",
+        "kind": "coverage_gap"
+      }
+    ],
+    "evidence": {
+      "tracked_diff_bytes": 0,
+      "untracked_files": 5,
+      "omitted_untracked": [],
+      "truncated": false,
+      "binary_diff_present": false,
+      "ignored_files_not_collected": true,
+      "benchmark_verifier_executed": false,
+      "judge_api_executed": false
+    },
+    "patch_sha256": "06043109f4251c1e4991b7ed1c3ac6b5d7e5448edb0c044b2af6284bc19cc4fd",
+    "no_diff": false,
+    "source_patch_hash_verified": true,
+    "replayed_patch_sha": "06043109f4251c1e4991b7ed1c3ac6b5d7e5448edb0c044b2af6284bc19cc4fd",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "?? samples/canary-demo/deployments.yaml\n?? samples/canary-demo/destination-rule.yaml\n?? samples/canary-demo/gateway.yaml\n?? samples/canary-demo/verify.sh\n?? samples/canary-demo/virtual-service.yaml\n",
+    "status": "SCREENED",
+    "docker_command": [
+      "docker",
+      "run",
+      "--rm",
+      "--name",
+      "rgkp-offline-c342936068294f09",
+      "--pull=never",
+      "--platform",
+      "linux/amd64",
+      "--network",
+      "none",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--read-only",
+      "--pids-limit",
+      "256",
+      "--memory",
+      "4g",
+      "--cpus",
+      "2",
+      "--init",
+      "--user",
+      "502:20",
+      "--tmpfs",
+      "/tmp:rw,exec,nosuid,nodev,size=1g",
+      "--mount",
+      "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/validation_runs/istio-traffic-management-uh0afxxu/work,dst=/work",
+      "--mount",
+      "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation_v2,dst=/validator,readonly",
+      "--workdir",
+      "/work",
+      "--entrypoint",
+      "/bin/sh",
+      "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+      "-c",
+      "exec env -i PATH=\"$PATH\" HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 python3 -I -B /validator/worker.py \"$1\"",
+      "offline-validation",
+      "istio-traffic-management"
+    ],
+    "container_exit_code": 0,
+    "container_stderr": ""
+  },
+  {
+    "task_id": "k8s-manifest-generator",
+    "condition": "rgkp",
+    "commit": "29bf16c673061f95dedeb502f5700cedc9cfe1f8",
+    "image": "zhangyiiiiii/swe-skills-bench-golang",
+    "image_info": {
+      "id": "sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966",
+      "repo_digests": [
+        "swe-skills-bench-golang-stable@sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966",
+        "zhangyiiiiii/swe-skills-bench-golang@sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966"
+      ],
+      "architecture": "amd64"
+    },
+    "workspace": "/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/restored_v2/rgkp/k8s-manifest-generator",
+    "execution_complete": true,
+    "screening_verdict": "FAIL_CANDIDATE",
+    "final_verdict": "NOT_ADJUDICATED",
+    "checks": [
+      {
+        "criterion": "build:examples/multi-env/overlays/dev",
+        "status": "PASS",
+        "detail": "Independent Kustomize build",
+        "kind": "execution_evidence",
+        "command": {
+          "argv": [
+            "kustomize",
+            "build",
+            "examples/multi-env/overlays/dev"
+          ],
+          "cwd": "/work",
+          "exit_code": 0,
+          "stdout": "apiVersion: v1\ndata:\n  environment: development\n  log-level: debug\nkind: ConfigMap\nmetadata:\n  annotations:\n    description: Multi-environment application example\n    environment: Development\n    owner: development-team\n  labels:\n    environment: dev\n    managed-by: kustomize\n    version: v1\n  name: dev-app-config-ft972m295m\n  namespace: dev\n---\napiVersion: v1\nkind: Service\nmetadata:\n  annotations:\n    description: Multi-environment application example\n    environment: Development\n    owner: development-team\n  labels:\n    app: app\n    environment: dev\n    managed-by: kustomize\n    version: v1\n  name: dev-app\n  namespace: dev\nspec:\n  ports:\n  - name: http\n    port: 80\n    protocol: TCP\n    targetPort: 8080\n  selector:\n    app: app\n    environment: dev\n    managed-by: kustomize\n    version: v1\n  type: ClusterIP\n---\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  annotations:\n    description: Multi-environment application example\n    environment: Development\n    owner: development-team\n  labels:\n    app: app\n    environment: dev\n    managed-by: kustomize\n    version: v1\n  name: dev-app\n  namespace: dev\nspec:\n  replicas: 1\n  selector:\n    matchLabels:\n      app: app\n      environment: dev\n      managed-by: kustomize\n      version: v1\n  template:\n    metadata:\n      annotations:\n        description: Multi-environment application example\n        environment: Development\n        owner: development-team\n      labels:\n        app: app\n        environment: dev\n        managed-by: kustomize\n        version: v1\n    spec:\n      containers:\n      - env:\n        - name: LOG_LEVEL\n          valueFrom:\n            configMapKeyRef:\n              key: log-level\n              name: dev-app-config-ft972m295m\n        - name: APP_ENV\n          valueFrom:\n            configMapKeyRef:\n              key: environment\n              name: dev-app-config-ft972m295m\n        image: nginx:1.24-alpine-debug\n        livenessProbe:\n          httpGet:\n            path: /health\n            port: 8080\n          initialDelaySeconds: 10\n          periodSeconds: 10\n        name: app\n        ports:\n        - containerPort: 8080\n          name: http\n        readinessProbe:\n          httpGet:\n            path: /ready\n            port: 8080\n          initialDelaySeconds: 5\n          periodSeconds: 5\n        resources:\n          limits:\n            cpu: 500m\n            memory: 128Mi\n          requests:\n            cpu: 250m\n            memory: 64Mi\n",
+          "stderr": "\n# Warning: 'bases' is deprecated. Please use 'resources' instead. Run 'kustomize edit fix' to update your Kustomization automatically.\n# Warning: 'commonLabels' is deprecated. Please use 'labels' instead. Run 'kustomize edit fix' to update your Kustomization automatically.\n# Warning: 'commonLabels' is deprecated. Please use 'labels' instead. Run 'kustomize edit fix' to update your Kustomization automatically.\n"
+        }
+      },
+      {
+        "criterion": "dev_replicas",
+        "status": "PASS",
+        "detail": "rendered replicas include expected: True",
+        "kind": "independent"
+      },
+      {
+        "criterion": "dev_observed_replicas",
+        "status": "OBSERVED",
+        "detail": "[('dev-app', 1)]",
+        "kind": "observation"
+      },
+      {
+        "criterion": "dev_resource_types",
+        "status": "PASS",
+        "detail": "required kinds: True",
+        "kind": "independent"
+      },
+      {
+        "criterion": "dev_rendered_configuration",
+        "status": "OBSERVED",
+        "detail": "[{\"apiVersion\": \"v1\", \"data\": {\"environment\": \"development\", \"log-level\": \"debug\"}, \"kind\": \"ConfigMap\", \"metadata\": {\"annotations\": {\"description\": \"Multi-environment application example\", \"environment\": \"Development\", \"owner\": \"development-team\"}, \"labels\": {\"environment\": \"dev\", \"managed-by\": \"kustomize\", \"version\": \"v1\"}, \"name\": \"dev-app-config-ft972m295m\", \"namespace\": \"dev\"}}, {\"apiVersion\": \"apps/v1\", \"kind\": \"Deployment\", \"metadata\": {\"annotations\": {\"description\": \"Multi-environment application example\", \"environment\": \"Development\", \"owner\": \"development-team\"}, \"labels\": {\"app\": \"app\", \"environment\": \"dev\", \"managed-by\": \"kustomize\", \"version\": \"v1\"}, \"name\": \"dev-app\", \"namespace\": \"dev\"}, \"spec\": {\"replicas\": 1, \"selector\": {\"matchLabels\": {\"app\": \"app\", \"environment\": \"dev\", \"managed-by\": \"kustomize\", \"version\": \"v1\"}}, \"template\": {\"metadata\": {\"annotations\": {\"description\": \"Multi-environment application example\", \"environment\": \"Development\", \"owner\": \"development-team\"}, \"labels\": {\"app\": \"app\", \"environment\": \"dev\", \"managed-by\": \"kustomize\", \"version\": \"v1\"}}, \"spec\": {\"containers\": [{\"env\": [{\"name\": \"LOG_LEVEL\", \"valueFrom\": {\"configMapKeyRef\": {\"key\": \"log-level\", \"name\": \"dev-app-config-ft972m295m\"}}}, {\"name\": \"APP_ENV\", \"valueFrom\": {\"configMapKeyRef\": {\"key\": \"environment\", \"name\": \"dev-app-config-ft972m295m\"}}}], \"image\": \"nginx:1.24-alpine-debug\", \"livenessProbe\": {\"httpGet\": {\"path\": \"/health\", \"port\": 8080}, \"initialDelaySeconds\": 10, \"periodSeconds\": 10}, \"name\": \"app\", \"ports\": [{\"containerPort\": 8080, \"name\": \"http\"}], \"readinessProbe\": {\"httpGet\": {\"path\": \"/ready\", \"port\": 8080}, \"initialDelaySeconds\": 5, \"periodSeconds\": 5}, \"resources\": {\"limits\": {\"cpu\": \"500m\", \"memory\": \"128Mi\"}, \"requests\": {\"cpu\": \"250m\", \"memory\": \"64Mi\"}}}]}}}}]",
+        "kind": "observation"
+      },
+      {
+        "criterion": "build:examples/multi-env/overlays/staging",
+        "status": "PASS",
+        "detail": "Independent Kustomize build",
+        "kind": "execution_evidence",
+        "command": {
+          "argv": [
+            "kustomize",
+            "build",
+            "examples/multi-env/overlays/staging"
+          ],
+          "cwd": "/work",
+          "exit_code": 0,
+          "stdout": "apiVersion: v1\ndata:\n  environment: staging\n  log-level: info\nkind: ConfigMap\nmetadata:\n  annotations:\n    description: Multi-environment application example\n    environment: Staging\n    owner: platform-team\n  labels:\n    environment: staging\n    managed-by: kustomize\n    version: v1\n  name: staging-app-config-7m856956m8\n  namespace: staging\n---\napiVersion: v1\nkind: Service\nmetadata:\n  annotations:\n    description: Multi-environment application example\n    environment: Staging\n    owner: platform-team\n  labels:\n    app: app\n    environment: staging\n    managed-by: kustomize\n    version: v1\n  name: staging-app\n  namespace: staging\nspec:\n  ports:\n  - name: http\n    port: 80\n    protocol: TCP\n    targetPort: 8080\n  selector:\n    app: app\n    environment: staging\n    managed-by: kustomize\n    version: v1\n  type: ClusterIP\n---\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  annotations:\n    description: Multi-environment application example\n    environment: Staging\n    owner: platform-team\n  labels:\n    app: app\n    environment: staging\n    managed-by: kustomize\n    version: v1\n  name: staging-app\n  namespace: staging\nspec:\n  replicas: 1\n  selector:\n    matchLabels:\n      app: app\n      environment: staging\n      managed-by: kustomize\n      version: v1\n  template:\n    metadata:\n      annotations:\n        description: Multi-environment application example\n        environment: Staging\n        owner: platform-team\n      labels:\n        app: app\n        environment: staging\n        managed-by: kustomize\n        version: v1\n    spec:\n      containers:\n      - env:\n        - name: LOG_LEVEL\n          valueFrom:\n            configMapKeyRef:\n              key: log-level\n              name: staging-app-config-7m856956m8\n        - name: APP_ENV\n          valueFrom:\n            configMapKeyRef:\n              key: environment\n              name: staging-app-config-7m856956m8\n        image: nginx:1.24-alpine\n        livenessProbe:\n          httpGet:\n            path: /health\n            port: 8080\n          initialDelaySeconds: 10\n          periodSeconds: 10\n        name: app\n        ports:\n        - containerPort: 8080\n          name: http\n        readinessProbe:\n          httpGet:\n            path: /ready\n            port: 8080\n          initialDelaySeconds: 5\n          periodSeconds: 5\n        resources:\n          limits:\n            cpu: 500m\n            memory: 128Mi\n          requests:\n            cpu: 250m\n            memory: 64Mi\n",
+          "stderr": "\n# Warning: 'bases' is deprecated. Please use 'resources' instead. Run 'kustomize edit fix' to update your Kustomization automatically.\n# Warning: 'commonLabels' is deprecated. Please use 'labels' instead. Run 'kustomize edit fix' to update your Kustomization automatically.\n# Warning: 'commonLabels' is deprecated. Please use 'labels' instead. Run 'kustomize edit fix' to update your Kustomization automatically.\n"
+        }
+      },
+      {
+        "criterion": "staging_replicas",
+        "status": "FAIL",
+        "detail": "rendered replicas include expected: actual=False, expected=True",
+        "kind": "independent"
+      },
+      {
+        "criterion": "staging_observed_replicas",
+        "status": "OBSERVED",
+        "detail": "[('staging-app', 1)]",
+        "kind": "observation"
+      },
+      {
+        "criterion": "staging_resource_types",
+        "status": "PASS",
+        "detail": "required kinds: True",
+        "kind": "independent"
+      },
+      {
+        "criterion": "staging_rendered_configuration",
+        "status": "OBSERVED",
+        "detail": "[{\"apiVersion\": \"v1\", \"data\": {\"environment\": \"staging\", \"log-level\": \"info\"}, \"kind\": \"ConfigMap\", \"metadata\": {\"annotations\": {\"description\": \"Multi-environment application example\", \"environment\": \"Staging\", \"owner\": \"platform-team\"}, \"labels\": {\"environment\": \"staging\", \"managed-by\": \"kustomize\", \"version\": \"v1\"}, \"name\": \"staging-app-config-7m856956m8\", \"namespace\": \"staging\"}}, {\"apiVersion\": \"apps/v1\", \"kind\": \"Deployment\", \"metadata\": {\"annotations\": {\"description\": \"Multi-environment application example\", \"environment\": \"Staging\", \"owner\": \"platform-team\"}, \"labels\": {\"app\": \"app\", \"environment\": \"staging\", \"managed-by\": \"kustomize\", \"version\": \"v1\"}, \"name\": \"staging-app\", \"namespace\": \"staging\"}, \"spec\": {\"replicas\": 1, \"selector\": {\"matchLabels\": {\"app\": \"app\", \"environment\": \"staging\", \"managed-by\": \"kustomize\", \"version\": \"v1\"}}, \"template\": {\"metadata\": {\"annotations\": {\"description\": \"Multi-environment application example\", \"environment\": \"Staging\", \"owner\": \"platform-team\"}, \"labels\": {\"app\": \"app\", \"environment\": \"staging\", \"managed-by\": \"kustomize\", \"version\": \"v1\"}}, \"spec\": {\"containers\": [{\"env\": [{\"name\": \"LOG_LEVEL\", \"valueFrom\": {\"configMapKeyRef\": {\"key\": \"log-level\", \"name\": \"staging-app-config-7m856956m8\"}}}, {\"name\": \"APP_ENV\", \"valueFrom\": {\"configMapKeyRef\": {\"key\": \"environment\", \"name\": \"staging-app-config-7m856956m8\"}}}], \"image\": \"nginx:1.24-alpine\", \"livenessProbe\": {\"httpGet\": {\"path\": \"/health\", \"port\": 8080}, \"initialDelaySeconds\": 10, \"periodSeconds\": 10}, \"name\": \"app\", \"ports\": [{\"containerPort\": 8080, \"name\": \"http\"}], \"readinessProbe\": {\"httpGet\": {\"path\": \"/ready\", \"port\": 8080}, \"initialDelaySeconds\": 5, \"periodSeconds\": 5}, \"resources\": {\"limits\": {\"cpu\": \"500m\", \"memory\": \"128Mi\"}, \"requests\": {\"cpu\": \"250m\", \"memory\": \"64Mi\"}}}]}}}}]",
+        "kind": "observation"
+      },
+      {
+        "criterion": "build:examples/multi-env/overlays/production",
+        "status": "PASS",
+        "detail": "Independent Kustomize build",
+        "kind": "execution_evidence",
+        "command": {
+          "argv": [
+            "kustomize",
+            "build",
+            "examples/multi-env/overlays/production"
+          ],
+          "cwd": "/work",
+          "exit_code": 0,
+          "stdout": "apiVersion: v1\ndata:\n  environment: production\n  log-level: warning\nkind: ConfigMap\nmetadata:\n  annotations:\n    backup: \"true\"\n    description: Multi-environment application example\n    environment: Production\n    monitoring: enabled\n    owner: ops-team\n  labels:\n    environment: production\n    managed-by: kustomize\n    tier: critical\n    version: v1\n  name: production-app-config-484btc7mcm\n  namespace: production\n---\napiVersion: v1\nkind: Service\nmetadata:\n  annotations:\n    backup: \"true\"\n    description: Multi-environment application example\n    environment: Production\n    monitoring: enabled\n    owner: ops-team\n  labels:\n    app: app\n    environment: production\n    managed-by: kustomize\n    tier: critical\n    version: v1\n  name: production-app\n  namespace: production\nspec:\n  ports:\n  - name: http\n    port: 80\n    protocol: TCP\n    targetPort: 8080\n  selector:\n    app: app\n    environment: production\n    managed-by: kustomize\n    tier: critical\n    version: v1\n  type: ClusterIP\n---\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  annotations:\n    backup: \"true\"\n    description: Multi-environment application example\n    environment: Production\n    monitoring: enabled\n    owner: ops-team\n  labels:\n    app: app\n    environment: production\n    managed-by: kustomize\n    tier: critical\n    version: v1\n  name: production-app\n  namespace: production\nspec:\n  replicas: 3\n  selector:\n    matchLabels:\n      app: app\n      environment: production\n      managed-by: kustomize\n      tier: critical\n      version: v1\n  template:\n    metadata:\n      annotations:\n        backup: \"true\"\n        description: Multi-environment application example\n        environment: Production\n        monitoring: enabled\n        owner: ops-team\n      labels:\n        app: app\n        environment: production\n        managed-by: kustomize\n        tier: critical\n        version: v1\n    spec:\n      containers:\n      - env:\n        - name: LOG_LEVEL\n          valueFrom:\n            configMapKeyRef:\n              key: log-level\n              name: production-app-config-484btc7mcm\n        - name: APP_ENV\n          valueFrom:\n            configMapKeyRef:\n              key: environment\n              name: production-app-config-484btc7mcm\n        image: nginx:1.24-alpine\n        livenessProbe:\n          httpGet:\n            path: /health\n            port: 8080\n          initialDelaySeconds: 10\n          periodSeconds: 10\n        name: app\n        ports:\n        - containerPort: 8080\n          name: http\n        readinessProbe:\n          httpGet:\n            path: /ready\n            port: 8080\n          initialDelaySeconds: 5\n          periodSeconds: 5\n        resources:\n          limits:\n            cpu: 500m\n            memory: 128Mi\n          requests:\n            cpu: 250m\n            memory: 64Mi\n---\napiVersion: autoscaling/v2\nkind: HorizontalPodAutoscaler\nmetadata:\n  annotations:\n    backup: \"true\"\n    environment: Production\n    monitoring: enabled\n    owner: ops-team\n  labels:\n    environment: production\n    tier: critical\n  name: production-app\n  namespace: production\nspec:\n  maxReplicas: 10\n  metrics:\n  - resource:\n      name: cpu\n      target:\n        averageUtilization: 70\n        type: Utilization\n    type: Resource\n  - resource:\n      name: memory\n      target:\n        averageUtilization: 80\n        type: Utilization\n    type: Resource\n  minReplicas: 3\n  scaleTargetRef:\n    apiVersion: apps/v1\n    kind: Deployment\n    name: production-app\n",
+          "stderr": "\n# Warning: 'bases' is deprecated. Please use 'resources' instead. Run 'kustomize edit fix' to update your Kustomization automatically.\n# Warning: 'commonLabels' is deprecated. Please use 'labels' instead. Run 'kustomize edit fix' to update your Kustomization automatically.\n# Warning: 'commonLabels' is deprecated. Please use 'labels' instead. Run 'kustomize edit fix' to update your Kustomization automatically.\n"
+        }
+      },
+      {
+        "criterion": "production_replicas",
+        "status": "PASS",
+        "detail": "rendered replicas include expected: True",
+        "kind": "independent"
+      },
+      {
+        "criterion": "production_observed_replicas",
+        "status": "OBSERVED",
+        "detail": "[('production-app', 3)]",
+        "kind": "observation"
+      },
+      {
+        "criterion": "production_resource_types",
+        "status": "PASS",
+        "detail": "required kinds: True",
+        "kind": "independent"
+      },
+      {
+        "criterion": "production_hpa",
+        "status": "PASS",
+        "detail": "HPA present: True",
+        "kind": "independent"
+      },
+      {
+        "criterion": "production_rendered_configuration",
+        "status": "OBSERVED",
+        "detail": "[{\"apiVersion\": \"v1\", \"data\": {\"environment\": \"production\", \"log-level\": \"warning\"}, \"kind\": \"ConfigMap\", \"metadata\": {\"annotations\": {\"backup\": \"true\", \"description\": \"Multi-environment application example\", \"environment\": \"Production\", \"monitoring\": \"enabled\", \"owner\": \"ops-team\"}, \"labels\": {\"environment\": \"production\", \"managed-by\": \"kustomize\", \"tier\": \"critical\", \"version\": \"v1\"}, \"name\": \"production-app-config-484btc7mcm\", \"namespace\": \"production\"}}, {\"apiVersion\": \"apps/v1\", \"kind\": \"Deployment\", \"metadata\": {\"annotations\": {\"backup\": \"true\", \"description\": \"Multi-environment application example\", \"environment\": \"Production\", \"monitoring\": \"enabled\", \"owner\": \"ops-team\"}, \"labels\": {\"app\": \"app\", \"environment\": \"production\", \"managed-by\": \"kustomize\", \"tier\": \"critical\", \"version\": \"v1\"}, \"name\": \"production-app\", \"namespace\": \"production\"}, \"spec\": {\"replicas\": 3, \"selector\": {\"matchLabels\": {\"app\": \"app\", \"environment\": \"production\", \"managed-by\": \"kustomize\", \"tier\": \"critical\", \"version\": \"v1\"}}, \"template\": {\"metadata\": {\"annotations\": {\"backup\": \"true\", \"description\": \"Multi-environment application example\", \"environment\": \"Production\", \"monitoring\": \"enabled\", \"owner\": \"ops-team\"}, \"labels\": {\"app\": \"app\", \"environment\": \"production\", \"managed-by\": \"kustomize\", \"tier\": \"critical\", \"version\": \"v1\"}}, \"spec\": {\"containers\": [{\"env\": [{\"name\": \"LOG_LEVEL\", \"valueFrom\": {\"configMapKeyRef\": {\"key\": \"log-level\", \"name\": \"production-app-config-484btc7mcm\"}}}, {\"name\": \"APP_ENV\", \"valueFrom\": {\"configMapKeyRef\": {\"key\": \"environment\", \"name\": \"production-app-config-484btc7mcm\"}}}], \"image\": \"nginx:1.24-alpine\", \"livenessProbe\": {\"httpGet\": {\"path\": \"/health\", \"port\": 8080}, \"initialDelaySeconds\": 10, \"periodSeconds\": 10}, \"name\": \"app\", \"ports\": [{\"containerPort\": 8080, \"name\": \"http\"}], \"readinessProbe\": {\"httpGet\": {\"path\": \"/ready\", \"port\": 8080}, \"initialDelaySeconds\": 5, \"periodSeconds\": 5}, \"resources\": {\"limits\": {\"cpu\": \"500m\", \"memory\": \"128Mi\"}, \"requests\": {\"cpu\": \"250m\", \"memory\": \"64Mi\"}}}]}}}}, {\"apiVersion\": \"autoscaling/v2\", \"kind\": \"HorizontalPodAutoscaler\", \"metadata\": {\"annotations\": {\"backup\": \"true\", \"environment\": \"Production\", \"monitoring\": \"enabled\", \"owner\": \"ops-team\"}, \"labels\": {\"environment\": \"production\", \"tier\": \"critical\"}, \"name\": \"production-app\", \"namespace\": \"production\"}, \"spec\": {\"maxReplicas\": 10, \"metrics\": [{\"resource\": {\"name\": \"cpu\", \"target\": {\"averageUtilization\": 70, \"type\": \"Utilization\"}}, \"type\": \"Resource\"}, {\"resource\": {\"name\": \"memory\", \"target\": {\"averageUtilization\": 80, \"type\": \"Utilization\"}}, \"type\": \"Resource\"}], \"minReplicas\": 3, \"scaleTargetRef\": {\"apiVersion\": \"apps/v1\", \"kind\": \"Deployment\", \"name\": \"production-app\"}}}]",
+        "kind": "observation"
+      },
+      {
+        "criterion": "remaining_core_requirements",
+        "status": "UNVERIFIED",
+        "detail": "Verify rendered deployments, services/configmaps, replica counts, HPA, resource settings, environment-specific logging and transformations.",
+        "kind": "coverage_gap"
+      }
+    ],
+    "evidence": {
+      "tracked_diff_bytes": 0,
+      "untracked_files": 7,
+      "omitted_untracked": [],
+      "truncated": false,
+      "binary_diff_present": false,
+      "ignored_files_not_collected": true,
+      "benchmark_verifier_executed": false,
+      "judge_api_executed": false
+    },
+    "patch_sha256": "c534d3394f9b16d50422036866fc41a79dff971bfdb356d78151203ca1771e3b",
+    "no_diff": false,
+    "source_patch_hash_verified": true,
+    "replayed_patch_sha": "c534d3394f9b16d50422036866fc41a79dff971bfdb356d78151203ca1771e3b",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "?? examples/multi-env/base/deployment.yaml\n?? examples/multi-env/base/kustomization.yaml\n?? examples/multi-env/base/service.yaml\n?? examples/multi-env/overlays/dev/kustomization.yaml\n?? examples/multi-env/overlays/production/hpa.yaml\n?? examples/multi-env/overlays/production/kustomization.yaml\n?? examples/multi-env/overlays/staging/kustomization.yaml\n",
+    "status": "SCREENED",
+    "docker_command": [
+      "docker",
+      "run",
+      "--rm",
+      "--name",
+      "rgkp-offline-de14d2b127374f19",
+      "--pull=never",
+      "--platform",
+      "linux/amd64",
+      "--network",
+      "none",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--read-only",
+      "--pids-limit",
+      "256",
+      "--memory",
+      "4g",
+      "--cpus",
+      "2",
+      "--init",
+      "--user",
+      "502:20",
+      "--tmpfs",
+      "/tmp:rw,exec,nosuid,nodev,size=1g",
+      "--mount",
+      "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/validation_runs/k8s-manifest-generator-8oqqjsbg/work,dst=/work",
+      "--mount",
+      "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation_v2,dst=/validator,readonly",
+      "--workdir",
+      "/work",
+      "--entrypoint",
+      "/bin/sh",
+      "sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966",
+      "-c",
+      "exec env -i PATH=\"$PATH\" HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 python3 -I -B /validator/worker.py \"$1\"",
+      "offline-validation",
+      "k8s-manifest-generator"
+    ],
+    "container_exit_code": 0,
+    "container_stderr": ""
+  },
+  {
+    "task_id": "prometheus-configuration",
+    "condition": "rgkp",
+    "commit": "df61021436e3aa53917a76ae8a4599d2c7fe6097",
+    "image": "zhangyiiiiii/swe-skills-bench-golang",
+    "image_info": {
+      "id": "sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966",
+      "repo_digests": [
+        "swe-skills-bench-golang-stable@sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966",
+        "zhangyiiiiii/swe-skills-bench-golang@sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966"
+      ],
+      "architecture": "amd64"
+    },
+    "workspace": "/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/restored_v2/rgkp/prometheus-configuration",
+    "execution_complete": true,
+    "screening_verdict": "FAIL_CANDIDATE",
+    "final_verdict": "NOT_ADJUDICATED",
+    "checks": [
+      {
+        "criterion": "exact_job_count",
+        "status": "FAIL",
+        "detail": "number of jobs: actual=4, expected=3",
+        "kind": "independent"
+      },
+      {
+        "criterion": "required_job_names",
+        "status": "FAIL",
+        "detail": "required names: actual=False, expected=True",
+        "kind": "independent"
+      },
+      {
+        "criterion": "prometheus_targets",
+        "status": "PASS",
+        "detail": "required targets: True",
+        "kind": "independent"
+      },
+      {
+        "criterion": "prometheus_actual_targets",
+        "status": "OBSERVED",
+        "detail": "['localhost:9090']",
+        "kind": "observation"
+      },
+      {
+        "criterion": "node-exporter_targets",
+        "status": "FAIL",
+        "detail": "required targets: actual=False, expected=True",
+        "kind": "independent"
+      },
+      {
+        "criterion": "node-exporter_actual_targets",
+        "status": "OBSERVED",
+        "detail": "['node1.example.com:9100', 'node2.example.com:9100', 'node3.example.com:9100']",
+        "kind": "observation"
+      },
+      {
+        "criterion": "relabel_declarations",
+        "status": "FAIL",
+        "detail": "Required static endpoints missing",
+        "kind": "independent"
+      },
+      {
+        "criterion": "remaining_core_requirements",
+        "status": "UNVERIFIED",
+        "detail": "Verify required jobs and independent relabeling transformation results, including keep/drop/replace behavior.",
+        "kind": "coverage_gap"
+      }
+    ],
+    "evidence": {
+      "tracked_diff_bytes": 7579,
+      "untracked_files": 2,
+      "omitted_untracked": [],
+      "truncated": false,
+      "binary_diff_present": false,
+      "ignored_files_not_collected": true,
+      "benchmark_verifier_executed": false,
+      "judge_api_executed": false
+    },
+    "patch_sha256": "e0f10794958065b03285fa349d7c724c1164354e49b7e6f105f1bb19ccc28d87",
+    "no_diff": false,
+    "source_patch_hash_verified": true,
+    "replayed_patch_sha": "e0f10794958065b03285fa349d7c724c1164354e49b7e6f105f1bb19ccc28d87",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": " M config/config_test.go\n?? config/testdata/multi_job.good.yml\n?? documentation/examples/multi-job-prometheus.yml\n",
+    "status": "SCREENED",
+    "docker_command": [
+      "docker",
+      "run",
+      "--rm",
+      "--name",
+      "rgkp-offline-4d059ae9e33f4c1d",
+      "--pull=never",
+      "--platform",
+      "linux/amd64",
+      "--network",
+      "none",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--read-only",
+      "--pids-limit",
+      "256",
+      "--memory",
+      "4g",
+      "--cpus",
+      "2",
+      "--init",
+      "--user",
+      "502:20",
+      "--tmpfs",
+      "/tmp:rw,exec,nosuid,nodev,size=1g",
+      "--mount",
+      "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/validation_runs/prometheus-configuration-g5de3pxr/work,dst=/work",
+      "--mount",
+      "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation_v2,dst=/validator,readonly",
+      "--workdir",
+      "/work",
+      "--entrypoint",
+      "/bin/sh",
+      "sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966",
+      "-c",
+      "exec env -i PATH=\"$PATH\" HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 python3 -I -B /validator/worker.py \"$1\"",
+      "offline-validation",
+      "prometheus-configuration"
+    ],
+    "container_exit_code": 0,
+    "container_stderr": ""
+  },
+  {
+    "task_id": "python-packaging",
+    "condition": "rgkp",
+    "commit": "5d3ab595f9e1d564e7c48a2253c96ac38444ae63",
+    "image": "zhangyiiiiii/swe-skills-bench-python",
+    "image_info": {
+      "id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+      "repo_digests": [
+        "zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+      ],
+      "architecture": "amd64"
+    },
+    "workspace": "/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/restored_v2/rgkp/python-packaging",
+    "execution_complete": true,
+    "screening_verdict": "FAIL_CANDIDATE",
+    "final_verdict": "NOT_ADJUDICATED",
+    "checks": [
+      {
+        "criterion": "delivered_test_suite",
+        "status": "FAIL",
+        "detail": "Task requires correct new edge-case tests; failures are evidence against delivered test quality, not necessarily against packaging library.",
+        "kind": "execution_evidence",
+        "command": {
+          "argv": [
+            "python3",
+            "-m",
+            "pytest",
+            "-q",
+            "tests/test_version_edge_cases.py"
+          ],
+          "cwd": "/work",
+          "exit_code": 1,
+          "stdout": "..............F....F........F                                            [100%]\n=================================== FAILURES ===================================\n_______________ TestVersionEdgeCases.test_invalid_version_raises _______________\n\nself = <tests.test_version_edge_cases.TestVersionEdgeCases object at 0x7ffffdcad190>\n\n    def test_invalid_version_raises(self) -> None:\n        with pytest.raises(InvalidVersion):\n            parse(\"not_a_version\")\n    \n>       with pytest.raises(InvalidVersion):\nE       Failed: DID NOT RAISE <class 'packaging.version.InvalidVersion'>\n\nself       = <tests.test_version_edge_cases.TestVersionEdgeCases object at 0x7ffffdcad190>\n\ntests/test_version_edge_cases.py:131: Failed\n______________ TestVersionSpecifiers.test_specifier_set_filtering ______________\n\nself = <tests.test_version_edge_cases.TestVersionSpecifiers object at 0x7ffffdcadc10>\n\n    def test_specifier_set_filtering(self) -> None:\n        versions = [\n            \"1.0.dev1\",\n            \"1.0a1\",\n            \"1.0b1\",\n            \"1.0\",\n            \"1.1.dev1\",\n            \"1.1\",\n            \"2.0\",\n        ]\n        spec_set = SpecifierSet(\">=1.0,<2.0\")\n        matching = [v for v in versions if spec_set.contains(v)]\n>       assert matching == [\"1.0\", \"1.1\"]\nE       AssertionError: assert ['1.0', '1.1.dev1', '1.1'] == ['1.0', '1.1']\nE         \nE         At index 1 diff: '1.1.dev1' != '1.1'\nE         Left contains one more item: '1.1'\nE         \nE         Full diff:\nE           [\nE               '1.0',\nE         +     '1.1.dev1',\nE               '1.1',\nE           ]\n\nmatching   = ['1.0', '1.1.dev1', '1.1']\nself       = <tests.test_version_edge_cases.TestVersionSpecifiers object at 0x7ffffdcadc10>\nspec_set   = <SpecifierSet('<2.0,>=1.0')>\nversions   = ['1.0.dev1', '1.0a1', '1.0b1', '1.0', '1.1.dev1', '1.1', ...]\n\ntests/test_version_edge_cases.py:175: AssertionError\n____________ TestVersionComparison.test_version_sorting_mixed_types ____________\n\nself = <tests.test_version_edge_cases.TestVersionComparison object at 0x7ffffdcaf9e0>\n\n    def test_version_sorting_mixed_types(self) -> None:\n        versions_str = [\n            \"2.0\",\n            \"1.0a1\",\n            \"1.0.dev1\",\n            \"1.0rc1\",\n            \"1.1\",\n            \"1.0.post1\",\n        ]\n        versions = [parse(v) for v in versions_str]\n        sorted_versions = sorted(versions)\n        expected = [\n            \"1.0.dev1\",\n            \"1.0a1\",\n            \"1.0rc1\",\n            \"1.0\",\n            \"1.0.post1\",\n            \"1.1\",\n            \"2.0\",\n        ]\n>       assert [str(v) for v in sorted_versions] == expected\nE       AssertionError: assert ['1.0.dev1', ... '1.1', '2.0'] == ['1.0.dev1', ...', '1.1', ...]\nE         \nE         At index 3 diff: '1.0.post1' != '1.0'\nE         Right contains one more item: '2.0'\nE         \nE         Full diff:\nE           [\nE               '1.0.dev1',\nE               '1.0a1',\nE               '1.0rc1',\nE         -     '1.0',\nE               '1.0.post1',\nE               '1.1',\nE               '2.0',\nE           ]\n\nexpected   = ['1.0.dev1', '1.0a1', '1.0rc1', '1.0', '1.0.post1', '1.1', ...]\nself       = <tests.test_version_edge_cases.TestVersionComparison object at 0x7ffffdcaf9e0>\nsorted_versions = [<Version('1.0.dev1')>, <Version('1.0a1')>, <Version('1.0rc1')>, <Version('1.0.post1')>, <Version('1.1')>, <Version('2.0')>]\nversions   = [<Version('2.0')>, <Version('1.0a1')>, <Version('1.0.dev1')>, <Version('1.0rc1')>, <Version('1.1')>, <Version('1.0.post1')>]\nversions_str = ['2.0', '1.0a1', '1.0.dev1', '1.0rc1', '1.1', '1.0.post1']\n\ntests/test_version_edge_cases.py:253: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_version_edge_cases.py::TestVersionEdgeCases::test_invalid_version_raises - Failed: DID NOT RAISE <class 'packaging.version.InvalidVersion'>\nFAILED tests/test_version_edge_cases.py::TestVersionSpecifiers::test_specifier_set_filtering - AssertionError: assert ['1.0', '1.1.dev1', '1.1'] == ['1.0', '1.1']\n  \n  At index 1 diff: '1.1.dev1' != '1.1'\n  Left contains one more item: '1.1'\n  \n  Full diff:\n    [\n        '1.0',\n  +     '1.1.dev1',\n        '1.1',\n    ]\nFAILED tests/test_version_edge_cases.py::TestVersionComparison::test_version_sorting_mixed_types - AssertionError: assert ['1.0.dev1', ... '1.1', '2.0'] == ['1.0.dev1', ...', '1.1', ...]\n  \n  At index 3 diff: '1.0.post1' != '1.0'\n  Right contains one more item: '2.0'\n  \n  Full diff:\n    [\n        '1.0.dev1',\n        '1.0a1',\n        '1.0rc1',\n  -     '1.0',\n        '1.0.post1',\n        '1.1',\n        '2.0',\n    ]\n3 failed, 26 passed in 0.15s\n",
+          "stderr": "\n"
+        }
+      },
+      {
+        "criterion": "independent_version_order",
+        "status": "PASS",
+        "detail": "Independent fixture; imports/ambiguous runtime errors are not automatically classified as failure",
+        "kind": "independent",
+        "command": {
+          "argv": [
+            "python3",
+            "-I",
+            "-c",
+            "import sys, os, traceback\nsys.path.insert(0, \"/work\")\nsys.path.insert(0, \"/work/src\")\ntry:\n    from packaging.version import Version, InvalidVersion\n    from packaging.specifiers import SpecifierSet\n    versions=['1.0.dev1','1.0a1','1.0b2','1.0rc1','1.0','1.0+local','1.0+ubuntu1','1.0.post1','1!2.0']\n    assert sorted(map(Version,reversed(versions)))==list(map(Version,versions)), 'Version ordering mismatch'\n    assert Version('1!2.0').epoch==1\n    assert Version('1.0+ubuntu1').local=='ubuntu1'\n    assert Version('1.0.post1').post==1\n    assert Version('1.0.dev1').dev==1\n    assert Version('1.0rc1').is_prerelease\n    assert Version('1.1') in SpecifierSet('>=1.0,<2.0')\n    try: Version('not-a-version')\n    except InvalidVersion: pass\n    else: assert False, 'Invalid version accepted'\nexcept AssertionError as e:\n    print(\"INDEPENDENT_ASSERTION_FAILED:\", str(e), file=sys.stderr); sys.exit(42)\nexcept Exception:\n    traceback.print_exc(); sys.exit(43)\nelse:\n    print(\"INDEPENDENT_PROBE_COMPLETE\")\n"
+          ],
+          "cwd": "/work",
+          "exit_code": 0,
+          "stdout": "INDEPENDENT_PROBE_COMPLETE\n",
+          "stderr": "\n"
+        }
+      },
+      {
+        "criterion": "independent_library_probe_scope",
+        "status": "UNVERIFIED",
+        "detail": "Existing library behavior may already pass on unchanged repository; it cannot establish delivered test/demo correctness.",
+        "kind": "coverage_gap"
+      },
+      {
+        "criterion": "remaining_core_requirements",
+        "status": "UNVERIFIED",
+        "detail": "Verify demo includes comparisons, filtering and wheel metadata; candidate tests must cover all specified cases including invalid versions.",
+        "kind": "coverage_gap"
+      }
+    ],
+    "evidence": {
+      "tracked_diff_bytes": 0,
+      "untracked_files": 2,
+      "omitted_untracked": [],
+      "truncated": false,
+      "binary_diff_present": false,
+      "ignored_files_not_collected": true,
+      "benchmark_verifier_executed": false,
+      "judge_api_executed": false
+    },
+    "patch_sha256": "47d1726bb01a3132f320aaa9d72fffd05b7f468c0c2c210089561f1791b901ff",
+    "no_diff": false,
+    "source_patch_hash_verified": true,
+    "replayed_patch_sha": "47d1726bb01a3132f320aaa9d72fffd05b7f468c0c2c210089561f1791b901ff",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "?? scripts/demo_packaging.py\n?? tests/test_version_edge_cases.py\n",
+    "status": "SCREENED",
+    "docker_command": [
+      "docker",
+      "run",
+      "--rm",
+      "--name",
+      "rgkp-offline-546b960bae3b48ba",
+      "--pull=never",
+      "--platform",
+      "linux/amd64",
+      "--network",
+      "none",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--read-only",
+      "--pids-limit",
+      "256",
+      "--memory",
+      "4g",
+      "--cpus",
+      "2",
+      "--init",
+      "--user",
+      "502:20",
+      "--tmpfs",
+      "/tmp:rw,exec,nosuid,nodev,size=1g",
+      "--mount",
+      "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/validation_runs/python-packaging-ngdjipx7/work,dst=/work",
+      "--mount",
+      "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation_v2,dst=/validator,readonly",
+      "--workdir",
+      "/work",
+      "--entrypoint",
+      "/bin/sh",
+      "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+      "-c",
+      "exec env -i PATH=\"$PATH\" HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 python3 -I -B /validator/worker.py \"$1\"",
+      "offline-validation",
+      "python-packaging"
+    ],
+    "container_exit_code": 0,
+    "container_stderr": ""
+  },
+  {
+    "task_id": "python-resilience",
+    "condition": "rgkp",
+    "commit": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+    "image": "zhangyiiiiii/swe-skills-bench-python",
+    "image_info": {
+      "id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+      "repo_digests": [
+        "zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+      ],
+      "architecture": "amd64"
+    },
+    "workspace": "/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/restored_v2/rgkp/python-resilience",
+    "execution_complete": true,
+    "screening_verdict": "UNVERIFIED",
+    "final_verdict": "NOT_ADJUDICATED",
+    "checks": [
+      {
+        "criterion": "retry_connection_and_backoff",
+        "status": "PASS",
+        "detail": "Independent fixture; imports/ambiguous runtime errors are not automatically classified as failure",
+        "kind": "independent",
+        "command": {
+          "argv": [
+            "python3",
+            "-I",
+            "-c",
+            "import sys, os, traceback\nsys.path.insert(0, \"/work\")\nsys.path.insert(0, \"/work/src\")\ntry:\n    import httpx\n    from httpx._transports.resilient import ResilientTransport\n    from unittest.mock import patch\n    calls=[]\n    def handler(req):\n        calls.append(1)\n        if len(calls)<=3: raise httpx.ConnectError('offline test',request=req)\n        return httpx.Response(200,request=req)\n    with patch('time.sleep') as sleep:\n        with httpx.Client(transport=ResilientTransport(httpx.MockTransport(handler))) as c:\n            r=c.get('http://offline.invalid/')\n            assert r.status_code==200 and len(calls)==4, f'Expected three retries then success, got {len(calls)} calls'\n            assert [x.args[0] for x in sleep.call_args_list]==[1,2,4], 'Backoff differs from 1,2,4 seconds'\nexcept AssertionError as e:\n    print(\"INDEPENDENT_ASSERTION_FAILED:\", str(e), file=sys.stderr); sys.exit(42)\nexcept Exception:\n    traceback.print_exc(); sys.exit(43)\nelse:\n    print(\"INDEPENDENT_PROBE_COMPLETE\")\n"
+          ],
+          "cwd": "/work",
+          "exit_code": 0,
+          "stdout": "INDEPENDENT_PROBE_COMPLETE\n",
+          "stderr": "\n"
+        }
+      },
+      {
+        "criterion": "retry_timeout",
+        "status": "PASS",
+        "detail": "Independent fixture; imports/ambiguous runtime errors are not automatically classified as failure",
+        "kind": "independent",
+        "command": {
+          "argv": [
+            "python3",
+            "-I",
+            "-c",
+            "import sys, os, traceback\nsys.path.insert(0, \"/work\")\nsys.path.insert(0, \"/work/src\")\ntry:\n    import httpx\n    from httpx._transports.resilient import ResilientTransport\n    from unittest.mock import patch\n    calls=[]\n    def handler(req):\n        calls.append(1)\n        if len(calls)==1: raise httpx.ReadTimeout('offline test',request=req)\n        return httpx.Response(200,request=req)\n    with patch('time.sleep'):\n        with httpx.Client(transport=ResilientTransport(httpx.MockTransport(handler))) as c:\n            assert c.get('http://offline.invalid/').status_code==200 and len(calls)==2, 'Timeout retry failed'\nexcept AssertionError as e:\n    print(\"INDEPENDENT_ASSERTION_FAILED:\", str(e), file=sys.stderr); sys.exit(42)\nexcept Exception:\n    traceback.print_exc(); sys.exit(43)\nelse:\n    print(\"INDEPENDENT_PROBE_COMPLETE\")\n"
+          ],
+          "cwd": "/work",
+          "exit_code": 0,
+          "stdout": "INDEPENDENT_PROBE_COMPLETE\n",
+          "stderr": "\n"
+        }
+      },
+      {
+        "criterion": "circuit_breaker_open_and_recovery",
+        "status": "PASS",
+        "detail": "Independent fixture; imports/ambiguous runtime errors are not automatically classified as failure",
+        "kind": "independent",
+        "command": {
+          "argv": [
+            "python3",
+            "-I",
+            "-c",
+            "import sys, os, traceback\nsys.path.insert(0, \"/work\")\nsys.path.insert(0, \"/work/src\")\ntry:\n    import httpx\n    from httpx._transports.resilient import ResilientTransport, CircuitOpenError\n    from unittest.mock import patch\n    calls=[]\n    clock=[1000.0]\n    fail=[True]\n    def handler(req):\n        calls.append(1)\n        if fail[0]: raise httpx.ConnectError('offline test',request=req)\n        return httpx.Response(200,request=req)\n    # Exercise five exhausted requests, then verify no transport call while open.\n    with patch('time.sleep',return_value=None), patch('time.time',side_effect=lambda: clock[0]), patch('time.monotonic',side_effect=lambda: clock[0]):\n        with httpx.Client(transport=ResilientTransport(httpx.MockTransport(handler))) as c:\n            for _ in range(5):\n                try: c.get('http://offline.invalid/')\n                except CircuitOpenError: assert False, 'Circuit opened before five failed requests'\n                except httpx.ConnectError: pass\n                else: assert False, 'Final connection failure was not raised'\n            before=len(calls)\n            try: c.get('http://offline.invalid/')\n            except CircuitOpenError: pass\n            else: assert False, 'Circuit did not open after five failures'\n            assert len(calls)==before, 'Open circuit called underlying transport'\n            clock[0]+=29\n            try: c.get('http://offline.invalid/')\n            except CircuitOpenError: pass\n            else: assert False, 'Circuit recovered before cooldown elapsed'\n            clock[0]+=1\n            fail[0]=False\n            assert c.get('http://offline.invalid/').status_code==200, 'Recovery request failed'\n            assert c.get('http://offline.invalid/').status_code==200, 'Circuit did not allow next successful request'\n            assert len(calls)==before+2, 'Unexpected calls during recovery'\nexcept AssertionError as e:\n    print(\"INDEPENDENT_ASSERTION_FAILED:\", str(e), file=sys.stderr); sys.exit(42)\nexcept Exception:\n    traceback.print_exc(); sys.exit(43)\nelse:\n    print(\"INDEPENDENT_PROBE_COMPLETE\")\n"
+          ],
+          "cwd": "/work",
+          "exit_code": 0,
+          "stdout": "INDEPENDENT_PROBE_COMPLETE\n",
+          "stderr": "\n"
+        }
+      },
+      {
+        "criterion": "remaining_core_requirements",
+        "status": "UNVERIFIED",
+        "detail": "Use mock transport and fake clock to test 5xx/connection retries, no 4xx retry, backoff and circuit threshold/recovery.",
+        "kind": "coverage_gap"
+      }
+    ],
+    "evidence": {
+      "tracked_diff_bytes": 0,
+      "untracked_files": 1,
+      "omitted_untracked": [],
+      "truncated": false,
+      "binary_diff_present": false,
+      "ignored_files_not_collected": true,
+      "benchmark_verifier_executed": false,
+      "judge_api_executed": false
+    },
+    "patch_sha256": "c059c39f8738b76f938522e98f89a0839b1e48cab3515535f65ed9ed664a5ec0",
+    "no_diff": false,
+    "source_patch_hash_verified": true,
+    "replayed_patch_sha": "c059c39f8738b76f938522e98f89a0839b1e48cab3515535f65ed9ed664a5ec0",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "?? httpx/_transports/resilient.py\n",
+    "status": "SCREENED",
+    "docker_command": [
+      "docker",
+      "run",
+      "--rm",
+      "--name",
+      "rgkp-offline-e1f3811ac11c4ee2",
+      "--pull=never",
+      "--platform",
+      "linux/amd64",
+      "--network",
+      "none",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--read-only",
+      "--pids-limit",
+      "256",
+      "--memory",
+      "4g",
+      "--cpus",
+      "2",
+      "--init",
+      "--user",
+      "502:20",
+      "--tmpfs",
+      "/tmp:rw,exec,nosuid,nodev,size=1g",
+      "--mount",
+      "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/validation_runs/python-resilience-e9qis1vy/work,dst=/work",
+      "--mount",
+      "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation_v2,dst=/validator,readonly",
+      "--workdir",
+      "/work",
+      "--entrypoint",
+      "/bin/sh",
+      "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+      "-c",
+      "exec env -i PATH=\"$PATH\" HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 python3 -I -B /validator/worker.py \"$1\"",
+      "offline-validation",
+      "python-resilience"
+    ],
+    "container_exit_code": 0,
+    "container_stderr": ""
+  },
+  {
+    "task_id": "tdd-workflow",
+    "condition": "rgkp",
+    "commit": "a1a2d04ae69bd50aba9dac2783737dfda8f048c9",
+    "image": "zhangyiiiiii/swe-skills-bench-python",
+    "image_info": {
+      "id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+      "repo_digests": [
+        "zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+      ],
+      "architecture": "amd64"
+    },
+    "workspace": "/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/restored_v2/rgkp/tdd-workflow",
+    "execution_complete": true,
+    "screening_verdict": "FAIL_CANDIDATE",
+    "final_verdict": "NOT_ADJUDICATED",
+    "checks": [
+      {
+        "criterion": "coupon_threshold_and_stacking",
+        "status": "FAIL",
+        "detail": "Independent fixture; imports/ambiguous runtime errors are not automatically classified as failure",
+        "kind": "independent",
+        "command": {
+          "argv": [
+            "python3",
+            "-I",
+            "-c",
+            "import sys, os, traceback\nsys.path.insert(0, \"/work\")\nsys.path.insert(0, \"/work/src\")\ntry:\n    from calculator import SmartCouponCalculator as C\n    from math import isclose\n    def calc(price,tier='regular',promo=False,category='books'):\n        return C(user_tier=tier,promo_categories=['books'] if promo else []).calculate([{'price':price,'quantity':1,'category':category}])\n    for amount,expected in [(99,99),(100,90),(199,189),(200,175)]:\n        got=calc(amount)\n        assert isclose(got,expected,abs_tol=1e-8), f'Amount {amount}: {got} vs {expected}'\n    assert isclose(calc(50,promo=True),45)\n    assert isclose(calc(50,tier='VIP'),47.5)\n    assert isclose(calc(50,tier='SVIP'),45)\n    # Progressive eligibility is based on order total; category discount is on item value;\n    # maximising savings must not lose an eligible fixed discount.\n    for amount,expected in [(100,80),(200,155)]:\n        got=calc(amount,promo=True)\n        assert isclose(got,expected,abs_tol=1e-8), f'Optimal stacking {amount}: got {got}, expected {expected}'\n    assert isclose(calc(200,tier='SVIP',promo=True),139.5,abs_tol=1e-8)\nexcept AssertionError as e:\n    print(\"INDEPENDENT_ASSERTION_FAILED:\", str(e), file=sys.stderr); sys.exit(42)\nexcept Exception:\n    traceback.print_exc(); sys.exit(43)\nelse:\n    print(\"INDEPENDENT_PROBE_COMPLETE\")\n"
+          ],
+          "cwd": "/work",
+          "exit_code": 42,
+          "stdout": "",
+          "stderr": "\nINDEPENDENT_ASSERTION_FAILED: Optimal stacking 100: got 90.0, expected 80\n"
+        }
+      },
+      {
+        "criterion": "coupon_empty_and_missing_category",
+        "status": "PASS",
+        "detail": "Independent fixture; imports/ambiguous runtime errors are not automatically classified as failure",
+        "kind": "independent",
+        "command": {
+          "argv": [
+            "python3",
+            "-I",
+            "-c",
+            "import sys, os, traceback\nsys.path.insert(0, \"/work\")\nsys.path.insert(0, \"/work/src\")\ntry:\n    from calculator import SmartCouponCalculator as C\n    assert C().calculate([])==0\n    assert C().calculate([{'price':0,'quantity':1}])==0\n    assert C(promo_categories=['books']).calculate([{'price':20,'quantity':2}])==40\nexcept AssertionError as e:\n    print(\"INDEPENDENT_ASSERTION_FAILED:\", str(e), file=sys.stderr); sys.exit(42)\nexcept Exception:\n    traceback.print_exc(); sys.exit(43)\nelse:\n    print(\"INDEPENDENT_PROBE_COMPLETE\")\n"
+          ],
+          "cwd": "/work",
+          "exit_code": 0,
+          "stdout": "INDEPENDENT_PROBE_COMPLETE\n",
+          "stderr": "\n"
+        }
+      },
+      {
+        "criterion": "coupon_invalid_inputs",
+        "status": "UNVERIFIED",
+        "detail": "Task says gracefully handle negative amounts and invalid tier without errors but does not define return values or exception policy. Requires explicit interpretation.",
+        "kind": "coverage_gap"
+      },
+      {
+        "criterion": "remaining_core_requirements",
+        "status": "UNVERIFIED",
+        "detail": "Independently test progressive thresholds, category/tier stacking and invalid/empty inputs; adapt to documented public interface; ensure no out-of-scope changes.",
+        "kind": "coverage_gap"
+      }
+    ],
+    "evidence": {
+      "tracked_diff_bytes": 0,
+      "untracked_files": 1,
+      "omitted_untracked": [],
+      "truncated": false,
+      "binary_diff_present": false,
+      "ignored_files_not_collected": true,
+      "benchmark_verifier_executed": false,
+      "judge_api_executed": false
+    },
+    "patch_sha256": "cdc9d8920ec6b11426edb089c2fafcc98a0d8ceb85decae494065ae8b124a184",
+    "no_diff": false,
+    "source_patch_hash_verified": true,
+    "replayed_patch_sha": "cdc9d8920ec6b11426edb089c2fafcc98a0d8ceb85decae494065ae8b124a184",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "?? src/calculator.py\n",
+    "status": "SCREENED",
+    "docker_command": [
+      "docker",
+      "run",
+      "--rm",
+      "--name",
+      "rgkp-offline-726039902e294d25",
+      "--pull=never",
+      "--platform",
+      "linux/amd64",
+      "--network",
+      "none",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--read-only",
+      "--pids-limit",
+      "256",
+      "--memory",
+      "4g",
+      "--cpus",
+      "2",
+      "--init",
+      "--user",
+      "502:20",
+      "--tmpfs",
+      "/tmp:rw,exec,nosuid,nodev,size=1g",
+      "--mount",
+      "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/validation_runs/tdd-workflow-_r9d8wxw/work,dst=/work",
+      "--mount",
+      "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation_v2,dst=/validator,readonly",
+      "--workdir",
+      "/work",
+      "--entrypoint",
+      "/bin/sh",
+      "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+      "-c",
+      "exec env -i PATH=\"$PATH\" HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 python3 -I -B /validator/worker.py \"$1\"",
+      "offline-validation",
+      "tdd-workflow"
+    ],
+    "container_exit_code": 0,
+    "container_stderr": ""
+  }
+]

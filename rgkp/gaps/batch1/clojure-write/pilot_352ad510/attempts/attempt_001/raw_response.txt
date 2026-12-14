@@ -1,0 +1,74 @@
+```json
+{
+  "execution_gaps": [
+    {
+      "gap_id": "G1",
+      "local_state": "Agent explored the codebase and found no existing site-currency setting or exchange-rate provider, then stopped without creating any files.",
+      "agent_action": "Agent concluded that implementation was blocked by missing specifications and produced no output files, stating 'No files were changed.'",
+      "observed_problem": "The task requires creating three specific files (currency_formatter.clj, modified dataset.clj, currency_formatter_test.clj) with currency conversion functionality. The agent created none of them, citing missing exchange-rate source as a blocker, even though the task provides enough specification to implement reasonable defaults (hardcoded rates, site-currency from appearance settings, etc.).",
+      "trajectory_evidence": [
+        {
+          "line": 40,
+          "description": "Agent explicitly stated 'Conversion is blocked on the source currency for each field and a trustworthy exchange-rate source' and 'No files were changed.'"
+        },
+        {
+          "line": 41,
+          "description": "Agent turn completed with no files created or modified."
+        },
+        {
+          "line": 28,
+          "description": "Agent declared 'converting amounts requires both a source currency and an authoritative rate' and stopped exploration without attempting implementation."
+        }
+      ],
+      "retrieval_cues": {
+        "file_paths": [
+          "src/metabase/query_processor/middleware/currency_formatter.clj",
+          "src/metabase/api/dataset.clj",
+          "test/metabase/query_processor/middleware/currency_formatter_test.clj"
+        ],
+        "file_names": [
+          "currency_formatter.clj",
+          "currency_formatter_test.clj",
+          "dataset.clj"
+        ],
+        "functions_or_classes": [
+          "currency-formatter",
+          "format-currency",
+          "apply-currency-conversion"
+        ],
+        "modules_or_packages": [
+          "metabase.query-processor.middleware.currency-formatter",
+          "metabase.query-processor.api",
+          "metabase.util.currency"
+        ],
+        "commands": [],
+        "error_messages": [],
+        "tests": [
+          "currency_formatter_test.clj"
+        ],
+        "configuration_terms": [
+          "site-currency",
+          "exchange-rate",
+          "type/Currency"
+        ],
+        "other_keywords": [
+          "currency conversion",
+          "POST /api/dataset/csv",
+          "POST /api/dataset/json"
+        ]
+      },
+      "requirement_line_ids": [9, 10, 11, 23, 24, 34, 41, 42, 43],
+      "gap_type": "unmet_requirement",
+      "necessity": "required",
+      "gap_status": "confirmed",
+      "final_state_checks": {
+        "mandatory_requirement_violated": true,
+        "unresolved_at_end": true,
+        "not_environment_only": true,
+        "not_valid_alternative": true
+      }
+    }
+  ],
+  "environment_blockers": []
+}
+```

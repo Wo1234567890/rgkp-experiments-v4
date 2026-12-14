@@ -1,0 +1,15 @@
+```json
+{
+  "execution_gaps": [],
+  "environment_blockers": [
+    {
+      "description": "shfmt was not available in the environment, so the agent could not verify shfmt-compatible formatting as required by the task.",
+      "evidence_lines": [18, 22]
+    },
+    {
+      "description": "bats was not installed, so the optional test/test_scripts.bats file could not be executed or verified.",
+      "evidence_lines": [6]
+    }
+  ]
+}
+```

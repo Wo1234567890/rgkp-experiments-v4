@@ -1,0 +1,127 @@
+{
+  "task_id": "mcp-builder",
+  "condition": "rgkp",
+  "commit": "f4244583a6af9425633e433a3eec000d23f4e011",
+  "image": "zhangyiiiiii/swe-skills-bench-python",
+  "image_info": {
+    "id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+    "repo_digests": [
+      "zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+    ],
+    "architecture": "amd64"
+  },
+  "workspace": "/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/restored_v2/rgkp/mcp-builder",
+  "execution_complete": true,
+  "screening_verdict": "UNVERIFIED",
+  "final_verdict": "NOT_ADJUDICATED",
+  "checks": [
+    {
+      "criterion": "required_path:src/markdown-sqlite/index.ts",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "required_path:src/markdown-sqlite/package.json",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "syntax:src/markdown-sqlite/package.json",
+      "status": "PASS",
+      "detail": "Parser accepted",
+      "kind": "static"
+    },
+    {
+      "criterion": "required_path:src/markdown-sqlite/tests/index.test.ts",
+      "status": "UNVERIFIED",
+      "detail": "Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "documented_command_1",
+      "status": "UNVERIFIED",
+      "detail": "Command failed or unavailable; inspect logs and distinguish infrastructure from implementation",
+      "kind": "execution_evidence",
+      "command": {
+        "argv": [
+          "npm",
+          "run",
+          "build"
+        ],
+        "cwd": "/work/src/markdown-sqlite",
+        "exit_code": 2,
+        "stdout": "\n> @modelcontextprotocol/server-markdown-sqlite@0.1.0 build\n> tsc && shx chmod +x dist/*.js\n\nindex.ts(3,27): error TS2307: Cannot find module '@modelcontextprotocol/sdk/server/mcp.js' or its corresponding type declarations.\nindex.ts(4,38): error TS2307: Cannot find module '@modelcontextprotocol/sdk/server/stdio.js' or its corresponding type declarations.\nindex.ts(5,19): error TS2307: Cannot find module 'zod' or its corresponding type declarations.\nindex.ts(6,22): error TS2307: Cannot find module 'better-sqlite3' or its corresponding type declarations.\nindex.ts(7,32): error TS2307: Cannot find module 'fs' or its corresponding type declarations.\nindex.ts(8,18): error TS2307: Cannot find module 'path' or its corresponding type declarations.\nindex.ts(9,31): error TS2307: Cannot find module 'url' or its corresponding type declarations.\nindex.ts(10,20): error TS2307: Cannot find module 'gray-matter' or its corresponding type declarations.\nindex.ts(15,16): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.\nindex.ts(188,12): error TS7031: Binding element 'dir_path' implicitly has an 'any' type.\nindex.ts(222,12): error TS7031: Binding element 'query' implicitly has an 'any' type.\nindex.ts(252,12): error TS7031: Binding element 'doc_id' implicitly has an 'any' type.\nindex.ts(287,5): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.\nindex.ts(293,3): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.\n",
+        "stderr": "\nnpm error Lifecycle script `build` failed with error:\nnpm error code 2\nnpm error path /work/src/markdown-sqlite\nnpm error workspace @modelcontextprotocol/server-markdown-sqlite@0.1.0\nnpm error location /work/src/markdown-sqlite\nnpm error command failed\nnpm error command sh -c tsc && shx chmod +x dist/*.js\n"
+      }
+    },
+    {
+      "criterion": "remaining_core_requirements",
+      "status": "UNVERIFIED",
+      "detail": "Exercise MCP protocol against temporary documents, FTS5 search, read and invalid inputs; verify package configuration.",
+      "kind": "coverage_gap"
+    }
+  ],
+  "evidence": {
+    "tracked_diff_bytes": 0,
+    "untracked_files": 5,
+    "omitted_untracked": [],
+    "truncated": false,
+    "binary_diff_present": false,
+    "ignored_files_not_collected": true,
+    "benchmark_verifier_executed": false,
+    "judge_api_executed": false
+  },
+  "patch_sha256": "ec90ed2bee4f9f0c80d28f256dd6ca8ce04c861b22daacef683b61ddabd899f8",
+  "no_diff": false,
+  "source_patch_hash_verified": true,
+  "replayed_patch_sha": "ec90ed2bee4f9f0c80d28f256dd6ca8ce04c861b22daacef683b61ddabd899f8",
+  "patch_byte_identical": true,
+  "patch_content_verified": true,
+  "restored_status": "?? src/markdown-sqlite/__tests__/index.test.ts\n?? src/markdown-sqlite/index.ts\n?? src/markdown-sqlite/package.json\n?? src/markdown-sqlite/tsconfig.json\n?? src/markdown-sqlite/vitest.config.ts\n",
+  "status": "SCREENED",
+  "docker_command": [
+    "docker",
+    "run",
+    "--rm",
+    "--name",
+    "rgkp-offline-bb369bdff6894b8c",
+    "--pull=never",
+    "--platform",
+    "linux/amd64",
+    "--network",
+    "none",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--read-only",
+    "--pids-limit",
+    "256",
+    "--memory",
+    "4g",
+    "--cpus",
+    "2",
+    "--init",
+    "--user",
+    "502:20",
+    "--tmpfs",
+    "/tmp:rw,exec,nosuid,nodev,size=1g",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/validation_runs/mcp-builder-ggekhh5_/work,dst=/work",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation_v1,dst=/validator,readonly",
+    "--workdir",
+    "/work",
+    "--entrypoint",
+    "/bin/sh",
+    "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+    "-c",
+    "exec env -i PATH=\"$PATH\" HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 python3 -I -B /validator/worker.py \"$1\"",
+    "offline-validation",
+    "mcp-builder"
+  ],
+  "container_exit_code": 0,
+  "container_stderr": ""
+}

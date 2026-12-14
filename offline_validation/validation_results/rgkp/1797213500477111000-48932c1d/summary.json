@@ -1,0 +1,19 @@
+{
+  "total_tasks": 47,
+  "statuses": {
+    "SCREENED": 47
+  },
+  "screening_verdicts": {
+    "UNVERIFIED": 43,
+    "FAIL_CANDIDATE": 4
+  },
+  "criterion_statuses": {
+    "PASS": 212,
+    "UNVERIFIED": 109,
+    "FAIL": 4
+  },
+  "tasks_with_independent_checks": 14,
+  "final_task_pass_rate": null,
+  "additional_llm_api_calls": 0,
+  "note": "No final PASS verdicts: remaining requirements require independent adjudication. Do not report screening counts as benchmark pass rate."
+}

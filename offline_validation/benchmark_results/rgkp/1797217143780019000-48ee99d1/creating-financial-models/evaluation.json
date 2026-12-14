@@ -1,0 +1,45 @@
+{
+  "instance_id": "batch1/creating-financial-models",
+  "status": "fail",
+  "passed": false,
+  "checks": [
+    {
+      "level": "L1",
+      "method": "build_check",
+      "params": {
+        "build_command": "cmake -DCMAKE_BUILD_TYPE=Release -B build && cmake --build build --target quantlib-test-suite",
+        "expected_exit_code": 0,
+        "timeout": 3600
+      },
+      "command": "cmake -DCMAKE_BUILD_TYPE=Release -B build && cmake --build build --target quantlib-test-suite",
+      "exit_code": 1,
+      "stdout": "-- The CXX compiler identification is GNU 13.3.0\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/c++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Configuring incomplete, errors occurred!\n",
+      "stderr": "CMake Error at /usr/share/cmake-3.28/Modules/FindPackageHandleStandardArgs.cmake:230 (message):\n  Could NOT find Boost (missing: Boost_INCLUDE_DIR) (Required is at least\n  version \"1.58.0\")\nCall Stack (most recent call first):\n  /usr/share/cmake-3.28/Modules/FindPackageHandleStandardArgs.cmake:600 (_FPHSA_FAILURE_MESSAGE)\n  /usr/share/cmake-3.28/Modules/FindBoost.cmake:2393 (find_package_handle_standard_args)\n  CMakeLists.txt:164 (find_package)\n\n\n",
+      "status": "fail"
+    },
+    {
+      "level": "L2",
+      "method": "unit_test",
+      "params": {
+        "test_command": "python -m pytest /workspace/tests/test_creating_financial_models.py -v --tb=short",
+        "min_pass_rate": 1.0,
+        "timeout": 600
+      },
+      "command": "python -m pytest /workspace/tests/test_creating_financial_models.py -v --tb=short --junitxml=/tmp/rgkp-2ffcdcb93ac04b1ea9f533b7122cf8e5.xml",
+      "exit_code": 0,
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace\nplugins: anyio-4.12.1\ncollecting ... collected 10 items\n\n../tests/test_creating_financial_models.py::TestCreatingFinancialModels::test_model_file_exists PASSED [ 10%]\n../tests/test_creating_financial_models.py::TestCreatingFinancialModels::test_example_script_exists PASSED [ 20%]\n../tests/test_creating_financial_models.py::TestCreatingFinancialModels::test_quantlib_usage PASSED [ 30%]\n../tests/test_creating_financial_models.py::TestCreatingFinancialModels::test_term_structure PASSED [ 40%]\n../tests/test_creating_financial_models.py::TestCreatingFinancialModels::test_pricing_engine PASSED [ 50%]\n../tests/test_creating_financial_models.py::TestCreatingFinancialModels::test_option_definition PASSED [ 60%]\n../tests/test_creating_financial_models.py::TestCreatingFinancialModels::test_npv_calculation PASSED [ 70%]\n../tests/test_creating_financial_models.py::TestCreatingFinancialModels::test_market_data PASSED [ 80%]\n../tests/test_creating_financial_models.py::TestCreatingFinancialModels::test_date_handling PASSED [ 90%]\n../tests/test_creating_financial_models.py::TestCreatingFinancialModels::test_python_demo_runs SKIPPED [100%]\n\n------ generated xml file: /tmp/rgkp-2ffcdcb93ac04b1ea9f533b7122cf8e5.xml ------\n========================= 9 passed, 1 skipped in 0.09s =========================\n",
+      "stderr": "",
+      "status": "pass",
+      "passed": 9,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 1,
+      "pass_rate": 1.0,
+      "min_pass_rate": 1.0
+    }
+  ],
+  "verifier_sha256": {
+    "test_creating_financial_models.py": "7a22af77e2f69a24527e36f4fed4e7ec187f798891a0093eeb3c72b9fde128e8",
+    "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+  }
+}

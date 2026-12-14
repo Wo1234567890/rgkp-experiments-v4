@@ -1,0 +1,55 @@
+{
+  "target_id": "G1_KT1",
+  "question_id": "G1_KT1_Q1",
+  "reference_answer": "B",
+  "variant_questions": [
+    {
+      "question_id": "G1_KT1_Q1",
+      "question": "When using `api.macros/defendpoint` in Metabase, where is the Malli schema for query/body parameter validation attached?",
+      "options": {
+        "A": "As a metadata map on the `defendpoint` macro call itself using ^:schema",
+        "B": "As a :- annotation directly on the binding vector entry for the parameter map",
+        "C": "As a separate top-level `def` referenced by name inside the function body",
+        "D": "As a pre-condition `:pre` assertion inside the function body after the bindings"
+      },
+      "correct_answer": "B"
+    },
+    {
+      "question_id": "G1_KT1_Q2",
+      "question": "A developer is writing a new `api.macros/defendpoint` endpoint and needs to add Malli validation to the query parameter map `{:keys [page limit]}`. Based on established patterns in the codebase, how should the schema be attached?",
+      "options": {
+        "A": "As a pre-condition `:pre` assertion inside the function body after the bindings",
+        "B": "As a :- annotation directly on the binding vector entry for the parameter map",
+        "C": "As a separate top-level `def` referenced by name inside the function body",
+        "D": "As a metadata map on the `defendpoint` macro call itself using ^:schema"
+      },
+      "correct_answer": "B"
+    },
+    {
+      "question_id": "G1_KT1_Q3",
+      "question": "You are reviewing a pull request that adds Malli schema validation to an `api.macros/defendpoint` handler. The schema for the body parameter `{:keys [card_id channels]}` needs to be declared. Which approach matches the pattern used in the existing codebase?",
+      "options": {
+        "A": "As a :- annotation directly on the binding vector entry for the parameter map",
+        "B": "As a pre-condition `:pre` assertion inside the function body after the bindings",
+        "C": "As a metadata map on the `defendpoint` macro call itself using ^:schema",
+        "D": "As a separate top-level `def` referenced by name inside the function body"
+      },
+      "correct_answer": "A"
+    }
+  ],
+  "reference_answers": [
+    "B",
+    "B",
+    "A"
+  ],
+  "answers": [
+    "B",
+    "B",
+    "A"
+  ],
+  "repetitions": 3,
+  "valid_count": 3,
+  "correct_count": 3,
+  "baseline_state": 1,
+  "status": "completed"
+}

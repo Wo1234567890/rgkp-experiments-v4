@@ -1,0 +1,48 @@
+```json
+{
+  "decisions": [
+    {
+      "source_id": "G1_KT1_EG1",
+      "accept": false,
+      "reason": "The unit's target states that 'api.macros/defendpoint uses an inline Malli :map schema as the second binding's :- annotation for query/body parameter validation.' The evidence (G1_E3 lines 90-92) shows this pattern for a query params binding (second position), and G1_E4 line 237 shows a body binding using a named schema ref (::NotificationApiInput), not an inline :map. The unit's content claims to mirror 'the pattern in src/metabase/pulse/api/alert.clj lines 90-92' but that example is a GET query-params binding, not a POST/PUT body binding. No evidence shows a POST/PUT body binding using inline :map with the exact fields card_id, channels, alert_condition, alert_first_only in a defendpoint. Additionally, the unit is compound: it instructs creating a file AND specifying exact schema syntax for both POST and PUT endpoints simultaneously.",
+      "checks": {
+        "atomic": false,
+        "scope_match": true,
+        "necessary": true,
+        "task_consistent": true,
+        "direct_support": false
+      },
+      "support": []
+    },
+    {
+      "source_id": "G1_KT2_EG1",
+      "accept": true,
+      "reason": "The target states ms/PositiveInt from metabase.util.malli.schema is the base type for positive integer fields like card_id and route :id params. G1_E3 line 92 shows [:user_id {:optional true} [:maybe ms/PositiveInt]] and G1_E4 line 235 shows [:id ms/PositiveInt] in a :- [:map ...] annotation, directly supporting that ms/PositiveInt is used for positive integer fields. The unit is atomic (one decision: which schema type represents required positive integers), matches scope, is necessary per task lines 18/24, is task-consistent, and has direct evidence support.",
+      "checks": {
+        "atomic": true,
+        "scope_match": true,
+        "necessary": true,
+        "task_consistent": true,
+        "direct_support": true
+      },
+      "support": [
+        {"kind": "repository", "evidence_id": "G1_E4", "line_ids": [235]},
+        {"kind": "repository", "evidence_id": "G1_E3", "line_ids": [92]}
+      ]
+    },
+    {
+      "source_id": "G1_KT3_EG1",
+      "accept": false,
+      "reason": "The target states: 'alert_condition values map to notification send_condition: \"rows\" corresponds to :has_result and \"goal\" corresponds to :goal_above in the pulse model.' G1_E2 line 30 supports 'rows' → :has_result and line 31 supports 'goal' → :goal_above. However, the unit's content instructs using 'models.pulse/AlertConditions (src/metabase/pulse/models/pulse.clj line 196, value [:enum \"rows\" \"goal\"])' — but no evidence in the allowed set shows line 196 of pulse.clj or any symbol named AlertConditions. The claim that this symbol exists at that location is not directly supported by any allowed evidence. The content also references 'the fetched GitHub source (line 142)' which is not among the allowed evidence. The target claim about the mapping is supported, but the unit's prescriptive instruction (use models.pulse/AlertConditions) is not supported by allowed evidence.",
+      "checks": {
+        "atomic": true,
+        "scope_match": false,
+        "necessary": true,
+        "task_consistent": true,
+        "direct_support": false
+      },
+      "support": []
+    }
+  ]
+}
+```

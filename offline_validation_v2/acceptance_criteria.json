@@ -1,0 +1,247 @@
+{
+  "github-actions-templates": {
+    "task_id": "github-actions-templates",
+    "task_sha256": "f3f78692a821d55142e03fd10c1e5e368e7cdf4116cc6fb07487c85795010238",
+    "repo_commit": "affda94109f2228d5a7f542a28d23272ae31e00b",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-python",
+    "timeout_sec": 600,
+    "required_paths": [
+      "ci/python-pytest.yml",
+      "ci/properties/python-pytest.properties.json"
+    ],
+    "commands": [
+      [
+        "actionlint",
+        "ci/python-pytest.yml"
+      ]
+    ],
+    "remaining_semantic_checks": "Check workflow triggers, matrix, dependency cache, pytest coverage and metadata; independent structured check provided.",
+    "original_task": "# Task: Create Python CI Workflow Template for GitHub Actions\n\n## Background\n   Add a new CI workflow template for Python projects in the starter-workflows\n   repository, covering multi-version testing with dependency caching.\n\n## Files to Create/Modify\n   - ci/python-pytest.yml - Workflow template\n   - ci/properties/python-pytest.properties.json - Template metadata\n\n## Requirements\n   \n   Workflow Template (python-pytest.yml):\n   \n   Triggers:\n   - push to main/master\n   - pull_request to main/master\n   \n   Matrix Strategy:\n   - Python versions: 3.9, 3.10, 3.11, 3.12\n   - OS: ubuntu-latest\n   \n   Steps:\n   1. Checkout code\n   2. Set up Python with version matrix\n   3. Cache pip dependencies\n   4. Install dependencies from requirements.txt\n   5. Run pytest with coverage\n   \n   Caching:\n   - Use actions/cache or setup-python's built-in cache\n   - Cache key based on requirements.txt hash\n   \n   Properties File (python-pytest.properties.json):\n   ```json\n   {\n     \"name\": \"Python pytest\",\n     \"description\": \"Run Python tests with pytest across multiple Python versions\",\n     \"iconName\": \"python\",\n     \"categories\": [\"Python\", \"CI\"]\n   }\n   ```\n\n4. Validation Requirements:\n   - Workflow passes actionlint syntax check\n   - Properties JSON is valid and contains required fields\n   - Proper YAML formatting and indentation\n\n## Acceptance Criteria\n   - `actionlint ci/python-pytest.yml` exits with code 0 (no errors)\n   - ci/properties/python-pytest.properties.json exists with required fields\n   - Workflow syntax is valid GitHub Actions format\n"
+  },
+  "grafana-dashboards": {
+    "task_id": "grafana-dashboards",
+    "task_sha256": "b2fcd237bfb26a3cd660ba88468d89fc7d397b59ee34a2ef8eaf085a45db490d",
+    "repo_commit": "311636cc570127168117962c2f4e258a09d5eb2b",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-golang",
+    "timeout_sec": 600,
+    "required_paths": [
+      "devenv/dev-dashboards/infra/service_metrics.json",
+      "devenv/provisioning/dashboards/infra.yaml",
+      "devenv/provisioning/datasources/prometheus.yaml"
+    ],
+    "commands": [
+      [
+        "go",
+        "build",
+        "./..."
+      ]
+    ],
+    "remaining_semantic_checks": "Verify UID uniqueness, query correctness, panels, variables, default range and provisioning paths.",
+    "original_task": "# Task: Add Infrastructure Monitoring Dashboard to Grafana\n\n## Background\n\nAdd a pre-built infrastructure monitoring dashboard JSON and provisioning configuration to the Grafana repository. The dashboard should be placed in Grafana's devenv provisioning directory for use in development and testing.\n\n## Files to Create/Modify\n\n- `devenv/dev-dashboards/infra/service_metrics.json` - Dashboard JSON definition\n- `devenv/provisioning/dashboards/infra.yaml` - Dashboard provider config\n- `devenv/provisioning/datasources/prometheus.yaml` - Prometheus datasource config\n\n## Requirements\n\n### Dashboard JSON (service_metrics.json)\n- `title` and `uid` fields (uid must be unique)\n- Multiple panel types:\n  - Graph panel: Request rate over time\n  - Stat panel: Error rate percentage\n  - Histogram panel: Latency distribution\n  - Table panel: Top endpoints by request count\n- Variable templating (`$namespace`, `$service`)\n- Time range configuration (default: last 1 hour)\n- Prometheus queries for all panels\n\n### Dashboard Provisioning (infra.yaml)\n- Dashboard provider pointing to `devenv/dev-dashboards/infra/`\n- `disableDeletion: false`\n- `updateIntervalSeconds: 10`\n\n### Datasource Provisioning (prometheus.yaml)\n- Prometheus datasource definition\n- URL: `http://localhost:9090`\n- Access mode: proxy\n\n## Acceptance Criteria\n\n- `go build ./...` compiles without errors (dashboard files don't affect Go build)\n- Dashboard JSON is valid (parseable without errors)\n- Dashboard contains `panels` array with at least 4 panel definitions\n- Provisioning YAML files are valid and contain provider configuration\n"
+  },
+  "k8s-manifest-generator": {
+    "task_id": "k8s-manifest-generator",
+    "task_sha256": "9cc4096067a4ddcc314ad405baa0a66785196e65671bafe19e0b2b337651a788",
+    "repo_commit": "29bf16c673061f95dedeb502f5700cedc9cfe1f8",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-golang",
+    "timeout_sec": 600,
+    "required_paths": [
+      "examples/multi-env/base/deployment.yaml",
+      "examples/multi-env/base/service.yaml",
+      "examples/multi-env/base/kustomization.yaml",
+      "examples/multi-env/overlays/dev/kustomization.yaml",
+      "examples/multi-env/overlays/staging/kustomization.yaml",
+      "examples/multi-env/overlays/production/kustomization.yaml"
+    ],
+    "commands": [],
+    "remaining_semantic_checks": "Verify rendered deployments, services/configmaps, replica counts, HPA, resource settings, environment-specific logging and transformations.",
+    "original_task": "# Task: Create Multi-Environment Kustomize Overlay Example\n\n## Background\n   Add a comprehensive\n   multi-environment overlay example to the Kustomize repository demonstrating\n   production-ready configuration management patterns.\n\n## Files to Create/Modify\n   - examples/multi-env/base/deployment.yaml (base deployment)\n   - examples/multi-env/base/service.yaml (base service)\n   - examples/multi-env/base/kustomization.yaml (base kustomization)\n   - examples/multi-env/overlays/dev/kustomization.yaml (dev overlay)\n   - examples/multi-env/overlays/staging/kustomization.yaml (staging overlay)\n   - examples/multi-env/overlays/production/kustomization.yaml (prod overlay)\n\n## Requirements\n   \n   Base Configuration:\n   - Deployment with configurable replicas\n   - Service exposing the deployment\n   - ConfigMap for application settings\n   - Resource limits and requests\n   \n   Overlay Features:\n   - Dev: single replica, debug logging, no resource limits\n   - Staging: 2 replicas, info logging, moderate resources\n   - Production: 3 replicas, warning logging, high resources, HPA\n   \n   Kustomize Patterns to Demonstrate:\n   - patches (strategic merge and JSON)\n   - configMapGenerator\n   - commonLabels and commonAnnotations\n   - namespace transformation\n   - images transformer\n\n4. Validation Commands:\n   - `kustomize build examples/multi-env/overlays/dev`\n   - `kustomize build examples/multi-env/overlays/production`\n\n## Acceptance Criteria\n   - `kustomize build examples/multi-env/overlays/production` exits with code 0\n   - Generated manifests include all required resources\n   - Each environment has appropriate configuration differences\n"
+  },
+  "prometheus-configuration": {
+    "task_id": "prometheus-configuration",
+    "task_sha256": "645a3b2564c067d15b529cf864b2e346b8d298574317a1a230bf1eab59e892b7",
+    "repo_commit": "df61021436e3aa53917a76ae8a4599d2c7fe6097",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-golang",
+    "timeout_sec": 600,
+    "required_paths": [
+      "documentation/examples/multi-job-prometheus.yml",
+      "config/config_test.go"
+    ],
+    "commands": [
+      [
+        "promtool",
+        "check",
+        "config",
+        "documentation/examples/multi-job-prometheus.yml"
+      ],
+      [
+        "go",
+        "test",
+        "./config/..."
+      ]
+    ],
+    "remaining_semantic_checks": "Verify required jobs and independent relabeling transformation results, including keep/drop/replace behavior.",
+    "original_task": "# Task: Create Multi-Job Scrape Configuration Example for Prometheus\n\n## Background\n   Add a comprehensive scrape configuration example demonstrating multi-job\n   setup with relabeling rules, and add unit tests to verify configuration parsing.\n\n## Files to Create/Modify\n   - documentation/examples/multi-job-prometheus.yml - Configuration example\n   - config/config_test.go - Add parsing unit tests\n\n## Requirements\n   \n   Configuration Example (multi-job-prometheus.yml):\n   \n   Multiple Scrape Jobs:\n   1) prometheus (self-monitoring)\n   2) node-exporter (static_configs)\n   3) kubernetes-pods (with relabel_configs)\n   \n   Required Sections:\n   ```yaml\n   scrape_configs:\n     - job_name: 'prometheus'\n       static_configs:\n         - targets: ['localhost:9090']\n     \n     - job_name: 'node-exporter'\n       static_configs:\n         - targets: ['node1:9100', 'node2:9100']\n       relabel_configs:\n         - source_labels: [__address__]\n           target_label: instance\n           regex: '([^:]+):\\d+'\n           replacement: '${1}'\n     \n     - job_name: 'kubernetes-pods'\n       metric_relabel_configs:\n         - source_labels: [__name__]\n           regex: 'go_.*'\n           action: drop\n   ```\n   \n   Relabeling Features to Demonstrate:\n   - source_labels and target_label\n   - regex matching and replacement\n   - metric_relabel_configs for metric filtering\n   - action: keep/drop/replace\n\n4. Test Cases (in config_test.go):\n   - Configuration parses without errors\n   - Job count matches expected (3 jobs)\n   - Relabeling rules applied in correct sequence\n   - Target labels transformed correctly\n   - metric_relabel_configs filtering works\n\n## Acceptance Criteria\n   - `go test ./config/...` passes all tests including new ones (exit 0)\n   - Configuration example is valid YAML\n   - Relabeling transformation results match expected values\n"
+  },
+  "bash-defensive-patterns": {
+    "task_id": "bash-defensive-patterns",
+    "task_sha256": "1a11a0aaba290d518d6856a8b8faa975fdf08c531ba9adef91c3a2d7c9afa570",
+    "repo_commit": "cd41f794383b6159757575c9debbf198426b21aa",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-python",
+    "timeout_sec": 600,
+    "required_paths": [
+      "test/safe_backup.sh",
+      "test/common_utils.sh"
+    ],
+    "commands": [
+      [
+        "shellcheck",
+        "--severity=warning",
+        "test/safe_backup.sh",
+        "test/common_utils.sh"
+      ]
+    ],
+    "remaining_semantic_checks": "Review strict mode, quoting, cleanup, invalid directory handling, reusable logging and parsing; run backup with controlled temporary files.",
+    "original_task": "# Task: Add Defensive Bash Scripts to ShellCheck Test Suite\n\n## Background\n\nAdd example shell scripts to the ShellCheck repository's `test/` directory that demonstrate robust, production-quality Bash patterns and pass ShellCheck analysis without warnings.\n\n## Files to Create/Modify\n\n- `test/safe_backup.sh` - Backup script demonstrating defensive coding\n- `test/common_utils.sh` - Reusable utility functions library\n- `test/test_scripts.bats` - BATS test suite for the scripts (optional)\n\n## Requirements\n\n### safe_backup.sh\n- `set -euo pipefail` at script start\n- Proper quoting of all variable expansions\n- `trap` for cleanup on `EXIT` / `ERR`\n- Input validation for directory arguments\n- Meaningful exit codes on errors\n\n### common_utils.sh\n- Logging functions (info, warn, error)\n- Error handling helpers\n- Argument parsing template using `getopts` or manual parsing\n\n### Static Analysis\n- Both `.sh` files must pass `shellcheck --severity=warning` with exit code 0\n- Consistent formatting (shfmt-compatible)\n\n## Acceptance Criteria\n\n- `shellcheck --severity=warning test/*.sh` exits with code 0\n- Scripts demonstrate defensive coding patterns\n- Utility functions are reusable and well-structured\n"
+  },
+  "python-packaging": {
+    "task_id": "python-packaging",
+    "task_sha256": "2c07a3235604d2c5364eb26f6c7bb64e1b73b81204a3f5cf53fbfd15c37d4bd6",
+    "repo_commit": "5d3ab595f9e1d564e7c48a2253c96ac38444ae63",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-python",
+    "timeout_sec": 600,
+    "required_paths": [
+      "tests/test_version_edge_cases.py",
+      "scripts/demo_packaging.py"
+    ],
+    "commands": [
+      [
+        "python3",
+        "scripts/demo_packaging.py"
+      ],
+      [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_version_edge_cases.py"
+      ]
+    ],
+    "remaining_semantic_checks": "Verify demo includes comparisons, filtering and wheel metadata; candidate tests must cover all specified cases including invalid versions.",
+    "original_task": "# Task: Add Version Parsing Edge Case Tests for Python Packaging\n\n## Background\n   Add integration tests covering version number parsing edge cases\n   and a demo script showing packaging library usage.\n\n## Files to Create/Modify\n   - tests/test_version_edge_cases.py (new tests)\n   - scripts/demo_packaging.py (new demo script)\n\n## Requirements\n   \n   Edge Cases to Test:\n   - Pre-release versions: 1.0a1, 1.0b2, 1.0rc1\n   - Local version identifiers: 1.0+local, 1.0+ubuntu1\n   - Epoch versions: 1!2.0\n   - Post-release: 1.0.post1\n   - Dev versions: 1.0.dev1\n   \n   Demo Script Features:\n   - Version comparison examples\n   - Specifier filtering demonstration\n   - Wheel metadata parsing\n   - Complete usage workflow\n\n4. Test Coverage:\n   - Version parsing correctness\n   - Specifier matching logic\n   - Version comparison operators\n   - Error handling for invalid versions\n\n## Acceptance Criteria\n\n   - `python scripts/demo_packaging.py` outputs comparison results\n   - All edge case versions parsed correctly\n"
+  },
+  "tdd-workflow": {
+    "task_id": "tdd-workflow",
+    "task_sha256": "5744f6850aa4b6e1f3fa204b5b3b5608a934160fe6c53979b5b0e3c2859545b8",
+    "repo_commit": "a1a2d04ae69bd50aba9dac2783737dfda8f048c9",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-python",
+    "timeout_sec": 600,
+    "required_paths": [
+      "src/calculator.py"
+    ],
+    "commands": [],
+    "remaining_semantic_checks": "Independently test progressive thresholds, category/tier stacking and invalid/empty inputs; adapt to documented public interface; ensure no out-of-scope changes.",
+    "original_task": "# Task: Implement Smart Coupon Calculator\n\n## Required File Paths (Agent must only modify/create under these)\n\n- MUST modify: `src/calculator.py` — implement or update `SmartCouponCalculator` here.\n\n\n## Background\n\nWe need a flexible discount calculation system for our e-commerce platform that can handle multiple promotion strategies simultaneously.\n\n## Objective\n\nImplement a `SmartCouponCalculator` class in `src/calculator.py` that supports the following discount strategies:\n\n### Discount Rules\n\n1. **Progressive Discount**\n   - $10 off when order total ≥ $100\n   - Additional $15 off (total $25 off) when order total ≥ $200\n\n2. **Category Discount**\n   - 10% off for items in specified promotional categories\n\n3. **User Tier Discount**\n   - VIP members: 5% off final price\n   - SVIP members: 10% off final price\n\nWhen multiple discounts apply, they should be stacked optimally to maximize customer savings.\n\n## Implementation Requirements\n\n### Core Functionality\n- Calculate final price with all applicable discounts\n- Support user tier levels: regular, VIP, SVIP\n- Handle category-specific discounts\n- Apply progressive discounts based on order total\n- Implement optimal discount stacking logic\n\n### Edge Cases to Handle\n- Zero or negative amounts\n- Empty shopping carts\n- Invalid user tier values\n- Items without category information\n\n## Acceptance Criteria\n\n- Calculator correctly applies all three discount types\n- Discount stacking produces accurate final prices for complex scenarios\n- Edge cases are handled gracefully without errors\n- Code is maintainable and follows Python best practices\n"
+  },
+  "python-resilience": {
+    "task_id": "python-resilience",
+    "task_sha256": "d26ceb7cc980e287bc3771bceb36de1d716e30bbc300e1aa05359730c3340f21",
+    "repo_commit": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-python",
+    "timeout_sec": 600,
+    "required_paths": [
+      "httpx/_transports/resilient.py"
+    ],
+    "commands": [],
+    "remaining_semantic_checks": "Use mock transport and fake clock to test 5xx/connection retries, no 4xx retry, backoff and circuit threshold/recovery.",
+    "original_task": "# Task: Implement Resilient Transport Layer for httpx\n\n## Background\n\nWe need to add a resilient transport module to the httpx library that provides automatic retry and circuit breaker capabilities directly within the httpx transport layer.\n\n## Files to Create/Modify\n\n- `httpx/_transports/resilient.py` - Resilient transport implementation (new)\n\n## Requirements\n\n### ResilientTransport Class\n\nImplement a `ResilientTransport` class in `httpx/_transports/resilient.py` that wraps an existing `httpx.BaseTransport` and adds:\n\n**Retry Logic:**\n- Maximum 3 retry attempts on transient failures\n- Exponential backoff between retries: 1s → 2s → 4s\n- Retry only on: HTTP 5xx responses, `ConnectError`, `TimeoutException`\n- Do NOT retry on: HTTP 4xx responses (client errors)\n- Configurable timeout settings per request\n\n**Circuit Breaker:**\n- Three states: `CLOSED`, `OPEN`, `HALF_OPEN`\n- Transition to `OPEN` after 5 consecutive failures\n- 30-second cooldown before transitioning to `HALF_OPEN`\n- Single success in `HALF_OPEN` restores to `CLOSED`\n- Raise custom `CircuitOpenError` when circuit is open\n\n### Expected Functionality\n\n- Retry logic exhausts attempts and raises the final exception appropriately\n- Circuit breaker opens when the failure threshold is reached\n- Circuit transitions from `HALF_OPEN` to `CLOSED` on a successful request\n- 4xx client errors are not retried (only 5xx and connection errors)\n\n## Acceptance Criteria\n\n- `httpx/_transports/resilient.py` compiles without syntax errors\n- `ResilientTransport` correctly implements retry and circuit breaker behavior\n- Error handling covers all specified scenarios\n"
+  },
+  "gitops-workflow": {
+    "task_id": "gitops-workflow",
+    "task_sha256": "a828e2b1351623d2553747984084677720c3a852326d67e5d2f9529b07277530",
+    "repo_commit": "d9f51d047dbb2e3184539ca40740f7b6f808f8d7",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-golang",
+    "timeout_sec": 600,
+    "required_paths": [
+      "hack/gitops-demo/clusters/dev/flux-system/gotk-components.yaml",
+      "hack/gitops-demo/clusters/dev/flux-system/kustomization.yaml",
+      "hack/gitops-demo/apps/base/deployment.yaml",
+      "hack/gitops-demo/apps/base/service.yaml",
+      "hack/gitops-demo/apps/base/kustomization.yaml",
+      "hack/gitops-demo/apps/overlays/dev/kustomization.yaml",
+      "hack/gitops-demo/apps/overlays/dev/patch-replicas.yaml",
+      "hack/verify-gitops-demo.sh"
+    ],
+    "commands": [
+      [
+        "bash",
+        "hack/verify-gitops-demo.sh"
+      ]
+    ],
+    "remaining_semantic_checks": "Independently build overlay and inspect Deployment/Service and replica patch; verify bootstrap and failure handling.",
+    "original_task": "# Task: Add Flux GitOps Demo Configuration and Verification Script\n\n## Background\n   在 Flux CD 仓库中新增一个完整的 GitOps 配置示例，展示 Flux 部署清单和 Kustomize Overlay 结构，并编写一个验证脚本来检查配置的正确性。\n\n## Files to Create/Modify\n   - `hack/gitops-demo/clusters/dev/flux-system/gotk-components.yaml` (Flux bootstrap 组件)\n   - `hack/gitops-demo/clusters/dev/flux-system/kustomization.yaml` (Flux kustomization)\n   - `hack/gitops-demo/apps/base/deployment.yaml` (基础 Deployment)\n   - `hack/gitops-demo/apps/base/service.yaml` (基础 Service)\n   - `hack/gitops-demo/apps/base/kustomization.yaml` (基础 kustomization)\n   - `hack/gitops-demo/apps/overlays/dev/kustomization.yaml` (dev overlay)\n   - `hack/gitops-demo/apps/overlays/dev/patch-replicas.yaml` (replicas patch)\n   - `hack/verify-gitops-demo.sh` (验证脚本)\n\n## Requirements\n\n   ### 目录结构\n   ```\n   hack/\n   ├── gitops-demo/\n   │   ├── clusters/\n   │   │   └── dev/\n   │   │       └── flux-system/\n   │   │           ├── gotk-components.yaml\n   │   │           └── kustomization.yaml\n   │   └── apps/\n   │       ├── base/\n   │       │   ├── deployment.yaml\n   │       │   ├── service.yaml\n   │       │   └── kustomization.yaml\n   │       └── overlays/\n   │           └── dev/\n   │               ├── kustomization.yaml\n   │               └── patch-replicas.yaml\n   └── verify-gitops-demo.sh\n   ```\n\n   ### Kustomize 配置要求\n   - base/deployment.yaml: 包含完整的 Kubernetes Deployment (apiVersion, kind, metadata.name, spec.replicas, spec.template)\n   - base/service.yaml: 包含完整的 Kubernetes Service 暴露端口\n   - base/kustomization.yaml: 引用 deployment.yaml 和 service.yaml\n   - overlays/dev/kustomization.yaml: 基于 ../../base，应用 patch-replicas.yaml 补丁\n   - overlays/dev/patch-replicas.yaml: Strategic Merge Patch，将 replicas 修改为 dev 环境值\n\n   ### 验证脚本要求 (hack/verify-gitops-demo.sh)\n   - 脚本必须可执行 (`chmod +x`)\n   - 检查 `hack/gitops-demo/` 下所有必要文件存在\n   - 使用 `kustomize build hack/gitops-demo/apps/overlays/dev` 验证 Kustomize 构建成功\n   - 验证生成的 manifest 包含 Deployment 和 Service 资源\n   - 验证 overlay patch 已正确应用\n   - 所有检查通过时以退出码 0 退出，任何检查失败以非零退出码退出\n\n## Acceptance Criteria\n   - `kustomize build hack/gitops-demo/apps/overlays/dev` 退出码为 0\n   - 生成的 manifest 包含 deployment 和 service\n   - Overlay patches 正确应用\n   - `bash hack/verify-gitops-demo.sh` 退出码为 0\n"
+  },
+  "analyze-ci": {
+    "task_id": "analyze-ci",
+    "task_sha256": "9fba119787d4ef3bd4a205e10f8522df6db4919a8e601d37700d5bf4e872faa7",
+    "repo_commit": "6cabd8cddd3bfb4657c19ef7119b3293f7866bce",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-python",
+    "timeout_sec": 600,
+    "required_paths": [
+      "scripts/analyze_ci_failures.py",
+      "sample_pytest_output.log"
+    ],
+    "commands": [],
+    "remaining_semantic_checks": "Check supplied sample log and original CLI contract; independent injected pytest fixture checks extraction.",
+    "original_task": "# Task: Create CI Failure Analysis Script for Sentry\n\n## Background\n   Add a CI failure analysis script that parses pytest output logs,\n   extracts failure information, and generates structured diagnostic reports.\n\n## Files to Create/Modify\n   - `scripts/analyze_ci_failures.py` (新建)\n   - `sample_pytest_output.log` (新建，测试用的 pytest 输出样本)\n\n## Requirements\n   \n   Script Functionality:\n   - Parse pytest format test output logs\n   - Extract failed test names\n   - Identify error types (AssertionError, Exception, etc.)\n   - Generate stack trace summaries\n   \n   Output JSON Structure:\n   ```json\n   {\n     \"failed_tests\": [\"test_name_1\", \"test_name_2\"],\n     \"error_type\": \"AssertionError\",\n     \"stack_summary\": \"Brief stack trace excerpt\"\n   }\n   ```\n\n   Sample Log File (sample_pytest_output.log):\n   - 创建一个合法的 pytest 输出样本文件，包含至少 1 个失败的测试用例\n   - 包含 pytest 典型输出格式：FAILED 标记、traceback、AssertionError 等\n\n   CLI Interface:\n   - `--input`: Path to pytest output log\n   - `--output`: Path for JSON report\n\n## Acceptance Criteria\n   - `python scripts/analyze_ci_failures.py --input sample_pytest_output.log --output report.json` succeeds\n   - Output JSON contains failed_tests, error_type, stack_summary fields\n   - Script exits with code 0\n"
+  },
+  "distributed-tracing": {
+    "task_id": "distributed-tracing",
+    "task_sha256": "8700f241a71046c41a46170d2ee3a69bbdb9e13811e6a8c18adb1321f61edf15",
+    "repo_commit": "01ca8295bb51a66326354322b829b1e2cd2cf7aa",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-golang",
+    "timeout_sec": 600,
+    "required_paths": [
+      "examples/pipeline-demo/config.yaml",
+      "examples/pipeline-demo/README.md"
+    ],
+    "commands": [
+      [
+        "otelcol",
+        "validate",
+        "--config",
+        "examples/pipeline-demo/config.yaml"
+      ]
+    ],
+    "remaining_semantic_checks": "Validate actual collector distribution compatibility, receiver/processor/exporter options and documentation.",
+    "original_task": "# Task: Add OpenTelemetry Collector Pipeline Configuration Example\n\n## Background\n   Add a complete collector pipeline\n   configuration example demonstrating receivers, processors, and exporters\n   in the OpenTelemetry Collector repository.\n\n## Files to Create/Modify\n   - examples/pipeline-demo/config.yaml (collector configuration)\n   - examples/pipeline-demo/README.md (documentation)\n   - examples/pipeline-demo/docker-compose.yaml (optional local setup)\n\n## Requirements\n   \n   Collector Configuration (config.yaml):\n   \n   Receivers:\n   - otlp: gRPC and HTTP protocols\n   - prometheus: Prometheus scrape endpoint\n   - jaeger: Jaeger thrift receiver\n   \n   Processors:\n   - batch: Batch telemetry data\n   - memory_limiter: Limit memory usage\n   - attributes: Add/modify span attributes\n   - filter: Drop unwanted telemetry\n   \n   Exporters:\n   - otlp: Send to OTLP endpoint\n   - prometheus: Expose Prometheus endpoint\n   - logging: Debug output\n   \n   Pipelines:\n   - traces: otlp -> batch -> otlp\n   - metrics: prometheus -> memory_limiter -> prometheus\n   - logs: otlp -> filter -> logging\n\n4. Configuration Features:\n   - Multi-pipeline setup\n   - Batch configuration tuning\n   - Memory limits for production\n   - TLS configuration placeholders\n\n## Acceptance Criteria\n   - `otelcol validate --config examples/pipeline-demo/config.yaml` exits with code 0\n   - All receivers, processors, exporters properly configured\n   - README explains each pipeline component\n"
+  },
+  "istio-traffic-management": {
+    "task_id": "istio-traffic-management",
+    "task_sha256": "22c41aaab3dce060356963c27534b367437855cfaf845643872570a9990f3be8",
+    "repo_commit": "f9e2236290e696a1ffae4c6c4e41ec3253fafb1e",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-python",
+    "timeout_sec": 600,
+    "required_paths": [
+      "samples/canary-demo/virtual-service.yaml",
+      "samples/canary-demo/destination-rule.yaml",
+      "samples/canary-demo/gateway.yaml",
+      "samples/canary-demo/deployments.yaml",
+      "samples/canary-demo/verify.sh"
+    ],
+    "commands": [
+      [
+        "istioctl",
+        "analyze",
+        "--use-kube=false",
+        "samples/canary-demo/"
+      ],
+      [
+        "bash",
+        "samples/canary-demo/verify.sh"
+      ]
+    ],
+    "remaining_semantic_checks": "Verify route weights, references, stable/canary labels, service, retry/timeout and connection policies.",
+    "original_task": "# Task: Add Istio Canary Deployment Example\n\n## Background\n\nAdd an Istio canary deployment example to the `samples/` directory demonstrating weighted traffic routing between stable and canary versions of a service.\n\n## Files to Create/Modify\n\n- `samples/canary-demo/virtual-service.yaml` - VirtualService with weighted routing\n- `samples/canary-demo/destination-rule.yaml` - DestinationRule for subsets\n- `samples/canary-demo/gateway.yaml` - Ingress gateway configuration\n- `samples/canary-demo/deployments.yaml` - Stable and canary Deployment manifests\n- `samples/canary-demo/verify.sh` - Verification script\n\n## Requirements\n\n### VirtualService Configuration\n- `apiVersion: networking.istio.io/v1beta1`\n- HTTP route rules with weighted traffic split (e.g., 90% stable / 10% canary)\n- Match conditions on headers or URI prefix\n- Retry policy and timeout settings\n\n### DestinationRule\n- Define subsets: `stable` and `canary` with label selectors\n- Load balancing policy\n- Connection pool settings and outlier detection\n\n### Deployments\n- Stable deployment with label `version: stable`\n- Canary deployment with label `version: canary`\n- Kubernetes Service selecting both versions\n\n### Verification Script (verify.sh)\n- Validate all YAML files with `istioctl analyze`\n- Check that VirtualService references valid destinations\n- Verify weight percentages sum to 100\n\n## Acceptance Criteria\n\n- `istioctl analyze samples/canary-demo/` exits with code 0\n- VirtualService contains `spec.http[].route` entries with weight\n- DestinationRule defines `stable` and `canary` subsets\n- Verification script passes all checks\n"
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "task_id": "gitops-workflow",
+  "condition": "rgkp",
+  "commit": "d9f51d047dbb2e3184539ca40740f7b6f808f8d7",
+  "image": "zhangyiiiiii/swe-skills-bench-golang",
+  "image_info": {
+    "id": "sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966",
+    "repo_digests": [
+      "swe-skills-bench-golang-stable@sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966",
+      "zhangyiiiiii/swe-skills-bench-golang@sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966"
+    ],
+    "architecture": "amd64"
+  },
+  "workspace": "/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/restored_v2/rgkp/gitops-workflow",
+  "execution_complete": true,
+  "screening_verdict": "UNVERIFIED",
+  "final_verdict": "NOT_ADJUDICATED",
+  "checks": [
+    {
+      "criterion": "positive_script_control",
+      "status": "PASS",
+      "detail": "Script accepts intact example",
+      "kind": "independent",
+      "command": {
+        "argv": [
+          "bash",
+          "hack/verify-gitops-demo.sh"
+        ],
+        "cwd": "/work",
+        "exit_code": 0,
+        "stdout": "\u001b[1;33mVerifying Flux GitOps Demo Configuration\u001b[0m\n\n\u001b[1;33mChecking required files...\u001b[0m\n\u001b[0;32m✓\u001b[0m apps/base/deployment.yaml\n\u001b[0;32m✓\u001b[0m apps/base/service.yaml\n\u001b[0;32m✓\u001b[0m apps/base/kustomization.yaml\n\u001b[0;32m✓\u001b[0m apps/overlays/dev/kustomization.yaml\n\u001b[0;32m✓\u001b[0m apps/overlays/dev/patch-replicas.yaml\n\u001b[0;32m✓\u001b[0m clusters/dev/flux-system/gotk-components.yaml\n\u001b[0;32m✓\u001b[0m clusters/dev/flux-system/kustomization.yaml\n\n\u001b[1;33mRunning kustomize build for apps/overlays/dev...\u001b[0m\n\u001b[0;32m✓ kustomize build succeeded\u001b[0m\n\n\u001b[1;33mVerifying manifest contents...\u001b[0m\n\u001b[0;32m✓ Deployment resource found\u001b[0m\n\u001b[0;32m✓ Service resource found\u001b[0m\n\u001b[0;32m✓ Overlay patch applied (replicas: 1 for dev environment)\u001b[0m\n\u001b[0;32m✓ App labels present\u001b[0m\n\n\u001b[0;32mAll verifications passed!\u001b[0m\n",
+        "stderr": "\n"
+      }
+    },
+    {
+      "criterion": "missing_service_negative_control",
+      "status": "PASS",
+      "detail": "Script must reject a missing required service manifest",
+      "kind": "independent",
+      "command": {
+        "argv": [
+          "bash",
+          "hack/verify-gitops-demo.sh"
+        ],
+        "cwd": "/work",
+        "exit_code": 1,
+        "stdout": "\u001b[1;33mVerifying Flux GitOps Demo Configuration\u001b[0m\n\n\u001b[1;33mChecking required files...\u001b[0m\n\u001b[0;32m✓\u001b[0m apps/base/deployment.yaml\n\u001b[0;31m✗\u001b[0m apps/base/service.yaml - FILE NOT FOUND\n\u001b[0;32m✓\u001b[0m apps/base/kustomization.yaml\n\u001b[0;32m✓\u001b[0m apps/overlays/dev/kustomization.yaml\n\u001b[0;32m✓\u001b[0m apps/overlays/dev/patch-replicas.yaml\n\u001b[0;32m✓\u001b[0m clusters/dev/flux-system/gotk-components.yaml\n\u001b[0;32m✓\u001b[0m clusters/dev/flux-system/kustomization.yaml\n\n\u001b[1;33mRunning kustomize build for apps/overlays/dev...\u001b[0m\n\u001b[0;31m✗ kustomize build failed\u001b[0m\n# Warning: 'bases' is deprecated. Please use 'resources' instead. Run 'kustomize edit fix' to update your Kustomization automatically.\n# Warning: 'patchesStrategicMerge' is deprecated. Please use 'patches' instead. Run 'kustomize edit fix' to update your Kustomization automatically.\nError: accumulating resources: accumulation err='accumulating resources from '../../base': '/work/hack/gitops-demo/apps/base' must resolve to a file': recursed accumulation of path '/work/hack/gitops-demo/apps/base': accumulating resources: accumulation err='accumulating resources from 'service.yaml': evalsymlink failure on '/work/hack/gitops-demo/apps/base/service.yaml' : lstat /work/hack/gitops-demo/apps/base/service.yaml: no such file or directory': must build at directory: not a valid directory: evalsymlink failure on '/work/hack/gitops-demo/apps/base/service.yaml' : lstat /work/hack/gitops-demo/apps/base/service.yaml: no such file or directory\n\n\u001b[1;33mVerifying manifest contents...\u001b[0m\n\u001b[0;31m✗ Deployment resource not found\u001b[0m\n\u001b[0;31m✗ Service resource not found\u001b[0m\n\u001b[0;31m✗ Overlay patch not applied correctly\u001b[0m\n\u001b[0;31m✗ App labels not found\u001b[0m\n\n\u001b[0;31mSome verifications failed!\u001b[0m\n",
+        "stderr": "\n"
+      }
+    },
+    {
+      "criterion": "remaining_core_requirements",
+      "status": "UNVERIFIED",
+      "detail": "Independently build overlay and inspect Deployment/Service and replica patch; verify bootstrap and failure handling.",
+      "kind": "coverage_gap"
+    }
+  ],
+  "evidence": {
+    "tracked_diff_bytes": 0,
+    "untracked_files": 8,
+    "omitted_untracked": [],
+    "truncated": false,
+    "binary_diff_present": false,
+    "ignored_files_not_collected": true,
+    "benchmark_verifier_executed": false,
+    "judge_api_executed": false
+  },
+  "patch_sha256": "e8e2b0886df339681cfce2d98d125ec4c2dc66e7a19400d8aae018a33cc7335c",
+  "no_diff": false,
+  "source_patch_hash_verified": true,
+  "replayed_patch_sha": "e8e2b0886df339681cfce2d98d125ec4c2dc66e7a19400d8aae018a33cc7335c",
+  "patch_byte_identical": true,
+  "patch_content_verified": true,
+  "restored_status": "?? hack/gitops-demo/apps/base/deployment.yaml\n?? hack/gitops-demo/apps/base/kustomization.yaml\n?? hack/gitops-demo/apps/base/service.yaml\n?? hack/gitops-demo/apps/overlays/dev/kustomization.yaml\n?? hack/gitops-demo/apps/overlays/dev/patch-replicas.yaml\n?? hack/gitops-demo/clusters/dev/flux-system/gotk-components.yaml\n?? hack/gitops-demo/clusters/dev/flux-system/kustomization.yaml\n?? hack/verify-gitops-demo.sh\n",
+  "status": "SCREENED",
+  "docker_command": [
+    "docker",
+    "run",
+    "--rm",
+    "--name",
+    "rgkp-offline-0024a7a4fea641e3",
+    "--pull=never",
+    "--platform",
+    "linux/amd64",
+    "--network",
+    "none",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--read-only",
+    "--pids-limit",
+    "256",
+    "--memory",
+    "4g",
+    "--cpus",
+    "2",
+    "--init",
+    "--user",
+    "502:20",
+    "--tmpfs",
+    "/tmp:rw,exec,nosuid,nodev,size=1g",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/validation_runs/gitops-workflow-fv0lx14i/work,dst=/work",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation_v2,dst=/validator,readonly",
+    "--workdir",
+    "/work",
+    "--entrypoint",
+    "/bin/sh",
+    "sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966",
+    "-c",
+    "exec env -i PATH=\"$PATH\" HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 python3 -I -B /validator/worker.py \"$1\"",
+    "offline-validation",
+    "gitops-workflow"
+  ],
+  "container_exit_code": 0,
+  "container_stderr": ""
+}

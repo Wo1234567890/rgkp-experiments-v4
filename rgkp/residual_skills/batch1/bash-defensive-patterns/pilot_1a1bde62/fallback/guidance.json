@@ -1,0 +1,8 @@
+{
+  "guidance": [
+    {
+      "content": "Use the following original task as the checklist. Verify each explicit requirement against the repository; preserve existing restrictions and report blocked checks.\n\n# Task: Add Defensive Bash Scripts to ShellCheck Test Suite\n\n## Background\n\nAdd example shell scripts to the ShellCheck repository's `test/` directory that demonstrate robust, production-quality Bash patterns and pass ShellCheck analysis without warnings.\n\n## Files to Create/Modify\n\n- `test/safe_backup.sh` - Backup script demonstrating defensive coding\n- `test/common_utils.sh` - Reusable utility functions library\n- `test/test_scripts.bats` - BATS test suite for the scripts (optional)\n\n## Requirements\n\n### safe_backup.sh\n- `set -euo pipefail` at script start\n- Proper quoting of all variable expansions\n- `trap` for cleanup on `EXIT` / `ERR`\n- Input validation for directory arguments\n- Meaningful exit codes on errors\n\n### common_utils.sh\n- Logging functions (info, warn, error)\n- Error handling helpers\n- Argument parsing template using `getopts` or manual parsing\n\n### Static Analysis\n- Both `.sh` files must pass `shellcheck --severity=warning` with exit code 0\n- Consistent formatting (shfmt-compatible)\n\n## Acceptance Criteria\n\n- `shellcheck --severity=warning test/*.sh` exits with code 0\n- Scripts demonstrate defensive coding patterns\n- Utility functions are reusable and well-structured",
+      "evidence_ids": []
+    }
+  ]
+}

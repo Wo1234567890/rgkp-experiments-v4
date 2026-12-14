@@ -1,0 +1,85 @@
+{
+  "task_id": "nx-workspace-patterns",
+  "status": "fail",
+  "execution_complete": true,
+  "patch_sha256": "1f754e3ab66106197280ff4d41b74b2c0cb1278d3016c63f55675e30eef2a2e7",
+  "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+  "commit": "b3cb4d826144ceadce28dda7f614fd357bc61fd0",
+  "replayed_patch_sha": "1f754e3ab66106197280ff4d41b74b2c0cb1278d3016c63f55675e30eef2a2e7",
+  "patch_byte_identical": true,
+  "patch_content_verified": true,
+  "restored_status": "?? examples/nx-demo/README.md\n?? examples/nx-demo/nx.json\n?? examples/nx-demo/package.json\n?? examples/nx-demo/packages/my-lib/package.json\n?? examples/nx-demo/packages/my-lib/project.json\n?? examples/nx-demo/packages/my-lib/src/index.ts\n?? examples/nx-demo/tools/generators/my-generator/generators.json\n?? examples/nx-demo/tools/generators/my-generator/index.ts\n?? examples/nx-demo/tools/generators/my-generator/package.json\n?? examples/nx-demo/tools/generators/my-generator/schema.json\n?? examples/nx-demo/tsconfig.json\n",
+  "verifier_sha256": {
+    "test_nx_workspace_patterns.py": "57a2434e5a6a06f17f97b0af0ef65a9f152dca43c805bb83456fe9231d1869dd",
+    "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+  },
+  "evaluation_config": [
+    {
+      "level": "L1",
+      "method": "build_check",
+      "enabled": true,
+      "params": {
+        "build_command": "pnpm install && pnpm build",
+        "expected_exit_code": 0,
+        "timeout": 600
+      }
+    },
+    {
+      "level": "L2",
+      "method": "unit_test",
+      "enabled": true,
+      "params": {
+        "test_command": "python -m pytest /workspace/tests/test_nx_workspace_patterns.py -v --tb=short",
+        "min_pass_rate": 1.0,
+        "timeout": 600
+      }
+    }
+  ],
+  "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+  "evaluation": {
+    "instance_id": "batch1/nx-workspace-patterns",
+    "status": "fail",
+    "passed": false,
+    "checks": [
+      {
+        "level": "L1",
+        "method": "build_check",
+        "params": {
+          "build_command": "pnpm install && pnpm build",
+          "expected_exit_code": 0,
+          "timeout": 600
+        },
+        "command": "pnpm install && pnpm build",
+        "exit_code": 1,
+        "stdout": " ERR_PNPM_META_FETCH_FAIL  GET https://registry.npmjs.org/pnpm: request to https://registry.npmjs.org/pnpm failed, reason: getaddrinfo EAI_AGAIN registry.npmjs.org\n\nThis error happened while installing a direct dependency of /home/dev/.local/share/pnpm/.tools/pnpm/10.28.2_tmp_71\n",
+        "stderr": " ERROR  Command failed with exit code 1: pnpm add pnpm@10.28.2 --loglevel=error --allow-build=@pnpm/exe --no-dangerously-allow-all-builds --config.node-linker=hoisted --config.bin=bin\nFor help, run: pnpm help install\n",
+        "status": "fail"
+      },
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_nx_workspace_patterns.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 600
+        },
+        "command": "python -m pytest /workspace/tests/test_nx_workspace_patterns.py -v --tb=short --junitxml=/tmp/rgkp-ffece82571cc41d39a21beb0059c16b6.xml",
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace\nplugins: anyio-4.12.1\ncollecting ... collected 10 items\n\n../tests/test_nx_workspace_patterns.py::TestNxWorkspacePatterns::test_workspace_config_exists PASSED [ 10%]\n../tests/test_nx_workspace_patterns.py::TestNxWorkspacePatterns::test_generator_exists PASSED [ 20%]\n../tests/test_nx_workspace_patterns.py::TestNxWorkspacePatterns::test_generator_schema_exists PASSED [ 30%]\n../tests/test_nx_workspace_patterns.py::TestNxWorkspacePatterns::test_nx_json_valid PASSED [ 40%]\n../tests/test_nx_workspace_patterns.py::TestNxWorkspacePatterns::test_nx_has_targets_or_plugins PASSED [ 50%]\n../tests/test_nx_workspace_patterns.py::TestNxWorkspacePatterns::test_generator_has_tree_param PASSED [ 60%]\n../tests/test_nx_workspace_patterns.py::TestNxWorkspacePatterns::test_generator_creates_files PASSED [ 70%]\n../tests/test_nx_workspace_patterns.py::TestNxWorkspacePatterns::test_schema_has_properties PASSED [ 80%]\n../tests/test_nx_workspace_patterns.py::TestNxWorkspacePatterns::test_generator_has_tests PASSED [ 90%]\n../tests/test_nx_workspace_patterns.py::TestNxWorkspacePatterns::test_project_json_or_config PASSED [100%]\n\n------ generated xml file: /tmp/rgkp-ffece82571cc41d39a21beb0059c16b6.xml ------\n============================== 10 passed in 0.09s ==============================\n",
+        "stderr": "",
+        "status": "pass",
+        "passed": 10,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "pass_rate": 1.0,
+        "min_pass_rate": 1.0
+      }
+    ],
+    "verifier_sha256": {
+      "test_nx_workspace_patterns.py": "57a2434e5a6a06f17f97b0af0ef65a9f152dca43c805bb83456fe9231d1869dd",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    }
+  },
+  "offline_dependency_suspected": true
+}

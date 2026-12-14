@@ -1,0 +1,31 @@
+{
+  "instance_id": "batch1/istio-traffic-management",
+  "status": "fail",
+  "passed": false,
+  "checks": [
+    {
+      "level": "L2",
+      "method": "unit_test",
+      "params": {
+        "test_command": "python -m pytest /workspace/tests/test_istio_traffic_management.py -v --tb=short",
+        "min_pass_rate": 1.0,
+        "timeout": 120
+      },
+      "command": "python -m pytest /workspace/tests/test_istio_traffic_management.py -v --tb=short --junitxml=/tmp/rgkp-b3e705d3eb604ef69a475abdd3cd6c74.xml",
+      "exit_code": 1,
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace\nplugins: anyio-4.12.1\ncollecting ... collected 17 items\n\n../tests/test_istio_traffic_management.py::TestIstioTrafficManagement::test_virtualservice_exists PASSED [  5%]\n../tests/test_istio_traffic_management.py::TestIstioTrafficManagement::test_destinationrule_exists PASSED [ 11%]\n../tests/test_istio_traffic_management.py::TestIstioTrafficManagement::test_gateway_exists PASSED [ 17%]\n../tests/test_istio_traffic_management.py::TestIstioTrafficManagement::test_deployments_exists PASSED [ 23%]\n../tests/test_istio_traffic_management.py::TestIstioTrafficManagement::test_verify_sh_exists PASSED [ 29%]\n../tests/test_istio_traffic_management.py::TestIstioTrafficManagement::test_virtualservice_kind PASSED [ 35%]\n../tests/test_istio_traffic_management.py::TestIstioTrafficManagement::test_destinationrule_kind PASSED [ 41%]\n../tests/test_istio_traffic_management.py::TestIstioTrafficManagement::test_virtualservice_has_http_routes PASSED [ 47%]\n../tests/test_istio_traffic_management.py::TestIstioTrafficManagement::test_traffic_weights_sum_to_100 PASSED [ 52%]\n../tests/test_istio_traffic_management.py::TestIstioTrafficManagement::test_destinationrule_has_subsets PASSED [ 58%]\n../tests/test_istio_traffic_management.py::TestIstioTrafficManagement::test_subsets_have_labels PASSED [ 64%]\n../tests/test_istio_traffic_management.py::TestIstioTrafficManagement::test_virtualservice_has_hosts PASSED [ 70%]\n../tests/test_istio_traffic_management.py::TestIstioTrafficManagement::test_verify_sh_contains_istioctl PASSED [ 76%]\n../tests/test_istio_traffic_management.py::TestIstioTrafficManagement::test_yaml_files_parseable PASSED [ 82%]\n../tests/test_istio_traffic_management.py::test_task_required_istioctl_analyze FAILED [ 88%]\n../tests/test_istio_traffic_management.py::test_task_required_verify_script_runs PASSED [ 94%]\n../tests/test_istio_traffic_management.py::test_exact_stable_canary_subsets PASSED [100%]\n\n=================================== FAILURES ===================================\n_____________________ test_task_required_istioctl_analyze ______________________\n../tests/test_istio_traffic_management.py:155: in test_task_required_istioctl_analyze\n    result = subprocess.run(\n/usr/lib/python3.12/subprocess.py:548: in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/lib/python3.12/subprocess.py:1026: in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n/usr/lib/python3.12/subprocess.py:1955: in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nE   FileNotFoundError: [Errno 2] No such file or directory: 'istioctl'\n------ generated xml file: /tmp/rgkp-b3e705d3eb604ef69a475abdd3cd6c74.xml ------\n=========================== short test summary info ============================\nFAILED ../tests/test_istio_traffic_management.py::test_task_required_istioctl_analyze\n========================= 1 failed, 16 passed in 0.35s =========================\n",
+      "stderr": "",
+      "status": "fail",
+      "passed": 16,
+      "failed": 1,
+      "errors": 0,
+      "skipped": 0,
+      "pass_rate": 0.9411764705882353,
+      "min_pass_rate": 1.0
+    }
+  ],
+  "verifier_sha256": {
+    "test_istio_traffic_management.py": "85b9de89b818969cd6a4ccb09355e2daa970098816e390fa09d41fbbb71406ca",
+    "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+  }
+}

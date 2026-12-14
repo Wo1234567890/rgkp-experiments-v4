@@ -1,0 +1,118 @@
+{
+  "condition": "rgkp",
+  "tasks": [
+    "add-admin-api-endpoint",
+    "add-malli-schemas",
+    "analytics-events",
+    "analyze-ci",
+    "bash-defensive-patterns",
+    "bazel-build-optimization",
+    "changelog-automation",
+    "clojure-write",
+    "creating-financial-models",
+    "dbt-transformation-patterns",
+    "distributed-tracing",
+    "django-patterns",
+    "fix",
+    "github-actions-templates",
+    "gitlab-ci-patterns",
+    "gitops-workflow",
+    "grafana-dashboards",
+    "implementing-agent-modes",
+    "implementing-jsc-classes-zig",
+    "istio-traffic-management",
+    "k8s-manifest-generator",
+    "langsmith-fetch",
+    "llm-evaluation",
+    "mcp-builder",
+    "nx-workspace-patterns",
+    "prometheus-configuration",
+    "prompt-engineering-patterns",
+    "python-anti-patterns",
+    "python-background-jobs",
+    "python-configuration",
+    "python-observability",
+    "python-packaging",
+    "python-performance-optimization",
+    "python-resilience",
+    "rag-implementation",
+    "risk-metrics-calculation",
+    "security-review",
+    "service-mesh-observability",
+    "similarity-search-patterns",
+    "slo-implementation",
+    "spark-optimization",
+    "springboot-tdd",
+    "tdd-workflow",
+    "turborepo",
+    "v3-performance-optimization",
+    "vector-index-tuning",
+    "xlsx"
+  ],
+  "full_cohort": true,
+  "profile_sha256": "2cca4a832c4b062952ec43b09902e66ac6188b604ea359999fd37b7b939c0ff7",
+  "worker_sha256": "dda7f8ad5d0270a38963843a2c67741b39c5a2d885caf408f0bc16ab0e79443f",
+  "runner_sha256": "0c0cd42a7f664da991c941958d5af992d8461105aed3f89c9559b8f304729c53",
+  "restoration_reference_sha256": "7cc54d37cf8739c7e785234a1191d13c9dfa7f068e66e7171162f0ac5e5c2f60",
+  "images": {
+    "zhangyiiiiii/swe-skills-bench-bazel": {
+      "id": "sha256:a6983304d5133af69d0e4d0735b5db4d29c49d333adbf0a7d6e1a197678957bd",
+      "repo_digests": [
+        "zhangyiiiiii/swe-skills-bench-bazel@sha256:a6983304d5133af69d0e4d0735b5db4d29c49d333adbf0a7d6e1a197678957bd"
+      ],
+      "architecture": "amd64"
+    },
+    "zhangyiiiiii/swe-skills-bench-clojure": {
+      "id": "sha256:d53c9aedbaaf7e360622af38d4ec2a348466ed9aa35886340960d71424d09ebc",
+      "repo_digests": [
+        "zhangyiiiiii/swe-skills-bench-clojure@sha256:d53c9aedbaaf7e360622af38d4ec2a348466ed9aa35886340960d71424d09ebc"
+      ],
+      "architecture": "amd64"
+    },
+    "zhangyiiiiii/swe-skills-bench-golang": {
+      "id": "sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966",
+      "repo_digests": [
+        "swe-skills-bench-golang-stable@sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966",
+        "zhangyiiiiii/swe-skills-bench-golang@sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966"
+      ],
+      "architecture": "amd64"
+    },
+    "zhangyiiiiii/swe-skills-bench-jvm": {
+      "id": "sha256:ff50205d6692184b5e0516e6e74637a94d590311f861b22dddab9c2cf7bb8355",
+      "repo_digests": [
+        "zhangyiiiiii/swe-skills-bench-jvm@sha256:ff50205d6692184b5e0516e6e74637a94d590311f861b22dddab9c2cf7bb8355"
+      ],
+      "architecture": "amd64"
+    },
+    "zhangyiiiiii/swe-skills-bench-python": {
+      "id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+      "repo_digests": [
+        "zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+      ],
+      "architecture": "amd64"
+    },
+    "zhangyiiiiii/swe-skills-bench-ruby": {
+      "id": "sha256:88ff7d856c0fc5b3cda6218d2ec3d6137524b1da656d7dfaadfad78abe4e1774",
+      "repo_digests": [
+        "zhangyiiiiii/swe-skills-bench-ruby@sha256:88ff7d856c0fc5b3cda6218d2ec3d6137524b1da656d7dfaadfad78abe4e1774"
+      ],
+      "architecture": "amd64"
+    },
+    "zhangyiiiiii/swe-skills-bench-rust": {
+      "id": "sha256:5f29f0a207963760087f3beccdc6cd287d79fb023eaff605c02ae12afa2f44d3",
+      "repo_digests": [
+        "zhangyiiiiii/swe-skills-bench-rust@sha256:5f29f0a207963760087f3beccdc6cd287d79fb023eaff605c02ae12afa2f44d3"
+      ],
+      "architecture": "amd64"
+    }
+  },
+  "resources": {
+    "memory": "4g",
+    "cpus": "2",
+    "workers": 2
+  },
+  "network": "none",
+  "verifier_executed": false,
+  "llm_api_executed": false,
+  "mode": "partial evidence screening, not final task evaluation"
+}

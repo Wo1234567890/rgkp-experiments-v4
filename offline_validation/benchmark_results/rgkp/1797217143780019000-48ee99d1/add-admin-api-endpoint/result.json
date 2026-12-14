@@ -1,0 +1,61 @@
+{
+  "task_id": "add-admin-api-endpoint",
+  "status": "fail",
+  "execution_complete": true,
+  "patch_sha256": "abc174e8acb8070e2ecf98ea21952db72cf46a72b696160e7dd26f5784f218d0",
+  "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+  "commit": "56a3ec2fb2474025da9541c924b207db98737322",
+  "replayed_patch_sha": "abc174e8acb8070e2ecf98ea21952db72cf46a72b696160e7dd26f5784f218d0",
+  "patch_byte_identical": true,
+  "patch_content_verified": true,
+  "restored_status": " M ghost/core/core/server/api/endpoints/index.js\n M ghost/core/core/server/web/api/endpoints/admin/routes.js\n?? ghost/core/core/server/api/endpoints/audit-logs.js\n?? ghost/core/core/server/data/migrations/versions/6.8/2025-12-13-01-00-00-add-audit-logs-table.js\n?? ghost/core/core/server/models/audit-log.js\n?? ghost/core/test/e2e-api/admin/audit-logs.test.js\n",
+  "verifier_sha256": {
+    "test_add_admin_api_endpoint.py": "28227537166fbe6e0c86a82338f3aadac3c72f4e202a4cf4466a645e93ad048a",
+    "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+  },
+  "evaluation_config": [
+    {
+      "level": "L2",
+      "method": "unit_test",
+      "enabled": true,
+      "params": {
+        "test_command": "python -m pytest /workspace/tests/test_add_admin_api_endpoint.py -v --tb=short",
+        "min_pass_rate": 1.0,
+        "timeout": 600
+      }
+    }
+  ],
+  "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+  "evaluation": {
+    "instance_id": "batch1/add-admin-api-endpoint",
+    "status": "fail",
+    "passed": false,
+    "checks": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_add_admin_api_endpoint.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 600
+        },
+        "command": "python -m pytest /workspace/tests/test_add_admin_api_endpoint.py -v --tb=short --junitxml=/tmp/rgkp-05b89a76fa1c43dd933aaaed547f83fb.xml",
+        "exit_code": 1,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace\nplugins: anyio-4.12.1\ncollecting ... collected 25 items\n\n../tests/test_add_admin_api_endpoint.py::TestAddAdminApiEndpoint::test_model_defines_all_required_fields FAILED [  4%]\n../tests/test_add_admin_api_endpoint.py::TestAddAdminApiEndpoint::test_model_userId_is_objectid_type FAILED [  8%]\n../tests/test_add_admin_api_endpoint.py::TestAddAdminApiEndpoint::test_model_action_is_string_type FAILED [ 12%]\n../tests/test_add_admin_api_endpoint.py::TestAddAdminApiEndpoint::test_model_context_supports_json PASSED [ 16%]\n../tests/test_add_admin_api_endpoint.py::TestAddAdminApiEndpoint::test_model_extends_ghost_base_model PASSED [ 20%]\n../tests/test_add_admin_api_endpoint.py::TestAddAdminApiEndpoint::test_model_exports_audit_log PASSED [ 24%]\n../tests/test_add_admin_api_endpoint.py::TestAddAdminApiEndpoint::test_endpoint_exports_browse_and_read PASSED [ 28%]\n../tests/test_add_admin_api_endpoint.py::TestAddAdminApiEndpoint::test_endpoint_browse_supports_limit_and_page PASSED [ 32%]\n../tests/test_add_admin_api_endpoint.py::TestAddAdminApiEndpoint::test_endpoint_read_accepts_id_param PASSED [ 36%]\n../tests/test_add_admin_api_endpoint.py::TestAddAdminApiEndpoint::test_endpoint_response_wraps_in_audit_logs_key PASSED [ 40%]\n../tests/test_add_admin_api_endpoint.py::TestAddAdminApiEndpoint::test_endpoint_browse_calls_model_fetch PASSED [ 44%]\n../tests/test_add_admin_api_endpoint.py::TestAddAdminApiEndpoint::test_endpoint_declares_permissions PASSED [ 48%]\n../tests/test_add_admin_api_endpoint.py::TestAddAdminApiEndpoint::test_endpoint_permission_targets_audit_log_resource PASSED [ 52%]\n../tests/test_add_admin_api_endpoint.py::TestAddAdminApiEndpoint::test_routes_maps_get_method_for_browse PASSED [ 56%]\n../tests/test_add_admin_api_endpoint.py::TestAddAdminApiEndpoint::test_routes_registers_single_record_route PASSED [ 60%]\n../tests/test_add_admin_api_endpoint.py::TestAddAdminApiEndpoint::test_routes_references_endpoint_handler PASSED [ 64%]\n../tests/test_add_admin_api_endpoint.py::TestAddAdminApiEndpoint::test_e2e_tests_cover_browse_endpoint PASSED [ 68%]\n../tests/test_add_admin_api_endpoint.py::TestAddAdminApiEndpoint::test_e2e_tests_cover_read_by_id PASSED [ 72%]\n../tests/test_add_admin_api_endpoint.py::TestAddAdminApiEndpoint::test_e2e_tests_assert_200_on_authenticated_request PASSED [ 76%]\n../tests/test_add_admin_api_endpoint.py::TestAddAdminApiEndpoint::test_e2e_tests_assert_401_for_unauthenticated PASSED [ 80%]\n../tests/test_add_admin_api_endpoint.py::TestAddAdminApiEndpoint::test_e2e_tests_validate_response_structure PASSED [ 84%]\n../tests/test_add_admin_api_endpoint.py::TestAddAdminApiEndpoint::test_e2e_tests_cover_pagination PASSED [ 88%]\n../tests/test_add_admin_api_endpoint.py::TestAddAdminApiEndpoint::test_model_has_no_syntax_errors PASSED [ 92%]\n../tests/test_add_admin_api_endpoint.py::TestAddAdminApiEndpoint::test_endpoint_has_no_syntax_errors PASSED [ 96%]\n../tests/test_add_admin_api_endpoint.py::TestAddAdminApiEndpoint::test_e2e_test_file_has_no_syntax_errors PASSED [100%]\n\n=================================== FAILURES ===================================\n________ TestAddAdminApiEndpoint.test_model_defines_all_required_fields ________\n../tests/test_add_admin_api_endpoint.py:46: in test_model_defines_all_required_fields\n    assert not missing, f\"audit-log.js is missing required schema fields: {missing}\"\nE   AssertionError: audit-log.js is missing required schema fields: ['userId', 'action', 'context', 'createdAt']\nE   assert not ['userId', 'action', 'context', 'createdAt']\n__________ TestAddAdminApiEndpoint.test_model_userId_is_objectid_type __________\n../tests/test_add_admin_api_endpoint.py:64: in test_model_userId_is_objectid_type\n    assert matched or re.search(\nE   AssertionError: userId does not appear to be declared as an ObjectId / user reference in audit-log.js\nE   assert (False or None)\nE    +  where None = <function search at 0x7fffff0f1f80>('userId\\\\s*[=:,]', \"const ghostBookshelf = require('./base');\\n\\nconst AuditLog = ghostBookshelf.Model.extend({\\n    tableName: 'audit_logs',\\n\\n    user() {\\n        return this.belongsTo('User', 'user_id');\\n    },\\n\\n    toJSON(unfilteredOptions) {\\n        const attrs = ghostBookshelf.Model.prototype.toJSON.call(this, unfilteredOptions);\\n        return attrs;\\n    }\\n}, {\\n    orderDefaultOptions() {\\n        return {\\n            created_at: 'DESC'\\n        };\\n    },\\n\\n    permittedOptions(methodName) {\\n        let options = ghostBookshelf.Model.permittedOptions.call(this, methodName);\\n\\n        const validOptions = {\\n            findAll: ['columns'],\\n            findOne: ['columns']\\n        };\\n\\n        if (validOptions[methodName]) {\\n            options = options.concat(validOptions[methodName]);\\n        }\\n\\n        return options;\\n    }\\n});\\n\\nconst AuditLogs = ghostBookshelf.Collection.extend({\\n    model: AuditLog\\n});\\n\\nmodule.exports = {\\n    AuditLog: ghostBookshelf.model('AuditLog', AuditLog),\\n    AuditLogs: ghostBookshelf.collection('AuditLogs', AuditLogs)\\n};\\n\")\nE    +    where <function search at 0x7fffff0f1f80> = re.search\n___________ TestAddAdminApiEndpoint.test_model_action_is_string_type ___________\n../tests/test_add_admin_api_endpoint.py:74: in test_model_action_is_string_type\n    assert re.search(r\"action\", content), \"action field missing from model\"\nE   AssertionError: action field missing from model\nE   assert None\nE    +  where None = <function search at 0x7fffff0f1f80>('action', \"const ghostBookshelf = require('./base');\\n\\nconst AuditLog = ghostBookshelf.Model.extend({\\n    tableName: 'audit_logs',\\n\\n    user() {\\n        return this.belongsTo('User', 'user_id');\\n    },\\n\\n    toJSON(unfilteredOptions) {\\n        const attrs = ghostBookshelf.Model.prototype.toJSON.call(this, unfilteredOptions);\\n        return attrs;\\n    }\\n}, {\\n    orderDefaultOptions() {\\n        return {\\n            created_at: 'DESC'\\n        };\\n    },\\n\\n    permittedOptions(methodName) {\\n        let options = ghostBookshelf.Model.permittedOptions.call(this, methodName);\\n\\n        const validOptions = {\\n            findAll: ['columns'],\\n            findOne: ['columns']\\n        };\\n\\n        if (validOptions[methodName]) {\\n            options = options.concat(validOptions[methodName]);\\n        }\\n\\n        return options;\\n    }\\n});\\n\\nconst AuditLogs = ghostBookshelf.Collection.extend({\\n    model: AuditLog\\n});\\n\\nmodule.exports = {\\n    AuditLog: ghostBookshelf.model('AuditLog', AuditLog),\\n    AuditLogs: ghostBookshelf.collection('AuditLogs', AuditLogs)\\n};\\n\")\nE    +    where <function search at 0x7fffff0f1f80> = re.search\n------ generated xml file: /tmp/rgkp-05b89a76fa1c43dd933aaaed547f83fb.xml ------\n=========================== short test summary info ============================\nFAILED ../tests/test_add_admin_api_endpoint.py::TestAddAdminApiEndpoint::test_model_defines_all_required_fields\nFAILED ../tests/test_add_admin_api_endpoint.py::TestAddAdminApiEndpoint::test_model_userId_is_objectid_type\nFAILED ../tests/test_add_admin_api_endpoint.py::TestAddAdminApiEndpoint::test_model_action_is_string_type\n========================= 3 failed, 22 passed in 0.72s =========================\n",
+        "stderr": "",
+        "status": "fail",
+        "passed": 22,
+        "failed": 3,
+        "errors": 0,
+        "skipped": 0,
+        "pass_rate": 0.88,
+        "min_pass_rate": 1.0
+      }
+    ],
+    "verifier_sha256": {
+      "test_add_admin_api_endpoint.py": "28227537166fbe6e0c86a82338f3aadac3c72f4e202a4cf4466a645e93ad048a",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    }
+  },
+  "offline_dependency_suspected": false
+}

@@ -1,0 +1,129 @@
+{
+  "task_id": "prometheus-configuration",
+  "condition": "rgkp",
+  "commit": "df61021436e3aa53917a76ae8a4599d2c7fe6097",
+  "image": "zhangyiiiiii/swe-skills-bench-golang",
+  "image_info": {
+    "id": "sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966",
+    "repo_digests": [
+      "swe-skills-bench-golang-stable@sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966",
+      "zhangyiiiiii/swe-skills-bench-golang@sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966"
+    ],
+    "architecture": "amd64"
+  },
+  "workspace": "/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/restored_v2/rgkp/prometheus-configuration",
+  "execution_complete": true,
+  "screening_verdict": "FAIL_CANDIDATE",
+  "final_verdict": "NOT_ADJUDICATED",
+  "checks": [
+    {
+      "criterion": "exact_job_count",
+      "status": "FAIL",
+      "detail": "number of jobs: actual=4, expected=3",
+      "kind": "independent"
+    },
+    {
+      "criterion": "required_job_names",
+      "status": "FAIL",
+      "detail": "required names: actual=False, expected=True",
+      "kind": "independent"
+    },
+    {
+      "criterion": "prometheus_targets",
+      "status": "PASS",
+      "detail": "required targets: True",
+      "kind": "independent"
+    },
+    {
+      "criterion": "prometheus_actual_targets",
+      "status": "OBSERVED",
+      "detail": "['localhost:9090']",
+      "kind": "observation"
+    },
+    {
+      "criterion": "node-exporter_targets",
+      "status": "FAIL",
+      "detail": "required targets: actual=False, expected=True",
+      "kind": "independent"
+    },
+    {
+      "criterion": "node-exporter_actual_targets",
+      "status": "OBSERVED",
+      "detail": "['node1.example.com:9100', 'node2.example.com:9100', 'node3.example.com:9100']",
+      "kind": "observation"
+    },
+    {
+      "criterion": "relabel_declarations",
+      "status": "FAIL",
+      "detail": "Required static endpoints missing",
+      "kind": "independent"
+    },
+    {
+      "criterion": "remaining_core_requirements",
+      "status": "UNVERIFIED",
+      "detail": "Verify required jobs and independent relabeling transformation results, including keep/drop/replace behavior.",
+      "kind": "coverage_gap"
+    }
+  ],
+  "evidence": {
+    "tracked_diff_bytes": 7579,
+    "untracked_files": 2,
+    "omitted_untracked": [],
+    "truncated": false,
+    "binary_diff_present": false,
+    "ignored_files_not_collected": true,
+    "benchmark_verifier_executed": false,
+    "judge_api_executed": false
+  },
+  "patch_sha256": "e0f10794958065b03285fa349d7c724c1164354e49b7e6f105f1bb19ccc28d87",
+  "no_diff": false,
+  "source_patch_hash_verified": true,
+  "replayed_patch_sha": "e0f10794958065b03285fa349d7c724c1164354e49b7e6f105f1bb19ccc28d87",
+  "patch_byte_identical": true,
+  "patch_content_verified": true,
+  "restored_status": " M config/config_test.go\n?? config/testdata/multi_job.good.yml\n?? documentation/examples/multi-job-prometheus.yml\n",
+  "status": "SCREENED",
+  "docker_command": [
+    "docker",
+    "run",
+    "--rm",
+    "--name",
+    "rgkp-offline-4d059ae9e33f4c1d",
+    "--pull=never",
+    "--platform",
+    "linux/amd64",
+    "--network",
+    "none",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--read-only",
+    "--pids-limit",
+    "256",
+    "--memory",
+    "4g",
+    "--cpus",
+    "2",
+    "--init",
+    "--user",
+    "502:20",
+    "--tmpfs",
+    "/tmp:rw,exec,nosuid,nodev,size=1g",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/validation_runs/prometheus-configuration-g5de3pxr/work,dst=/work",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation_v2,dst=/validator,readonly",
+    "--workdir",
+    "/work",
+    "--entrypoint",
+    "/bin/sh",
+    "sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966",
+    "-c",
+    "exec env -i PATH=\"$PATH\" HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 python3 -I -B /validator/worker.py \"$1\"",
+    "offline-validation",
+    "prometheus-configuration"
+  ],
+  "container_exit_code": 0,
+  "container_stderr": ""
+}

@@ -1,0 +1,85 @@
+{
+  "task_id": "bazel-build-optimization",
+  "status": "fail",
+  "execution_complete": true,
+  "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+  "commit": "cca38cb9d3b46e92ea008eea8dfef701efdcbb6b",
+  "replayed_patch_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "patch_byte_identical": true,
+  "patch_content_verified": true,
+  "restored_status": "",
+  "verifier_sha256": {
+    "test_bazel_build_optimization.py": "c1dd5423921cab529ee74d084a73ffd0ea2f8c1e4c9289ac417e1805444a413c",
+    "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+  },
+  "evaluation_config": [
+    {
+      "level": "L1",
+      "method": "build_check",
+      "enabled": true,
+      "params": {
+        "build_command": "cd examples/python-bazel && bazel build //...",
+        "expected_exit_code": 0,
+        "timeout": 600
+      }
+    },
+    {
+      "level": "L2",
+      "method": "unit_test",
+      "enabled": true,
+      "params": {
+        "test_command": "python -m pytest /workspace/tests/test_bazel_build_optimization.py -v --tb=short",
+        "min_pass_rate": 1.0,
+        "timeout": 300
+      }
+    }
+  ],
+  "image_id": "sha256:a6983304d5133af69d0e4d0735b5db4d29c49d333adbf0a7d6e1a197678957bd",
+  "evaluation": {
+    "instance_id": "batch1/bazel-build-optimization",
+    "status": "fail",
+    "passed": false,
+    "checks": [
+      {
+        "level": "L1",
+        "method": "build_check",
+        "params": {
+          "build_command": "cd examples/python-bazel && bazel build //...",
+          "expected_exit_code": 0,
+          "timeout": 600
+        },
+        "command": "cd examples/python-bazel && bazel build //...",
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "/bin/sh: 1: cd: can't cd to examples/python-bazel\n",
+        "status": "fail"
+      },
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_bazel_build_optimization.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        },
+        "command": "python -m pytest /workspace/tests/test_bazel_build_optimization.py -v --tb=short --junitxml=/tmp/rgkp-62edf466f90247d89fda86400fa412a5.xml",
+        "exit_code": 1,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace\nplugins: anyio-4.12.1\ncollecting ... collected 10 items\n\n../tests/test_bazel_build_optimization.py::TestBazelBuildOptimization::test_bazelrc_exists PASSED [ 10%]\n../tests/test_bazel_build_optimization.py::TestBazelBuildOptimization::test_build_files_exist PASSED [ 20%]\n../tests/test_bazel_build_optimization.py::TestBazelBuildOptimization::test_remote_cache_config FAILED [ 30%]\n../tests/test_bazel_build_optimization.py::TestBazelBuildOptimization::test_jobs_parallelism PASSED [ 40%]\n../tests/test_bazel_build_optimization.py::TestBazelBuildOptimization::test_build_config_sections PASSED [ 50%]\n../tests/test_bazel_build_optimization.py::TestBazelBuildOptimization::test_test_configuration PASSED [ 60%]\n../tests/test_bazel_build_optimization.py::TestBazelBuildOptimization::test_optimization_flags PASSED [ 70%]\n../tests/test_bazel_build_optimization.py::TestBazelBuildOptimization::test_workspace_file_exists PASSED [ 80%]\n../tests/test_bazel_build_optimization.py::TestBazelBuildOptimization::test_dependency_management PASSED [ 90%]\n../tests/test_bazel_build_optimization.py::TestBazelBuildOptimization::test_bazelrc_has_multiple_settings PASSED [100%]\n\n=================================== FAILURES ===================================\n_____________ TestBazelBuildOptimization.test_remote_cache_config ______________\n../tests/test_bazel_build_optimization.py:68: in test_remote_cache_config\n    assert found, \"No remote/disk cache configuration in .bazelrc\"\nE   AssertionError: No remote/disk cache configuration in .bazelrc\nE   assert False\n------ generated xml file: /tmp/rgkp-62edf466f90247d89fda86400fa412a5.xml ------\n=========================== short test summary info ============================\nFAILED ../tests/test_bazel_build_optimization.py::TestBazelBuildOptimization::test_remote_cache_config\n========================= 1 failed, 9 passed in 0.03s ==========================\n",
+        "stderr": "",
+        "status": "fail",
+        "passed": 9,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0,
+        "pass_rate": 0.9,
+        "min_pass_rate": 1.0
+      }
+    ],
+    "verifier_sha256": {
+      "test_bazel_build_optimization.py": "c1dd5423921cab529ee74d084a73ffd0ea2f8c1e4c9289ac417e1805444a413c",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    }
+  },
+  "offline_dependency_suspected": false
+}

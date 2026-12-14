@@ -1,0 +1,156 @@
+{
+  "task_id": "bazel-build-optimization",
+  "condition": "rgkp",
+  "commit": "cca38cb9d3b46e92ea008eea8dfef701efdcbb6b",
+  "image": "zhangyiiiiii/swe-skills-bench-bazel",
+  "image_info": {
+    "id": "sha256:a6983304d5133af69d0e4d0735b5db4d29c49d333adbf0a7d6e1a197678957bd",
+    "repo_digests": [
+      "zhangyiiiiii/swe-skills-bench-bazel@sha256:a6983304d5133af69d0e4d0735b5db4d29c49d333adbf0a7d6e1a197678957bd"
+    ],
+    "architecture": "amd64"
+  },
+  "workspace": "/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/restored_v2/rgkp/bazel-build-optimization",
+  "execution_complete": true,
+  "screening_verdict": "UNVERIFIED",
+  "final_verdict": "NOT_ADJUDICATED",
+  "checks": [
+    {
+      "criterion": "required_path:examples/python-bazel/WORKSPACE",
+      "status": "UNVERIFIED",
+      "detail": "Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "required_path:examples/python-bazel/BUILD.bazel",
+      "status": "UNVERIFIED",
+      "detail": "Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "required_path:examples/python-bazel/.bazelrc",
+      "status": "UNVERIFIED",
+      "detail": "Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "required_path:examples/python-bazel/src/BUILD.bazel",
+      "status": "UNVERIFIED",
+      "detail": "Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "required_path:examples/python-bazel/src/main.py",
+      "status": "UNVERIFIED",
+      "detail": "Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "required_path:examples/python-bazel/tests/BUILD.bazel",
+      "status": "UNVERIFIED",
+      "detail": "Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "documented_command_1",
+      "status": "UNVERIFIED",
+      "detail": "Command failed or unavailable; inspect logs and distinguish infrastructure from implementation",
+      "kind": "execution_evidence",
+      "command": {
+        "argv": [
+          "bazel",
+          "build",
+          "//..."
+        ],
+        "cwd": "/work/examples/python-bazel",
+        "exit_code": null,
+        "stderr": "Working directory missing",
+        "stdout": ""
+      }
+    },
+    {
+      "criterion": "documented_command_2",
+      "status": "UNVERIFIED",
+      "detail": "Command failed or unavailable; inspect logs and distinguish infrastructure from implementation",
+      "kind": "execution_evidence",
+      "command": {
+        "argv": [
+          "bazel",
+          "test",
+          "//..."
+        ],
+        "cwd": "/work/examples/python-bazel",
+        "exit_code": null,
+        "stderr": "Working directory missing",
+        "stdout": ""
+      }
+    },
+    {
+      "criterion": "remaining_core_requirements",
+      "status": "UNVERIFIED",
+      "detail": "Verify hermetic toolchain and local/CI configuration, remote flags and actual build targets.",
+      "kind": "coverage_gap"
+    }
+  ],
+  "evidence": {
+    "tracked_diff_bytes": 0,
+    "untracked_files": 0,
+    "omitted_untracked": [],
+    "truncated": false,
+    "binary_diff_present": false,
+    "ignored_files_not_collected": true,
+    "benchmark_verifier_executed": false,
+    "judge_api_executed": false
+  },
+  "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "no_diff": true,
+  "source_patch_hash_verified": true,
+  "replayed_patch_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "patch_byte_identical": true,
+  "patch_content_verified": true,
+  "restored_status": "",
+  "status": "SCREENED",
+  "docker_command": [
+    "docker",
+    "run",
+    "--rm",
+    "--name",
+    "rgkp-offline-258088610fa043b6",
+    "--pull=never",
+    "--platform",
+    "linux/amd64",
+    "--network",
+    "none",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--read-only",
+    "--pids-limit",
+    "256",
+    "--memory",
+    "4g",
+    "--cpus",
+    "2",
+    "--init",
+    "--user",
+    "502:20",
+    "--tmpfs",
+    "/tmp:rw,exec,nosuid,nodev,size=1g",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/validation_runs/bazel-build-optimization-u213awko/work,dst=/work",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation_v1,dst=/validator,readonly",
+    "--workdir",
+    "/work",
+    "--entrypoint",
+    "/bin/sh",
+    "sha256:a6983304d5133af69d0e4d0735b5db4d29c49d333adbf0a7d6e1a197678957bd",
+    "-c",
+    "exec env -i PATH=\"$PATH\" HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 python3 -I -B /validator/worker.py \"$1\"",
+    "offline-validation",
+    "bazel-build-optimization"
+  ],
+  "container_exit_code": 0,
+  "container_stderr": ""
+}

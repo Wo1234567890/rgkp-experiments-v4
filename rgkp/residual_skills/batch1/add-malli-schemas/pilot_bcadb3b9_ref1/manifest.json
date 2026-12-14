@@ -1,0 +1,11 @@
+{
+  "status": "generated",
+  "generation_mode": "residual",
+  "model": "claude-sonnet-4-6",
+  "validated_knowledge_units": 0,
+  "execution_guidance_units": 1,
+  "source_units": 1,
+  "residual_units": 1,
+  "skill_file": "rgkp/residual_skills/batch1/add-malli-schemas/pilot_bcadb3b9_ref1/SKILL.md",
+  "skill_characters": 547
+}

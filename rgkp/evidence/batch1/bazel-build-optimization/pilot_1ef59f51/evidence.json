@@ -1,0 +1,6 @@
+{
+  "instance_id": "batch1/bazel-build-optimization",
+  "repository_url": "https://github.com/bazelbuild/bazel",
+  "repository_commit": "cca38cb9d3b46e92ea008eea8dfef701efdcbb6b",
+  "gap_evidence": []
+}

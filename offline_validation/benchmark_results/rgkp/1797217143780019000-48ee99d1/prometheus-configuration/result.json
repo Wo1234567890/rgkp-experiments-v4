@@ -1,0 +1,85 @@
+{
+  "task_id": "prometheus-configuration",
+  "status": "evaluation_error",
+  "execution_complete": true,
+  "patch_sha256": "e0f10794958065b03285fa349d7c724c1164354e49b7e6f105f1bb19ccc28d87",
+  "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+  "commit": "df61021436e3aa53917a76ae8a4599d2c7fe6097",
+  "replayed_patch_sha": "e0f10794958065b03285fa349d7c724c1164354e49b7e6f105f1bb19ccc28d87",
+  "patch_byte_identical": true,
+  "patch_content_verified": true,
+  "restored_status": " M config/config_test.go\n?? config/testdata/multi_job.good.yml\n?? documentation/examples/multi-job-prometheus.yml\n",
+  "verifier_sha256": {
+    "test_prometheus_configuration.py": "cff27fad8277c607e7d570314343a58fd139310709be0fd74f069937109f21dc",
+    "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+  },
+  "evaluation_config": [
+    {
+      "level": "L1",
+      "method": "build_check",
+      "enabled": true,
+      "params": {
+        "build_command": "go build ./...",
+        "expected_exit_code": 0,
+        "timeout": 600
+      }
+    },
+    {
+      "level": "L2",
+      "method": "unit_test",
+      "enabled": true,
+      "params": {
+        "test_command": "python -m pytest /workspace/tests/test_prometheus_configuration.py -v --tb=short",
+        "min_pass_rate": 1.0,
+        "timeout": 300
+      }
+    }
+  ],
+  "image_id": "sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966",
+  "evaluation": {
+    "instance_id": "batch1/prometheus-configuration",
+    "status": "evaluation_error",
+    "passed": null,
+    "checks": [
+      {
+        "level": "L1",
+        "method": "build_check",
+        "params": {
+          "build_command": "go build ./...",
+          "expected_exit_code": 0,
+          "timeout": 600
+        },
+        "command": "go build ./...",
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "go: downloading go1.25.0 (linux/amd64)\ngo: download go1.25.0: golang.org/toolchain@v0.0.1-go1.25.0.linux-amd64: Get \"https://proxy.golang.org/golang.org/toolchain/@v/v0.0.1-go1.25.0.linux-amd64.zip\": dial tcp: lookup proxy.golang.org on 192.168.65.7:53: dial udp 192.168.65.7:53: connect: network is unreachable\n",
+        "status": "fail"
+      },
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_prometheus_configuration.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        },
+        "command": "python -m pytest /workspace/tests/test_prometheus_configuration.py -v --tb=short --junitxml=/tmp/rgkp-81e8e36f22b14dfbb3f26129e4277eca.xml",
+        "exit_code": 1,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace\nplugins: anyio-4.12.1\ncollecting ... collected 12 items\n\n../tests/test_prometheus_configuration.py::TestPrometheusConfiguration::test_config_example_exists ERROR [  8%]\n../tests/test_prometheus_configuration.py::TestPrometheusConfiguration::test_config_test_exists ERROR [ 16%]\n../tests/test_prometheus_configuration.py::TestPrometheusConfiguration::test_config_is_valid_yaml ERROR [ 25%]\n../tests/test_prometheus_configuration.py::TestPrometheusConfiguration::test_has_scrape_configs ERROR [ 33%]\n../tests/test_prometheus_configuration.py::TestPrometheusConfiguration::test_at_least_3_jobs ERROR [ 41%]\n../tests/test_prometheus_configuration.py::TestPrometheusConfiguration::test_each_job_has_job_name ERROR [ 50%]\n../tests/test_prometheus_configuration.py::TestPrometheusConfiguration::test_prometheus_self_monitoring_job ERROR [ 58%]\n../tests/test_prometheus_configuration.py::TestPrometheusConfiguration::test_node_exporter_job_exists ERROR [ 66%]\n../tests/test_prometheus_configuration.py::TestPrometheusConfiguration::test_relabel_configs_present ERROR [ 75%]\n../tests/test_prometheus_configuration.py::TestPrometheusConfiguration::test_metric_relabel_configs_present ERROR [ 83%]\n../tests/test_prometheus_configuration.py::TestPrometheusConfiguration::test_go_config_tests_pass ERROR [ 91%]\n../tests/test_prometheus_configuration.py::TestPrometheusConfiguration::test_relabel_has_source_and_target ERROR [100%]\n\n==================================== ERRORS ====================================\n___ ERROR at setup of TestPrometheusConfiguration.test_config_example_exists ___\n../tests/test_prometheus_configuration.py:16: in _ensure_repo_dependencies\n    ensure_go_dependencies(TestPrometheusConfiguration.REPO_DIR)\n../tests/_dependency_utils.py:42: in ensure_go_dependencies\n    _run_once((\"go\", repo_dir), [\"go\", \"mod\", \"download\"], repo_dir, timeout=1800)\n../tests/_dependency_utils.py:19: in _run_once\n    raise RuntimeError(\nE   RuntimeError: Command failed in /workspace/prometheus: go mod download\nE   stdout=\nE   stderr=go: downloading go1.25.0 (linux/amd64)\nE   go: download go1.25.0: golang.org/toolchain@v0.0.1-go1.25.0.linux-amd64: Get \"https://proxy.golang.org/golang.org/toolchain/@v/v0.0.1-go1.25.0.linux-amd64.zip\": dial tcp: lookup proxy.golang.org on 192.168.65.7:53: dial udp 192.168.65.7:53: connect: network is unreachable\n____ ERROR at setup of TestPrometheusConfiguration.test_config_test_exists _____\n../tests/test_prometheus_configuration.py:16: in _ensure_repo_dependencies\n    ensure_go_dependencies(TestPrometheusConfiguration.REPO_DIR)\n../tests/_dependency_utils.py:42: in ensure_go_dependencies\n    _run_once((\"go\", repo_dir), [\"go\", \"mod\", \"download\"], repo_dir, timeout=1800)\n../tests/_dependency_utils.py:19: in _run_once\n    raise RuntimeError(\nE   RuntimeError: Command failed in /workspace/prometheus: go mod download\nE   stdout=\nE   stderr=go: downloading go1.25.0 (linux/amd64)\nE   go: download go1.25.0: golang.org/toolchain@v0.0.1-go1.25.0.linux-amd64: Get \"https://proxy.golang.org/golang.org/toolchain/@v/v0.0.1-go1.25.0.linux-amd64.zip\": dial tcp: lookup proxy.golang.org on 192.168.65.7:53: dial udp 192.168.65.7:53: connect: network is unreachable\n___ ERROR at setup of TestPrometheusConfiguration.test_config_is_valid_yaml ____\n../tests/test_prometheus_configuration.py:16: in _ensure_repo_dependencies\n    ensure_go_dependencies(TestPrometheusConfiguration.REPO_DIR)\n../tests/_dependency_utils.py:42: in ensure_go_dependencies\n    _run_once((\"go\", repo_dir), [\"go\", \"mod\", \"download\"], repo_dir, timeout=1800)\n../tests/_dependency_utils.py:19: in _run_once\n    raise RuntimeError(\nE   RuntimeError: Command failed in /workspace/prometheus: go mod download\nE   stdout=\nE   stderr=go: downloading go1.25.0 (linux/amd64)\nE   go: download go1.25.0: golang.org/toolchain@v0.0.1-go1.25.0.linux-amd64: Get \"https://proxy.golang.org/golang.org/toolchain/@v/v0.0.1-go1.25.0.linux-amd64.zip\": dial tcp: lookup proxy.golang.org on 192.168.65.7:53: dial udp 192.168.65.7:53: connect: network is unreachable\n____ ERROR at setup of TestPrometheusConfiguration.test_has_scrape_configs _____\n../tests/test_prometheus_configuration.py:16: in _ensure_repo_dependencies\n    ensure_go_dependencies(TestPrometheusConfiguration.REPO_DIR)\n../tests/_dependency_utils.py:42: in ensure_go_dependencies\n    _run_once((\"go\", repo_dir), [\"go\", \"mod\", \"download\"], repo_dir, timeout=1800)\n../tests/_dependency_utils.py:19: in _run_once\n    raise RuntimeError(\nE   RuntimeError: Command failed in /workspace/prometheus: go mod download\nE   stdout=\nE   stderr=go: downloading go1.25.0 (linux/amd64)\nE   go: download go1.25.0: golang.org/toolchain@v0.0.1-go1.25.0.linux-amd64: Get \"https://proxy.golang.org/golang.org/toolchain/@v/v0.0.1-go1.25.0.linux-amd64.zip\": dial tcp: lookup proxy.golang.org on 192.168.65.7:53: dial udp 192.168.65.7:53: connect: network is unreachable\n______ ERROR at setup of TestPrometheusConfiguration.test_at_least_3_jobs ______\n../tests/test_prometheus_configuration.py:16: in _ensure_repo_dependencies\n    ensure_go_dependencies(TestPrometheusConfiguration.REPO_DIR)\n../tests/_dependency_utils.py:42: in ensure_go_dependencies\n    _run_once((\"go\", repo_dir), [\"go\", \"mod\", \"download\"], repo_dir, timeout=1800)\n../tests/_dependency_utils.py:19: in _run_once\n    raise RuntimeError(\nE   RuntimeError: Command failed in /workspace/prometheus: go mod download\nE   stdout=\nE   stderr=go: downloading go1.25.0 (linux/amd64)\nE   go: download go1.25.0: golang.org/toolchain@v0.0.1-go1.25.0.linux-amd64: Get \"https://proxy.golang.org/golang.org/toolchain/@v/v0.0.1-go1.25.0.linux-amd64.zip\": dial tcp: lookup proxy.golang.org on 192.168.65.7:53: dial udp 192.168.65.7:53: connect: network is unreachable\n___ ERROR at setup of TestPrometheusConfiguration.test_each_job_has_job_name ___\n../tests/test_prometheus_configuration.py:16: in _ensure_repo_dependencies\n    ensure_go_dependencies(TestPrometheusConfiguration.REPO_DIR)\n../tests/_dependency_utils.py:42: in ensure_go_dependencies\n    _run_once((\"go\", repo_dir), [\"go\", \"mod\", \"download\"], repo_dir, timeout=1800)\n../tests/_dependency_utils.py:19: in _run_once\n    raise RuntimeError(\nE   RuntimeError: Command failed in /workspace/prometheus: go mod download\nE   stdout=\nE   stderr=go: downloading go1.25.0 (linux/amd64)\nE   go: download go1.25.0: golang.org/toolchain@v0.0.1-go1.25.0.linux-amd64: Get \"https://proxy.golang.org/golang.org/toolchain/@v/v0.0.1-go1.25.0.linux-amd64.zip\": dial tcp: lookup proxy.golang.org on 192.168.65.7:53: dial udp 192.168.65.7:53: connect: network is unreachable\n_ ERROR at setup of TestPrometheusConfiguration.test_prometheus_self_monitoring_job _\n../tests/test_prometheus_configuration.py:16: in _ensure_repo_dependencies\n    ensure_go_dependencies(TestPrometheusConfiguration.REPO_DIR)\n../tests/_dependency_utils.py:42: in ensure_go_dependencies\n    _run_once((\"go\", repo_dir), [\"go\", \"mod\", \"download\"], repo_dir, timeout=1800)\n../tests/_dependency_utils.py:19: in _run_once\n    raise RuntimeError(\nE   RuntimeError: Command failed in /workspace/prometheus: go mod download\nE   stdout=\nE   stderr=go: downloading go1.25.0 (linux/amd64)\nE   go: download go1.25.0: golang.org/toolchain@v0.0.1-go1.25.0.linux-amd64: Get \"https://proxy.golang.org/golang.org/toolchain/@v/v0.0.1-go1.25.0.linux-amd64.zip\": dial tcp: lookup proxy.golang.org on 192.168.65.7:53: dial udp 192.168.65.7:53: connect: network is unreachable\n_ ERROR at setup of TestPrometheusConfiguration.test_node_exporter_job_exists __\n../tests/test_prometheus_configuration.py:16: in _ensure_repo_dependencies\n    ensure_go_dependencies(TestPrometheusConfiguration.REPO_DIR)\n../tests/_dependency_utils.py:42: in ensure_go_dependencies\n    _run_once((\"go\", repo_dir), [\"go\", \"mod\", \"download\"], repo_dir, timeout=1800)\n../tests/_dependency_utils.py:19: in _run_once\n    raise RuntimeError(\nE   RuntimeError: Command failed in /workspace/prometheus: go mod download\nE   stdout=\nE   stderr=go: downloading go1.25.0 (linux/amd64)\nE   go: download go1.25.0: golang.org/toolchain@v0.0.1-go1.25.0.linux-amd64: Get \"https://proxy.golang.org/golang.org/toolchain/@v/v0.0.1-go1.25.0.linux-amd64.zip\": dial tcp: lookup proxy.golang.org on 192.168.65.7:53: dial udp 192.168.65.7:53: connect: network is unreachable\n__ ERROR at setup of TestPrometheusConfiguration.test_relabel_configs_present __\n../tests/test_prometheus_configuration.py:16: in _ensure_repo_dependencies\n    ensure_go_dependencies(TestPrometheusConfiguration.REPO_DIR)\n../tests/_dependency_utils.py:42: in ensure_go_dependencies\n    _run_once((\"go\", repo_dir), [\"go\", \"mod\", \"download\"], repo_dir, timeout=1800)\n../tests/_dependency_utils.py:19: in _run_once\n    raise RuntimeError(\nE   RuntimeError: Command failed in /workspace/prometheus: go mod download\nE   stdout=\nE   stderr=go: downloading go1.25.0 (linux/amd64)\nE   go: download go1.25.0: golang.org/toolchain@v0.0.1-go1.25.0.linux-amd64: Get \"https://proxy.golang.org/golang.org/toolchain/@v/v0.0.1-go1.25.0.linux-amd64.zip\": dial tcp: lookup proxy.golang.org on 192.168.65.7:53: dial udp 192.168.65.7:53: connect: network is unreachable\n_ ERROR at setup of TestPrometheusConfiguration.test_metric_relabel_configs_present _\n../tests/test_prometheus_configuration.py:16: in _ensure_repo_dependencies\n    ensure_go_dependencies(TestPrometheusConfiguration.REPO_DIR)\n../tests/_dependency_utils.py:42: in ensure_go_dependencies\n    _run_once((\"go\", repo_dir), [\"go\", \"mod\", \"download\"], repo_dir, timeout=1800)\n../tests/_dependency_utils.py:19: in _run_once\n    raise RuntimeError(\nE   RuntimeError: Command failed in /workspace/prometheus: go mod download\nE   stdout=\nE   stderr=go: downloading go1.25.0 (linux/amd64)\nE   go: download go1.25.0: golang.org/toolchain@v0.0.1-go1.25.0.linux-amd64: Get \"https://proxy.golang.org/golang.org/toolchain/@v/v0.0.1-go1.25.0.linux-amd64.zip\": dial tcp: lookup proxy.golang.org on 192.168.65.7:53: dial udp 192.168.65.7:53: connect: network is unreachable\n___ ERROR at setup of TestPrometheusConfiguration.test_go_config_tests_pass ____\n../tests/test_prometheus_configuration.py:16: in _ensure_repo_dependencies\n    ensure_go_dependencies(TestPrometheusConfiguration.REPO_DIR)\n../tests/_dependency_utils.py:42: in ensure_go_dependencies\n    _run_once((\"go\", repo_dir), [\"go\", \"mod\", \"download\"], repo_dir, timeout=1800)\n../tests/_dependency_utils.py:19: in _run_once\n    raise RuntimeError(\nE   RuntimeError: Command failed in /workspace/prometheus: go mod download\nE   stdout=\nE   stderr=go: downloading go1.25.0 (linux/amd64)\nE   go: download go1.25.0: golang.org/toolchain@v0.0.1-go1.25.0.linux-amd64: Get \"https://proxy.golang.org/golang.org/toolchain/@v/v0.0.1-go1.25.0.linux-amd64.zip\": dial tcp: lookup proxy.golang.org on 192.168.65.7:53: dial udp 192.168.65.7:53: connect: network is unreachable\n_ ERROR at setup of TestPrometheusConfiguration.test_relabel_has_source_and_target _\n../tests/test_prometheus_configuration.py:16: in _ensure_repo_dependencies\n    ensure_go_dependencies(TestPrometheusConfiguration.REPO_DIR)\n../tests/_dependency_utils.py:42: in ensure_go_dependencies\n    _run_once((\"go\", repo_dir), [\"go\", \"mod\", \"download\"], repo_dir, timeout=1800)\n../tests/_dependency_utils.py:19: in _run_once\n    raise RuntimeError(\nE   RuntimeError: Command failed in /workspace/prometheus: go mod download\nE   stdout=\nE   stderr=go: downloading go1.25.0 (linux/amd64)\nE   go: download go1.25.0: golang.org/toolchain@v0.0.1-go1.25.0.linux-amd64: Get \"https://proxy.golang.org/golang.org/toolchain/@v/v0.0.1-go1.25.0.linux-amd64.zip\": dial tcp: lookup proxy.golang.org on 192.168.65.7:53: dial udp 192.168.65.7:53: connect: network is unreachable\n------ generated xml file: /tmp/rgkp-81e8e36f22b14dfbb3f26129e4277eca.xml ------\n=========================== short test summary info ============================\nERROR ../tests/test_prometheus_configuration.py::TestPrometheusConfiguration::test_config_example_exists\nERROR ../tests/test_prometheus_configuration.py::TestPrometheusConfiguration::test_config_test_exists\nERROR ../tests/test_prometheus_configuration.py::TestPrometheusConfiguration::test_config_is_valid_yaml\nERROR ../tests/test_prometheus_configuration.py::TestPrometheusConfiguration::test_has_scrape_configs\nERROR ../tests/test_prometheus_configuration.py::TestPrometheusConfiguration::test_at_least_3_jobs\nERROR ../tests/test_prometheus_configuration.py::TestPrometheusConfiguration::test_each_job_has_job_name\nERROR ../tests/test_prometheus_configuration.py::TestPrometheusConfiguration::test_prometheus_self_monitoring_job\nERROR ../tests/test_prometheus_configuration.py::TestPrometheusConfiguration::test_node_exporter_job_exists\nERROR ../tests/test_prometheus_configuration.py::TestPrometheusConfiguration::test_relabel_configs_present\nERROR ../tests/test_prometheus_configuration.py::TestPrometheusConfiguration::test_metric_relabel_configs_present\nERROR ../tests/test_prometheus_configuration.py::TestPrometheusConfiguration::test_go_config_tests_pass\nERROR ../tests/test_prometheus_configuration.py::TestPrometheusConfiguration::test_relabel_has_source_and_target\n============================== 12 errors in 0.11s ==============================\n",
+        "stderr": "",
+        "status": "evaluation_error",
+        "passed": 0,
+        "failed": 0,
+        "errors": 12,
+        "skipped": 0,
+        "pass_rate": null,
+        "min_pass_rate": 1.0
+      }
+    ],
+    "verifier_sha256": {
+      "test_prometheus_configuration.py": "cff27fad8277c607e7d570314343a58fd139310709be0fd74f069937109f21dc",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    }
+  },
+  "offline_dependency_suspected": true
+}

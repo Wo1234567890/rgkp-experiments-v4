@@ -1,0 +1,11 @@
+```json
+{
+  "execution_gaps": [],
+  "environment_blockers": [
+    {
+      "description": "Frontend Node dependencies not installed (node_modules missing) and bun not available, preventing Jest tests from running and full type-check from completing.",
+      "evidence_lines": [28, 36]
+    }
+  ]
+}
+```

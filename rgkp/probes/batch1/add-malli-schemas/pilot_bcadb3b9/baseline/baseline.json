@@ -1,0 +1,71 @@
+{
+  "model": "gpt-6.1-terra",
+  "repetitions": 3,
+  "baseline_results": [
+    {
+      "target_id": "G1_KT1",
+      "status": "skipped",
+      "baseline_state": null
+    },
+    {
+      "target_id": "G1_KT2",
+      "question_id": "G1_KT2_Q1",
+      "reference_answer": "C",
+      "variant_questions": [
+        {
+          "question_id": "G1_KT2_Q1",
+          "question": "In the Metabase codebase, what is the Malli schema definition for `AlertConditions` as defined in `metabase.pulse.models.pulse`, which is used to validate the `alert_condition` field?",
+          "options": {
+            "A": "`ms/NonBlankString`",
+            "B": "`[:or :string :keyword]`",
+            "C": "`[:enum \"rows\" \"goal\"]`",
+            "D": "`[:enum \"rows\" \"goal\" \"progress\"]`"
+          },
+          "correct_answer": "C"
+        },
+        {
+          "question_id": "G1_KT2_Q2",
+          "question": "When validating the `alert_condition` field for an alert in the Metabase notification system, which Malli schema correctly captures all and only the permitted values according to the existing model definitions?",
+          "options": {
+            "A": "`[:enum \"rows\" \"goal\" \"progress\"]`",
+            "B": "`ms/NonBlankString`",
+            "C": "`[:or :string :keyword]`",
+            "D": "`[:enum \"rows\" \"goal\"]`"
+          },
+          "correct_answer": "D"
+        },
+        {
+          "question_id": "G1_KT2_Q3",
+          "question": "A developer needs to validate `alert_condition` in a new alert endpoint using the shared schema from the pulse models namespace. Which schema definition matches what is already established in that namespace?",
+          "options": {
+            "A": "`[:enum \"rows\" \"goal\" \"progress\"]`",
+            "B": "`[:or :string :keyword]`",
+            "C": "`[:enum \"rows\" \"goal\"]`",
+            "D": "`ms/NonBlankString`"
+          },
+          "correct_answer": "C"
+        }
+      ],
+      "reference_answers": [
+        "C",
+        "D",
+        "C"
+      ],
+      "answers": [
+        "C",
+        "D",
+        "C"
+      ],
+      "repetitions": 3,
+      "valid_count": 3,
+      "correct_count": 3,
+      "baseline_state": 1,
+      "status": "completed"
+    },
+    {
+      "target_id": "G1_KT3",
+      "status": "skipped",
+      "baseline_state": null
+    }
+  ]
+}

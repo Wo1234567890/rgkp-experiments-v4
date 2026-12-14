@@ -1,0 +1,199 @@
+{
+  "task_id": "k8s-manifest-generator",
+  "condition": "rgkp",
+  "commit": "29bf16c673061f95dedeb502f5700cedc9cfe1f8",
+  "image": "zhangyiiiiii/swe-skills-bench-golang",
+  "image_info": {
+    "id": "sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966",
+    "repo_digests": [
+      "swe-skills-bench-golang-stable@sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966",
+      "zhangyiiiiii/swe-skills-bench-golang@sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966"
+    ],
+    "architecture": "amd64"
+  },
+  "workspace": "/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/restored_v2/rgkp/k8s-manifest-generator",
+  "execution_complete": true,
+  "screening_verdict": "FAIL_CANDIDATE",
+  "final_verdict": "NOT_ADJUDICATED",
+  "checks": [
+    {
+      "criterion": "required_path:examples/multi-env/base/deployment.yaml",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "syntax:examples/multi-env/base/deployment.yaml",
+      "status": "PASS",
+      "detail": "Parser accepted",
+      "kind": "static"
+    },
+    {
+      "criterion": "required_path:examples/multi-env/base/service.yaml",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "syntax:examples/multi-env/base/service.yaml",
+      "status": "PASS",
+      "detail": "Parser accepted",
+      "kind": "static"
+    },
+    {
+      "criterion": "required_path:examples/multi-env/base/kustomization.yaml",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "syntax:examples/multi-env/base/kustomization.yaml",
+      "status": "PASS",
+      "detail": "Parser accepted",
+      "kind": "static"
+    },
+    {
+      "criterion": "required_path:examples/multi-env/overlays/dev/kustomization.yaml",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "syntax:examples/multi-env/overlays/dev/kustomization.yaml",
+      "status": "PASS",
+      "detail": "Parser accepted",
+      "kind": "static"
+    },
+    {
+      "criterion": "required_path:examples/multi-env/overlays/staging/kustomization.yaml",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "syntax:examples/multi-env/overlays/staging/kustomization.yaml",
+      "status": "PASS",
+      "detail": "Parser accepted",
+      "kind": "static"
+    },
+    {
+      "criterion": "required_path:examples/multi-env/overlays/production/kustomization.yaml",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "syntax:examples/multi-env/overlays/production/kustomization.yaml",
+      "status": "PASS",
+      "detail": "Parser accepted",
+      "kind": "static"
+    },
+    {
+      "criterion": "build:examples/multi-env/overlays/dev",
+      "status": "PASS",
+      "detail": "Independent Kustomize build",
+      "kind": "execution_evidence",
+      "command": {
+        "argv": [
+          "kustomize",
+          "build",
+          "examples/multi-env/overlays/dev"
+        ],
+        "cwd": "/work",
+        "exit_code": 0,
+        "stdout": "apiVersion: v1\ndata:\n  environment: development\n  log-level: debug\nkind: ConfigMap\nmetadata:\n  annotations:\n    description: Multi-environment application example\n    environment: Development\n    owner: development-team\n  labels:\n    environment: dev\n    managed-by: kustomize\n    version: v1\n  name: dev-app-config-ft972m295m\n  namespace: dev\n---\napiVersion: v1\nkind: Service\nmetadata:\n  annotations:\n    description: Multi-environment application example\n    environment: Development\n    owner: development-team\n  labels:\n    app: app\n    environment: dev\n    managed-by: kustomize\n    version: v1\n  name: dev-app\n  namespace: dev\nspec:\n  ports:\n  - name: http\n    port: 80\n    protocol: TCP\n    targetPort: 8080\n  selector:\n    app: app\n    environment: dev\n    managed-by: kustomize\n    version: v1\n  type: ClusterIP\n---\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  annotations:\n    description: Multi-environment application example\n    environment: Development\n    owner: development-team\n  labels:\n    app: app\n    environment: dev\n    managed-by: kustomize\n    version: v1\n  name: dev-app\n  namespace: dev\nspec:\n  replicas: 1\n  selector:\n    matchLabels:\n      app: app\n      environment: dev\n      managed-by: kustomize\n      version: v1\n  template:\n    metadata:\n      annotations:\n        description: Multi-environment application example\n        environment: Development\n        owner: development-team\n      labels:\n        app: app\n        environment: dev\n        managed-by: kustomize\n        version: v1\n    spec:\n      containers:\n      - env:\n        - name: LOG_LEVEL\n          valueFrom:\n            configMapKeyRef:\n              key: log-level\n              name: dev-app-config-ft972m295m\n        - name: APP_ENV\n          valueFrom:\n            configMapKeyRef:\n              key: environment\n              name: dev-app-config-ft972m295m\n        image: nginx:1.24-alpine-debug\n        livenessProbe:\n          httpGet:\n            path: /health\n            port: 8080\n          initialDelaySeconds: 10\n          periodSeconds: 10\n        name: app\n        ports:\n        - containerPort: 8080\n          name: http\n        readinessProbe:\n          httpGet:\n            path: /ready\n            port: 8080\n          initialDelaySeconds: 5\n          periodSeconds: 5\n        resources:\n          limits:\n            cpu: 500m\n            memory: 128Mi\n          requests:\n            cpu: 250m\n            memory: 64Mi\n",
+        "stderr": "\n# Warning: 'bases' is deprecated. Please use 'resources' instead. Run 'kustomize edit fix' to update your Kustomization automatically.\n# Warning: 'commonLabels' is deprecated. Please use 'labels' instead. Run 'kustomize edit fix' to update your Kustomization automatically.\n# Warning: 'commonLabels' is deprecated. Please use 'labels' instead. Run 'kustomize edit fix' to update your Kustomization automatically.\n"
+      }
+    },
+    {
+      "criterion": "build:examples/multi-env/overlays/staging",
+      "status": "PASS",
+      "detail": "Independent Kustomize build",
+      "kind": "execution_evidence",
+      "command": {
+        "argv": [
+          "kustomize",
+          "build",
+          "examples/multi-env/overlays/staging"
+        ],
+        "cwd": "/work",
+        "exit_code": 0,
+        "stdout": "apiVersion: v1\ndata:\n  environment: staging\n  log-level: info\nkind: ConfigMap\nmetadata:\n  annotations:\n    description: Multi-environment application example\n    environment: Staging\n    owner: platform-team\n  labels:\n    environment: staging\n    managed-by: kustomize\n    version: v1\n  name: staging-app-config-7m856956m8\n  namespace: staging\n---\napiVersion: v1\nkind: Service\nmetadata:\n  annotations:\n    description: Multi-environment application example\n    environment: Staging\n    owner: platform-team\n  labels:\n    app: app\n    environment: staging\n    managed-by: kustomize\n    version: v1\n  name: staging-app\n  namespace: staging\nspec:\n  ports:\n  - name: http\n    port: 80\n    protocol: TCP\n    targetPort: 8080\n  selector:\n    app: app\n    environment: staging\n    managed-by: kustomize\n    version: v1\n  type: ClusterIP\n---\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  annotations:\n    description: Multi-environment application example\n    environment: Staging\n    owner: platform-team\n  labels:\n    app: app\n    environment: staging\n    managed-by: kustomize\n    version: v1\n  name: staging-app\n  namespace: staging\nspec:\n  replicas: 1\n  selector:\n    matchLabels:\n      app: app\n      environment: staging\n      managed-by: kustomize\n      version: v1\n  template:\n    metadata:\n      annotations:\n        description: Multi-environment application example\n        environment: Staging\n        owner: platform-team\n      labels:\n        app: app\n        environment: staging\n        managed-by: kustomize\n        version: v1\n    spec:\n      containers:\n      - env:\n        - name: LOG_LEVEL\n          valueFrom:\n            configMapKeyRef:\n              key: log-level\n              name: staging-app-config-7m856956m8\n        - name: APP_ENV\n          valueFrom:\n            configMapKeyRef:\n              key: environment\n              name: staging-app-config-7m856956m8\n        image: nginx:1.24-alpine\n        livenessProbe:\n          httpGet:\n            path: /health\n            port: 8080\n          initialDelaySeconds: 10\n          periodSeconds: 10\n        name: app\n        ports:\n        - containerPort: 8080\n          name: http\n        readinessProbe:\n          httpGet:\n            path: /ready\n            port: 8080\n          initialDelaySeconds: 5\n          periodSeconds: 5\n        resources:\n          limits:\n            cpu: 500m\n            memory: 128Mi\n          requests:\n            cpu: 250m\n            memory: 64Mi\n",
+        "stderr": "\n# Warning: 'bases' is deprecated. Please use 'resources' instead. Run 'kustomize edit fix' to update your Kustomization automatically.\n# Warning: 'commonLabels' is deprecated. Please use 'labels' instead. Run 'kustomize edit fix' to update your Kustomization automatically.\n# Warning: 'commonLabels' is deprecated. Please use 'labels' instead. Run 'kustomize edit fix' to update your Kustomization automatically.\n"
+      }
+    },
+    {
+      "criterion": "structured_acceptance_probe",
+      "status": "FAIL",
+      "detail": "staging: replica count mismatch",
+      "kind": "independent"
+    },
+    {
+      "criterion": "remaining_core_requirements",
+      "status": "UNVERIFIED",
+      "detail": "Verify rendered deployments, services/configmaps, replica counts, HPA, resource settings, environment-specific logging and transformations.",
+      "kind": "coverage_gap"
+    }
+  ],
+  "evidence": {
+    "tracked_diff_bytes": 0,
+    "untracked_files": 7,
+    "omitted_untracked": [],
+    "truncated": false,
+    "binary_diff_present": false,
+    "ignored_files_not_collected": true,
+    "benchmark_verifier_executed": false,
+    "judge_api_executed": false
+  },
+  "patch_sha256": "c534d3394f9b16d50422036866fc41a79dff971bfdb356d78151203ca1771e3b",
+  "no_diff": false,
+  "source_patch_hash_verified": true,
+  "replayed_patch_sha": "c534d3394f9b16d50422036866fc41a79dff971bfdb356d78151203ca1771e3b",
+  "patch_byte_identical": true,
+  "patch_content_verified": true,
+  "restored_status": "?? examples/multi-env/base/deployment.yaml\n?? examples/multi-env/base/kustomization.yaml\n?? examples/multi-env/base/service.yaml\n?? examples/multi-env/overlays/dev/kustomization.yaml\n?? examples/multi-env/overlays/production/hpa.yaml\n?? examples/multi-env/overlays/production/kustomization.yaml\n?? examples/multi-env/overlays/staging/kustomization.yaml\n",
+  "status": "SCREENED",
+  "docker_command": [
+    "docker",
+    "run",
+    "--rm",
+    "--name",
+    "rgkp-offline-b907750e84f444bd",
+    "--pull=never",
+    "--platform",
+    "linux/amd64",
+    "--network",
+    "none",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--read-only",
+    "--pids-limit",
+    "256",
+    "--memory",
+    "4g",
+    "--cpus",
+    "2",
+    "--init",
+    "--user",
+    "502:20",
+    "--tmpfs",
+    "/tmp:rw,exec,nosuid,nodev,size=1g",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/validation_runs/k8s-manifest-generator-4z7igblm/work,dst=/work",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation_v1,dst=/validator,readonly",
+    "--workdir",
+    "/work",
+    "--entrypoint",
+    "/bin/sh",
+    "sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966",
+    "-c",
+    "exec env -i PATH=\"$PATH\" HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 python3 -I -B /validator/worker.py \"$1\"",
+    "offline-validation",
+    "k8s-manifest-generator"
+  ],
+  "container_exit_code": 0,
+  "container_stderr": ""
+}

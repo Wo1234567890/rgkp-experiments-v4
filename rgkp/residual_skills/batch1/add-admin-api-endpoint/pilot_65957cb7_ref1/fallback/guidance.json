@@ -1,0 +1,18 @@
+{
+  "guidance": [
+    {
+      "source_id": "F1",
+      "subject": "File creation scope",
+      "decision_scope": "Which files to create and their responsibilities",
+      "requirement_line_ids": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "content": "Create exactly four files: the endpoint implementation at audit-logs.js, the model at audit-log.js, register routes in the existing admin routes.js, and add test cases at audit-logs.test.js. Do not create additional files beyond these four.",
+      "evidence_ids": [],
+      "task_requirement": "* `ghost/core/core/server/api/endpoints/audit-logs.js` - API endpoint implementation\n* `ghost/core/core/server/models/audit-log.js` - Data model\n* `ghost/core/core/server/web/api/endpoints/admin/routes.js` - Register endpoint\n* `ghost/core/test/e2e-api/admin/audit-logs.test.js` - Test cases"
+    }
+  ]
+}

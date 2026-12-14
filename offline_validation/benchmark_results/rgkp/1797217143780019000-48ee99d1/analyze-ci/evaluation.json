@@ -1,0 +1,31 @@
+{
+  "instance_id": "batch1/analyze-ci",
+  "status": "fail",
+  "passed": false,
+  "checks": [
+    {
+      "level": "L2",
+      "method": "unit_test",
+      "params": {
+        "test_command": "python -m pytest /workspace/tests/test_analyze_ci.py -v --tb=short",
+        "min_pass_rate": 1.0,
+        "timeout": 120
+      },
+      "command": "python -m pytest /workspace/tests/test_analyze_ci.py -v --tb=short --junitxml=/tmp/rgkp-90270653d1c64528bc2ceb6818325eec.xml",
+      "exit_code": 1,
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace\nplugins: anyio-4.12.1\ncollecting ... collected 7 items\n\n../tests/test_analyze_ci.py::TestAnalyzeCiTaskAligned::test_required_files_exist FAILED [ 14%]\n../tests/test_analyze_ci.py::TestAnalyzeCiTaskAligned::test_script_compiles PASSED [ 28%]\n../tests/test_analyze_ci.py::TestAnalyzeCiTaskAligned::test_sample_log_matches_task_requirements FAILED [ 42%]\n../tests/test_analyze_ci.py::TestAnalyzeCiTaskAligned::test_cli_help_exposes_required_arguments PASSED [ 57%]\n../tests/test_analyze_ci.py::TestAnalyzeCiTaskAligned::test_independent_input_executes_successfully PASSED [ 71%]\n../tests/test_analyze_ci.py::TestAnalyzeCiTaskAligned::test_independent_output_schema PASSED [ 85%]\n../tests/test_analyze_ci.py::TestAnalyzeCiTaskAligned::test_independent_failure_is_actually_extracted PASSED [100%]\n\n=================================== FAILURES ===================================\n______________ TestAnalyzeCiTaskAligned.test_required_files_exist ______________\n../tests/test_analyze_ci.py:124: in test_required_files_exist\n    assert SAMPLE_LOG.is_file(), (\nE   AssertionError: sample_pytest_output.log is missing\nE   assert False\nE    +  where False = is_file()\nE    +    where is_file = PosixPath('/workspace/sentry/sample_pytest_output.log').is_file\n______ TestAnalyzeCiTaskAligned.test_sample_log_matches_task_requirements ______\n../tests/test_analyze_ci.py:148: in test_sample_log_matches_task_requirements\n    content = SAMPLE_LOG.read_text(\n/usr/lib/python3.12/pathlib.py:1029: in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/lib/python3.12/pathlib.py:1015: in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/sentry/sample_pytest_output.log'\n------ generated xml file: /tmp/rgkp-90270653d1c64528bc2ceb6818325eec.xml ------\n=========================== short test summary info ============================\nFAILED ../tests/test_analyze_ci.py::TestAnalyzeCiTaskAligned::test_required_files_exist\nFAILED ../tests/test_analyze_ci.py::TestAnalyzeCiTaskAligned::test_sample_log_matches_task_requirements\n========================= 2 failed, 5 passed in 0.36s ==========================\n",
+      "stderr": "",
+      "status": "fail",
+      "passed": 5,
+      "failed": 2,
+      "errors": 0,
+      "skipped": 0,
+      "pass_rate": 0.7142857142857143,
+      "min_pass_rate": 1.0
+    }
+  ],
+  "verifier_sha256": {
+    "test_analyze_ci.py": "1c047da683f24faa8114314d5b49396e660268a49aaaa743dc5faa89b5fa8f6b",
+    "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+  }
+}

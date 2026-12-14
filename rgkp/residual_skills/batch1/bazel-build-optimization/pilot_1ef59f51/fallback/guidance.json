@@ -1,0 +1,8 @@
+{
+  "guidance": [
+    {
+      "content": "Use the following original task as the checklist. Verify each explicit requirement against the repository; preserve existing restrictions and report blocked checks.\n\n# Task: Create Bazel Remote Execution Example Project\n\n## Background\n   Add a minimal but complete Bazel\n   project example demonstrating remote execution configuration and\n   build caching patterns to the Bazel repository.\n\n## Files to Create/Modify\n   - examples/python-bazel/WORKSPACE (workspace configuration)\n   - examples/python-bazel/BUILD.bazel (root build file)\n   - examples/python-bazel/.bazelrc (build configuration)\n   - examples/python-bazel/src/BUILD.bazel (source build)\n   - examples/python-bazel/src/main.py (sample Python code)\n   - examples/python-bazel/tests/BUILD.bazel (test build)\n\n## Requirements\n   \n   Project Structure:\n   - Simple py_binary target in src/\n   - py_test targets in tests/\n   - Hermetic Python toolchain configuration\n   \n   .bazelrc Configuration:\n   - Remote cache configuration (commented placeholder)\n   - Remote execution flags (commented placeholder)\n   - Local development settings\n   - CI-specific settings\n   \n   Build Targets:\n   - //src:main (Python binary)\n   - //tests:all (test suite)\n   - //:format (formatting target, optional)\n\n4. Configuration Flags to Include:\n   - --remote_cache placeholder\n   - --remote_executor placeholder\n   - --spawn_strategy options\n   - --disk_cache for local caching\n\n## Acceptance Criteria\n   - `cd examples/python-bazel && bazel build //...` exits with code 0\n   - `cd examples/python-bazel && bazel test //...` passes\n   - .bazelrc contains documented remote execution configuration",
+      "evidence_ids": []
+    }
+  ]
+}

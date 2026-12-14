@@ -1,0 +1,21 @@
+{
+  "application_results": [
+    {
+      "target_id": "G1_KT2",
+      "application_state": "not_applied",
+      "reason": "The agent never created the POST or PUT endpoints in src/metabase/pulse/api/alert.clj and never created the test file. Despite identifying AlertConditions at src/metabase/pulse/models/pulse.clj:194-196 and the historical endpoint schemas, the agent made zero file modifications and explicitly stated 'No files were changed' at line 96.",
+      "trajectory_lines": [
+        17,
+        96
+      ],
+      "evidence_ids": [
+        "G1_E6",
+        "G1_E4"
+      ],
+      "application_necessity": "required",
+      "necessity_reason": "The task explicitly requires POST /api/alert and PUT /api/alert/:id with alert_condition validated as [:enum \"rows\" \"goal\"]. This schema exists in models.pulse/AlertConditions and must be referenced in the new defendpoints.",
+      "execution_guidance": "In src/metabase/pulse/api/alert.clj, add `(api.macros/defendpoint :post \"/\" ...)` and `(api.macros/defendpoint :put \"/:id\" ...)` bodies using `models.pulse/AlertConditions` for `:alert_condition`, `ms/PositiveInt` for `:card_id`, `[:+ :map]` for `:channels`, and `{:default false} :boolean` for `:alert_first_only`. Then create test/metabase/api/alert_malli_test.clj covering 200/400 cases.",
+      "guidance_id": "G1_KT2_EG1"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "task_id": "tdd-workflow",
+  "status": "fail",
+  "execution_complete": true,
+  "patch_sha256": "cdc9d8920ec6b11426edb089c2fafcc98a0d8ceb85decae494065ae8b124a184",
+  "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+  "commit": "a1a2d04ae69bd50aba9dac2783737dfda8f048c9",
+  "replayed_patch_sha": "cdc9d8920ec6b11426edb089c2fafcc98a0d8ceb85decae494065ae8b124a184",
+  "patch_byte_identical": true,
+  "patch_content_verified": true,
+  "restored_status": "?? src/calculator.py\n",
+  "verifier_sha256": {
+    "test_tdd_workflow.py": "c5fc09cedf1d3cc6f1a4077cc6ea4ac30bac3db9a6ac18495991b6c0228adbf7",
+    "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+  },
+  "evaluation_config": [
+    {
+      "level": "L2",
+      "method": "unit_test",
+      "enabled": true,
+      "params": {
+        "test_command": "python -m pytest /workspace/tests/test_tdd_workflow.py -v --tb=short",
+        "min_pass_rate": 1.0,
+        "timeout": 300
+      }
+    }
+  ],
+  "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+  "evaluation": {
+    "instance_id": "batch1/tdd-workflow",
+    "status": "fail",
+    "passed": false,
+    "checks": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_tdd_workflow.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        },
+        "command": "python -m pytest /workspace/tests/test_tdd_workflow.py -v --tb=short --junitxml=/tmp/rgkp-4690ad5ac9fa47a3944c1ff6cd4e96fc.xml",
+        "exit_code": 1,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace\nplugins: anyio-4.12.1\ncollecting ... collected 14 items\n\n../tests/test_tdd_workflow.py::TestTddWorkflow::test_calculator_file_exists PASSED [  7%]\n../tests/test_tdd_workflow.py::TestTddWorkflow::test_calculator_compiles PASSED [ 14%]\n../tests/test_tdd_workflow.py::TestTddWorkflow::test_class_exists PASSED [ 21%]\n../tests/test_tdd_workflow.py::TestTddWorkflow::test_progressive_no_discount_below_100 FAILED [ 28%]\n../tests/test_tdd_workflow.py::TestTddWorkflow::test_progressive_10_off_at_100 FAILED [ 35%]\n../tests/test_tdd_workflow.py::TestTddWorkflow::test_progressive_25_off_at_200 FAILED [ 42%]\n../tests/test_tdd_workflow.py::TestTddWorkflow::test_category_discount_10_percent FAILED [ 50%]\n../tests/test_tdd_workflow.py::TestTddWorkflow::test_category_discount_only_promo FAILED [ 57%]\n../tests/test_tdd_workflow.py::TestTddWorkflow::test_vip_5_percent_off FAILED [ 64%]\n../tests/test_tdd_workflow.py::TestTddWorkflow::test_svip_10_percent_off FAILED [ 71%]\n../tests/test_tdd_workflow.py::TestTddWorkflow::test_all_discounts_stacked FAILED [ 78%]\n../tests/test_tdd_workflow.py::TestTddWorkflow::test_zero_amount FAILED  [ 85%]\n../tests/test_tdd_workflow.py::TestTddWorkflow::test_empty_cart FAILED   [ 92%]\n../tests/test_tdd_workflow.py::TestTddWorkflow::test_invalid_tier_handled FAILED [100%]\n\n=================================== FAILURES ===================================\n____________ TestTddWorkflow.test_progressive_no_discount_below_100 ____________\n../tests/test_tdd_workflow.py:70: in test_progressive_no_discount_below_100\n    result = calc.calculate(items=items, user_tier=\"regular\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: SmartCouponCalculator.calculate() got an unexpected keyword argument 'items'\n________________ TestTddWorkflow.test_progressive_10_off_at_100 ________________\n../tests/test_tdd_workflow.py:79: in test_progressive_10_off_at_100\n    result = calc.calculate(items=items, user_tier=\"regular\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: SmartCouponCalculator.calculate() got an unexpected keyword argument 'items'\n________________ TestTddWorkflow.test_progressive_25_off_at_200 ________________\n../tests/test_tdd_workflow.py:86: in test_progressive_25_off_at_200\n    result = calc.calculate(items=items, user_tier=\"regular\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: SmartCouponCalculator.calculate() got an unexpected keyword argument 'items'\n______________ TestTddWorkflow.test_category_discount_10_percent _______________\n../tests/test_tdd_workflow.py:102: in test_category_discount_10_percent\n    result = calc.calculate(\nE   TypeError: SmartCouponCalculator.calculate() got an unexpected keyword argument 'items'\n______________ TestTddWorkflow.test_category_discount_only_promo _______________\n../tests/test_tdd_workflow.py:117: in test_category_discount_only_promo\n    result = calc.calculate(\nE   TypeError: SmartCouponCalculator.calculate() got an unexpected keyword argument 'items'\n____________________ TestTddWorkflow.test_vip_5_percent_off ____________________\n../tests/test_tdd_workflow.py:131: in test_vip_5_percent_off\n    result = calc.calculate(items=items, user_tier=\"VIP\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: SmartCouponCalculator.calculate() got an unexpected keyword argument 'items'\n___________________ TestTddWorkflow.test_svip_10_percent_off ___________________\n../tests/test_tdd_workflow.py:138: in test_svip_10_percent_off\n    result = calc.calculate(items=items, user_tier=\"SVIP\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: SmartCouponCalculator.calculate() got an unexpected keyword argument 'items'\n__________________ TestTddWorkflow.test_all_discounts_stacked __________________\n../tests/test_tdd_workflow.py:150: in test_all_discounts_stacked\n    result = calc.calculate(\nE   TypeError: SmartCouponCalculator.calculate() got an unexpected keyword argument 'items'\n_______________________ TestTddWorkflow.test_zero_amount _______________________\n../tests/test_tdd_workflow.py:167: in test_zero_amount\n    result = calc.calculate(items=items, user_tier=\"regular\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: SmartCouponCalculator.calculate() got an unexpected keyword argument 'items'\n_______________________ TestTddWorkflow.test_empty_cart ________________________\n../tests/test_tdd_workflow.py:173: in test_empty_cart\n    result = calc.calculate(items=[], user_tier=\"regular\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: SmartCouponCalculator.calculate() got an unexpected keyword argument 'items'\n__________________ TestTddWorkflow.test_invalid_tier_handled ___________________\n../tests/test_tdd_workflow.py:181: in test_invalid_tier_handled\n    result = calc.calculate(items=items, user_tier=\"UNKNOWN\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: SmartCouponCalculator.calculate() got an unexpected keyword argument 'items'\n------ generated xml file: /tmp/rgkp-4690ad5ac9fa47a3944c1ff6cd4e96fc.xml ------\n=========================== short test summary info ============================\nFAILED ../tests/test_tdd_workflow.py::TestTddWorkflow::test_progressive_no_discount_below_100\nFAILED ../tests/test_tdd_workflow.py::TestTddWorkflow::test_progressive_10_off_at_100\nFAILED ../tests/test_tdd_workflow.py::TestTddWorkflow::test_progressive_25_off_at_200\nFAILED ../tests/test_tdd_workflow.py::TestTddWorkflow::test_category_discount_10_percent\nFAILED ../tests/test_tdd_workflow.py::TestTddWorkflow::test_category_discount_only_promo\nFAILED ../tests/test_tdd_workflow.py::TestTddWorkflow::test_vip_5_percent_off\nFAILED ../tests/test_tdd_workflow.py::TestTddWorkflow::test_svip_10_percent_off\nFAILED ../tests/test_tdd_workflow.py::TestTddWorkflow::test_all_discounts_stacked\nFAILED ../tests/test_tdd_workflow.py::TestTddWorkflow::test_zero_amount - Typ...\nFAILED ../tests/test_tdd_workflow.py::TestTddWorkflow::test_empty_cart - Type...\nFAILED ../tests/test_tdd_workflow.py::TestTddWorkflow::test_invalid_tier_handled\n========================= 11 failed, 3 passed in 0.20s =========================\n",
+        "stderr": "",
+        "status": "fail",
+        "passed": 3,
+        "failed": 11,
+        "errors": 0,
+        "skipped": 0,
+        "pass_rate": 0.21428571428571427,
+        "min_pass_rate": 1.0
+      }
+    ],
+    "verifier_sha256": {
+      "test_tdd_workflow.py": "c5fc09cedf1d3cc6f1a4077cc6ea4ac30bac3db9a6ac18495991b6c0228adbf7",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    }
+  },
+  "offline_dependency_suspected": false
+}

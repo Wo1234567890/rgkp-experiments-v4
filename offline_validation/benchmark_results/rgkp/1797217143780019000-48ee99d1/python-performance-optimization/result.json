@@ -1,0 +1,85 @@
+{
+  "task_id": "python-performance-optimization",
+  "status": "fail",
+  "execution_complete": true,
+  "patch_sha256": "e2c1c88811393f5fdb462a58a3acd3e6e6587c69bf402e0105e61ae8dfe5da6e",
+  "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+  "commit": "5e14e32f8d43be38cf538cd104531494f508c6d4",
+  "replayed_patch_sha": "e2c1c88811393f5fdb462a58a3acd3e6e6587c69bf402e0105e61ae8dfe5da6e",
+  "patch_byte_identical": true,
+  "patch_content_verified": true,
+  "restored_status": "?? examples/profiling_targets/README.md\n?? examples/profiling_targets/cpu_bound.py\n?? examples/profiling_targets/io_bound.py\n?? scripts/analyze_profile.py\n",
+  "verifier_sha256": {
+    "test_python_performance_optimization.py": "9a3f967ed27786fce8e3a48f4f3ad2c31095a89b975dbeb0e3bb9300008eef8a",
+    "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+  },
+  "evaluation_config": [
+    {
+      "level": "L1",
+      "method": "build_check",
+      "enabled": true,
+      "params": {
+        "build_command": "cargo build --release",
+        "expected_exit_code": 0,
+        "timeout": 600
+      }
+    },
+    {
+      "level": "L2",
+      "method": "unit_test",
+      "enabled": true,
+      "params": {
+        "test_command": "python -m pytest /workspace/tests/test_python_performance_optimization.py -v --tb=short",
+        "min_pass_rate": 1.0,
+        "timeout": 300
+      }
+    }
+  ],
+  "image_id": "sha256:5f29f0a207963760087f3beccdc6cd287d79fb023eaff605c02ae12afa2f44d3",
+  "evaluation": {
+    "instance_id": "batch1/python-performance-optimization",
+    "status": "fail",
+    "passed": false,
+    "checks": [
+      {
+        "level": "L1",
+        "method": "build_check",
+        "params": {
+          "build_command": "cargo build --release",
+          "expected_exit_code": 0,
+          "timeout": 600
+        },
+        "command": "cargo build --release",
+        "exit_code": 101,
+        "stdout": "",
+        "stderr": "    Updating crates.io index\nwarning: spurious network error (3 tries remaining): [6] Could not resolve hostname (Could not resolve host: index.crates.io)\nwarning: spurious network error (2 tries remaining): [6] Could not resolve hostname (Could not resolve host: index.crates.io)\nwarning: spurious network error (1 try remaining): [6] Could not resolve hostname (Could not resolve host: index.crates.io)\nerror: failed to get `anyhow` as a dependency of package `py-spy v0.4.1 (/workspace/py-spy)`\n\nCaused by:\n  download of config.json failed\n\nCaused by:\n  failed to download from `https://index.crates.io/config.json`\n\nCaused by:\n  [6] Could not resolve hostname (Could not resolve host: index.crates.io)\n",
+        "status": "fail"
+      },
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_python_performance_optimization.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        },
+        "command": "python -m pytest /workspace/tests/test_python_performance_optimization.py -v --tb=short --junitxml=/tmp/rgkp-926f4d83b42b46c093bd24a4e5b8af60.xml",
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace\nplugins: anyio-4.12.1\ncollecting ... collected 11 items\n\n../tests/test_python_performance_optimization.py::TestPythonPerformanceOptimization::test_cpu_bound_exists PASSED [  9%]\n../tests/test_python_performance_optimization.py::TestPythonPerformanceOptimization::test_io_bound_exists PASSED [ 18%]\n../tests/test_python_performance_optimization.py::TestPythonPerformanceOptimization::test_readme_exists PASSED [ 27%]\n../tests/test_python_performance_optimization.py::TestPythonPerformanceOptimization::test_analyze_script_exists PASSED [ 36%]\n../tests/test_python_performance_optimization.py::TestPythonPerformanceOptimization::test_cpu_bound_compiles PASSED [ 45%]\n../tests/test_python_performance_optimization.py::TestPythonPerformanceOptimization::test_io_bound_compiles PASSED [ 54%]\n../tests/test_python_performance_optimization.py::TestPythonPerformanceOptimization::test_analyze_compiles PASSED [ 63%]\n../tests/test_python_performance_optimization.py::TestPythonPerformanceOptimization::test_cpu_bound_runs PASSED [ 72%]\n../tests/test_python_performance_optimization.py::TestPythonPerformanceOptimization::test_io_bound_runs PASSED [ 81%]\n../tests/test_python_performance_optimization.py::TestPythonPerformanceOptimization::test_cpu_bound_has_hotspot PASSED [ 90%]\n../tests/test_python_performance_optimization.py::TestPythonPerformanceOptimization::test_readme_explains_usage PASSED [100%]\n\n------ generated xml file: /tmp/rgkp-926f4d83b42b46c093bd24a4e5b8af60.xml ------\n============================== 11 passed in 1.74s ==============================\n",
+        "stderr": "",
+        "status": "pass",
+        "passed": 11,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "pass_rate": 1.0,
+        "min_pass_rate": 1.0
+      }
+    ],
+    "verifier_sha256": {
+      "test_python_performance_optimization.py": "9a3f967ed27786fce8e3a48f4f3ad2c31095a89b975dbeb0e3bb9300008eef8a",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    }
+  },
+  "offline_dependency_suspected": true
+}

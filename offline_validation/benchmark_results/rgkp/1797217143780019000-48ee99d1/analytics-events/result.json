@@ -1,0 +1,61 @@
+{
+  "task_id": "analytics-events",
+  "status": "pass",
+  "execution_complete": true,
+  "patch_sha256": "6c8de6962d8e3b263e5923c948e204e4ccca163951fcb94e0456af850ae901f9",
+  "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+  "commit": "d8bb291939a60c44d8ba6eb7bb132a5e0f271cf1",
+  "replayed_patch_sha": "4d5e5b09d2e50e8c25ea561344f4a1a5ea72ba83c5ec0ad8053f12a838b3449e",
+  "patch_byte_identical": false,
+  "patch_content_verified": true,
+  "restored_status": " M frontend/src/metabase-types/analytics/index.ts\n M frontend/src/metabase-types/analytics/schema.ts\n M frontend/src/metabase/lib/analytics.ts\n?? frontend/src/metabase-types/analytics/user-behavior.ts\n?? frontend/test/metabase/lib/analytics.test.ts\n",
+  "verifier_sha256": {
+    "test_analytics_events.py": "c7bebd63cc9640c2b042bfe5586d698b3394f478de4271e0a3fb069e775d5359",
+    "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+  },
+  "evaluation_config": [
+    {
+      "level": "L2",
+      "method": "unit_test",
+      "enabled": true,
+      "params": {
+        "test_command": "python -m pytest /workspace/tests/test_analytics_events.py -v --tb=short",
+        "min_pass_rate": 1.0,
+        "timeout": 300
+      }
+    }
+  ],
+  "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+  "evaluation": {
+    "instance_id": "batch1/analytics-events",
+    "status": "pass",
+    "passed": true,
+    "checks": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_analytics_events.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        },
+        "command": "python -m pytest /workspace/tests/test_analytics_events.py -v --tb=short --junitxml=/tmp/rgkp-04030aea71c54de394fa3d322fed8e9f.xml",
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace\nplugins: anyio-4.12.1\ncollecting ... collected 10 items\n\n../tests/test_analytics_events.py::TestAnalyticsEvents::test_event_definition_file_exists PASSED [ 10%]\n../tests/test_analytics_events.py::TestAnalyticsEvents::test_test_file_exists PASSED [ 20%]\n../tests/test_analytics_events.py::TestAnalyticsEvents::test_interface_or_type_definitions PASSED [ 30%]\n../tests/test_analytics_events.py::TestAnalyticsEvents::test_snake_case_event_names PASSED [ 40%]\n../tests/test_analytics_events.py::TestAnalyticsEvents::test_event_has_properties PASSED [ 50%]\n../tests/test_analytics_events.py::TestAnalyticsEvents::test_event_categories PASSED [ 60%]\n../tests/test_analytics_events.py::TestAnalyticsEvents::test_export_statements PASSED [ 70%]\n../tests/test_analytics_events.py::TestAnalyticsEvents::test_timestamp_or_metadata PASSED [ 80%]\n../tests/test_analytics_events.py::TestAnalyticsEvents::test_validation_logic PASSED [ 90%]\n../tests/test_analytics_events.py::TestAnalyticsEvents::test_at_least_5_event_types PASSED [100%]\n\n------ generated xml file: /tmp/rgkp-04030aea71c54de394fa3d322fed8e9f.xml ------\n============================== 10 passed in 0.44s ==============================\n",
+        "stderr": "",
+        "status": "pass",
+        "passed": 10,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "pass_rate": 1.0,
+        "min_pass_rate": 1.0
+      }
+    ],
+    "verifier_sha256": {
+      "test_analytics_events.py": "c7bebd63cc9640c2b042bfe5586d698b3394f478de4271e0a3fb069e775d5359",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    }
+  },
+  "offline_dependency_suspected": false
+}

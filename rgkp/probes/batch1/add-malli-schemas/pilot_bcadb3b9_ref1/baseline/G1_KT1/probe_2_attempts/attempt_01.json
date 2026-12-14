@@ -1,0 +1,36 @@
+{
+  "input": {
+    "question": "A developer is writing a new `api.macros/defendpoint` endpoint and needs to add Malli validation to the query parameter map `{:keys [page limit]}`. Based on established patterns in the codebase, how should the schema be attached?",
+    "options": {
+      "A": "As a pre-condition `:pre` assertion inside the function body after the bindings",
+      "B": "As a :- annotation directly on the binding vector entry for the parameter map",
+      "C": "As a separate top-level `def` referenced by name inside the function body",
+      "D": "As a metadata map on the `defendpoint` macro call itself using ^:schema"
+    }
+  },
+  "model": "gpt-6.1-terra",
+  "provider": "openai",
+  "reasoning_effort": "medium",
+  "raw_response": "B",
+  "answer": "B",
+  "valid": true,
+  "stop_reason": "end_turn",
+  "response_status": "completed",
+  "wall_time_sec": 1.0545831669587642,
+  "usage": {
+    "input_tokens": 187,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 15,
+    "output_tokens_details": {
+      "reasoning_tokens": 8
+    },
+    "total_tokens": 202
+  }
+}

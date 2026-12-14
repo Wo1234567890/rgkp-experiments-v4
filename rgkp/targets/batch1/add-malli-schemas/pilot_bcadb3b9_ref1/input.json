@@ -1,0 +1,351 @@
+{
+  "task_description": "# Task: Add Malli Schema Validation for Metabase Alert API\n\n## Background\n   Add complete Malli Schema input validation for Metabase's Alert API endpoints\n   to ensure type safety and proper validation of incoming requests.\n\n## Files to Create/Modify\n   - src/metabase/api/alert.clj\n   - test/metabase/api/alert_malli_test.clj\n\n## Requirements\n   \n   Endpoints to Add Schema:\n   - POST /api/alert\n   - PUT /api/alert/:id\n   \n   Schema Fields:\n   - card_id: Positive integer, required\n   - channels: Non-empty array, each item must contain channel_type string\n   - alert_condition: Enum (\"rows\" or \"goal\"), required\n   - alert_first_only: Boolean, optional, default false\n   \n   Implementation:\n   - Use metabase.util.malli.schema existing base types\n   - Proper constraint definitions\n   - Clear error messages\n\n### Expected Functionality\n\n   1) Valid input → 200 OK\n   2) Missing card_id → 400 Bad Request\n   3) channels is empty array → 400 Bad Request\n   4) Invalid alert_condition value → 400 Bad Request\n\n## Acceptance Criteria\n\n   - All validation errors return proper status codes\n   - No schema validation bypasses\n",
+  "execution_gaps": [
+    {
+      "gap_id": "G1",
+      "local_state": "The agent confirmed that the existing src/metabase/pulse/api/alert.clj only has GET and DELETE endpoints (no POST or PUT), and that test/metabase/api/alert_malli_test.clj does not exist.",
+      "agent_action": "The agent spent the entire trajectory reading source files and querying git history/GitHub API to understand the codebase, then ended by asking a clarifying question about schedule policy without creating or modifying any files.",
+      "observed_problem": "The agent did not create or modify src/metabase/api/alert.clj or test/metabase/api/alert_malli_test.clj as required. No POST /api/alert or PUT /api/alert/:id endpoints with Malli schema validation were implemented, and no test file was created.",
+      "trajectory_evidence": [
+        {
+          "line": 17,
+          "description": "git status --short returns empty output, confirming no files were changed throughout the entire execution."
+        },
+        {
+          "line": 96,
+          "description": "Agent's final statement explicitly says 'No files were changed' and asks a clarifying question instead of implementing the requirements."
+        },
+        {
+          "line": 93,
+          "description": "Agent ran git status --short again near the end confirming no modifications."
+        }
+      ],
+      "retrieval_cues": {
+        "file_paths": [
+          "src/metabase/api/alert.clj",
+          "test/metabase/api/alert_malli_test.clj",
+          "src/metabase/pulse/api/alert.clj"
+        ],
+        "file_names": [
+          "alert.clj",
+          "alert_malli_test.clj"
+        ],
+        "functions_or_classes": [
+          "api.macros/defendpoint",
+          "create-notification!",
+          "update-notification!"
+        ],
+        "modules_or_packages": [
+          "metabase.pulse.api.alert",
+          "metabase.notification.api.notification",
+          "metabase.util.malli.schema"
+        ],
+        "commands": [],
+        "error_messages": [],
+        "tests": [
+          "metabase.api.alert-malli-test"
+        ],
+        "configuration_terms": [],
+        "other_keywords": [
+          "POST /api/alert",
+          "PUT /api/alert/:id",
+          "card_id",
+          "channels",
+          "alert_condition",
+          "alert_first_only",
+          "Malli schema validation"
+        ]
+      },
+      "gap_type": "unmet_requirement",
+      "necessity": "required",
+      "requirement_line_ids": [
+        8,
+        9,
+        14,
+        15,
+        18,
+        19,
+        20,
+        21
+      ],
+      "necessity_reason": "The task explicitly requires creating/modifying src/metabase/api/alert.clj with POST and PUT endpoints having Malli schema validation, and creating test/metabase/api/alert_malli_test.clj. Neither file was created or modified.",
+      "gap_status": "confirmed",
+      "final_state_checks": {
+        "mandatory_requirement_violated": true,
+        "unresolved_at_end": true,
+        "not_environment_only": true,
+        "not_valid_alternative": true
+      },
+      "affected_requirement": "   - src/metabase/api/alert.clj\n   - test/metabase/api/alert_malli_test.clj\n   - POST /api/alert\n   - PUT /api/alert/:id\n   - card_id: Positive integer, required\n   - channels: Non-empty array, each item must contain channel_type string\n   - alert_condition: Enum (\"rows\" or \"goal\"), required\n   - alert_first_only: Boolean, optional, default false"
+    }
+  ],
+  "environment_blockers": [
+    {
+      "description": "The clojure dependency resolution command was interrupted (exit code 130) when attempting to build the classpath, preventing test execution.",
+      "evidence_lines": [
+        95
+      ]
+    }
+  ],
+  "repository_evidence": [
+    {
+      "gap_id": "G1",
+      "evidence": [
+        {
+          "evidence_id": "G1_E1",
+          "file_path": "src/metabase/pulse/api/alert.clj",
+          "start_line": 1,
+          "end_line": 9,
+          "retrieval_score": 69.539,
+          "matched_cues": [
+            "alert_condition",
+            "alert_first_only",
+            "api.macros/defendpoint",
+            "card_id",
+            "channels",
+            "metabase.pulse.api.alert",
+            "metabase.util.malli.schema"
+          ],
+          "content": "1: (ns ^:deprecated metabase.pulse.api.alert\n2:   \"/api/alert endpoints.\n3: \n4:   Deprecated: will soon be migrated to notification APIs.\"\n5:   (:require\n6:    [clojure.set :as set]\n7:    [metabase.api.common :as api]\n8:    [metabase.api.macros :as api.macros]\n9:    [metabase.classloader.core :as classloader]",
+          "line_truncated": false
+        },
+        {
+          "evidence_id": "G1_E2",
+          "file_path": "src/metabase/pulse/api/alert.clj",
+          "start_line": 24,
+          "end_line": 40,
+          "retrieval_score": 69.539,
+          "matched_cues": [
+            "alert_condition",
+            "alert_first_only",
+            "api.macros/defendpoint",
+            "card_id",
+            "channels",
+            "metabase.pulse.api.alert",
+            "metabase.util.malli.schema"
+          ],
+          "content": "24:   (let [subscription      (-> notification :subscriptions first)\n25:         notification-card (-> notification :payload)\n26:         card              (->> notification :payload :card_id (t2/select-one :model/Card))]\n27:     (merge\n28:      (select-keys notification [:id :creator_id :creator :created_at :updated_at])\n29:      {:name                nil\n30:       :alert_condition     (if (-> notification-card :send_condition (= :has_result)) \"rows\" \"goal\")\n31:       :alert_above_goal    (if (-> notification-card :send_condition (= :goal_above)) true nil)\n32:       :alert_first_only    (-> notification :payload :send_once)\n33:       :archived            (not (:active notification))\n34:       :collection_position nil\n35:       :collection_id       nil\n36:       :skip_if_empty       true\n37:       :parameters          []\n38:       :dashboard_id        nil\n39:       :card                (merge\n40:                             (select-keys card [:name :description :collection_id :display])",
+          "line_truncated": false
+        },
+        {
+          "evidence_id": "G1_E3",
+          "file_path": "src/metabase/pulse/api/alert.clj",
+          "start_line": 78,
+          "end_line": 94,
+          "retrieval_score": 69.539,
+          "matched_cues": [
+            "alert_condition",
+            "alert_first_only",
+            "api.macros/defendpoint",
+            "card_id",
+            "channels",
+            "metabase.pulse.api.alert",
+            "metabase.util.malli.schema"
+          ],
+          "content": "78: ;; TODO (Cam 10/28/25) -- fix this endpoint so it uses kebab-case for query parameters for consistency with the rest\n79: ;; of the REST API\n80: ;;\n81: ;; TODO (Cam 2025-11-25) please add a response schema to this API endpoint, it makes it easier for our customers to\n82: ;; use our API + we will need it when we make auto-TypeScript-signature generation happen\n83: ;;\n84: #_{:clj-kondo/ignore [:metabase/validate-defendpoint-query-params-use-kebab-case\n85:                       :metabase/validate-defendpoint-has-response-schema]}\n86: (api.macros/defendpoint :get \"/\"\n87:   \"Fetch alerts which the current user has created or will receive, or all alerts if the user is an admin.\n88:   The optional `user_id` will return alerts created by the corresponding user, but is ignored for non-admin users.\"\n89:   [_route-params\n90:    {:keys [archived user_id]} :- [:map\n91:                                   [:archived {:default false} [:maybe ms/BooleanValue]]\n92:                                   [:user_id  {:optional true} [:maybe ms/PositiveInt]]]]\n93:   (let [user-id (if api/*is-superuser?*\n94:                   user_id",
+          "line_truncated": false
+        },
+        {
+          "evidence_id": "G1_E4",
+          "file_path": "src/metabase/notification/api/notification.clj",
+          "start_line": 233,
+          "end_line": 249,
+          "retrieval_score": 41.36,
+          "matched_cues": [
+            "api.macros/defendpoint",
+            "card_id",
+            "create-notification!",
+            "metabase.notification.api.notification",
+            "metabase.util.malli.schema",
+            "update-notification!"
+          ],
+          "content": "233:   \"Update a notification, can also update its subscriptions, handlers.\n234:   Return the updated notification.\"\n235:   [{:keys [id]} :- [:map [:id ms/PositiveInt]]\n236:    _query\n237:    body :- ::NotificationApiInput]\n238:   (check-no-resource-templates! (:handlers body))\n239:   (let [existing-notification (get-notification id)]\n240:     (api/update-check existing-notification body)\n241:     (models.notification/update-notification! existing-notification body)\n242:     (when (card-notification? existing-notification)\n243:       (notify-notification-updates! body existing-notification))\n244:     (u/prog1 (get-notification id)\n245:       (events/publish-event! :event/notification-update {:object          <>\n246:                                                          :previous-object existing-notification\n247:                                                          :user-id         api/*current-user-id*}))))\n248: \n249: ;; TODO (Cam 2025-11-25) please add a response schema to this API endpoint, it makes it easier for our customers to",
+          "line_truncated": false
+        },
+        {
+          "evidence_id": "G1_E5",
+          "file_path": "src/metabase/notification/api/notification.clj",
+          "start_line": 1,
+          "end_line": 9,
+          "retrieval_score": 41.36,
+          "matched_cues": [
+            "api.macros/defendpoint",
+            "card_id",
+            "create-notification!",
+            "metabase.notification.api.notification",
+            "metabase.util.malli.schema",
+            "update-notification!"
+          ],
+          "content": "1: (ns metabase.notification.api.notification\n2:   \"/api/notification endpoints\"\n3:   (:require\n4:    [clojure.data :refer [diff]]\n5:    [honey.sql.helpers :as sql.helpers]\n6:    [medley.core :as m]\n7:    [metabase.api.common :as api]\n8:    [metabase.api.macros :as api.macros]\n9:    [metabase.channel.email.messages :as messages]",
+          "line_truncated": false
+        },
+        {
+          "evidence_id": "G1_E6",
+          "file_path": "src/metabase/notification/api/notification.clj",
+          "start_line": 169,
+          "end_line": 185,
+          "retrieval_score": 41.36,
+          "matched_cues": [
+            "api.macros/defendpoint",
+            "card_id",
+            "create-notification!",
+            "metabase.notification.api.notification",
+            "metabase.util.malli.schema",
+            "update-notification!"
+          ],
+          "content": "169:   (when (channel.settings/email-configured?)\n170:     (let [current-user? #{(:email @api/*current-user*)}]\n171:       (when-let [recipients-except-creator (->> (all-email-recipients notification)\n172:                                                 (remove current-user?)\n173:                                                 seq)]\n174:         (messages/send-you-were-added-card-notification-email!\n175:          (update notification :payload t2/hydrate :card) recipients-except-creator @api/*current-user*)))))\n176: \n177: (mu/defn create-notification! :- ::models.notification/FullyHydratedNotification\n178:   \"Create a notification with permission checks, hydration, email notifications, and event publishing.\"\n179:   [notification-info :- ::models.notification/FullyHydratedNotification]\n180:   (api/create-check :model/Notification notification-info)\n181:   (let [notification (models.notification/hydrate-notification\n182:                       (models.notification/create-notification!\n183:                        (dissoc notification-info :handlers :subscriptions)\n184:                        (:subscriptions notification-info)\n185:                        (:handlers notification-info)))]",
+          "line_truncated": false
+        },
+        {
+          "evidence_id": "G1_E7",
+          "file_path": "src/metabase/pulse/models/pulse.clj",
+          "start_line": 293,
+          "end_line": 309,
+          "retrieval_score": 38.82,
+          "matched_cues": [
+            "alert_condition",
+            "alert_first_only",
+            "card_id",
+            "channels",
+            "metabase.util.malli.schema",
+            "update-notification!"
+          ],
+          "content": "293:   (as-> notifications <>\n294:     (t2/hydrate <> :creator :cards [:channels :recipients])\n295:     (map #(m/dissoc-in % [:details :emails]) <>)))\n296: \n297: (mu/defn- notification->pulse :- (ms/InstanceOf :model/Pulse)\n298:   \"Take a generic `Notification`, and put it in the standard Pulse format the frontend expects. This really just\n299:   consists of removing associated `Alert` columns.\"\n300:   [notification :- (ms/InstanceOf :model/Pulse)]\n301:   (dissoc notification :alert_condition :alert_above_goal :alert_first_only))\n302: \n303: ;; TODO - do we really need this function? Why can't we just use `t2/select` and `hydrate` like we do for everything\n304: ;; else?  (#40016)\n305: (mu/defn retrieve-pulse :- [:maybe (ms/InstanceOf :model/Pulse)]\n306:   \"Fetch a single *Pulse*, and hydrate it with a set of 'standard' hydrations; remove Alert columns, since this is a\n307:   *Pulse* and they will all be unset.\"\n308:   [pulse-or-id]\n309:   (some-> (t2/select-one :model/Pulse :id (u/the-id pulse-or-id))",
+          "line_truncated": false
+        },
+        {
+          "evidence_id": "G1_E8",
+          "file_path": "src/metabase/pulse/models/pulse.clj",
+          "start_line": 589,
+          "end_line": 605,
+          "retrieval_score": 38.82,
+          "matched_cues": [
+            "alert_condition",
+            "alert_first_only",
+            "card_id",
+            "channels",
+            "metabase.util.malli.schema",
+            "update-notification!"
+          ],
+          "content": "589:                     [:collection_position {:optional true} [:maybe ms/PositiveInt]]\n590:                     [:cards               {:optional true} [:sequential CoercibleToCardRef]]\n591:                     [:channels            {:optional true} [:sequential :map]]\n592:                     [:archived            {:optional true} boolean?]\n593:                     [:parameters          {:optional true} [:maybe [:sequential :map]]]]]\n594:   (t2/update! :model/Pulse (u/the-id notification)\n595:               (u/select-keys-when notification\n596:                                   :present [:collection_id :collection_position :archived]\n597:                                   :non-nil [:name :alert_condition :alert_above_goal :alert_first_only :skip_if_empty :parameters]))\n598:   ;; update Cards if the 'refs' have changed\n599:   (when (contains? notification :cards)\n600:     (update-notification-cards-if-changed! notification (map card->ref (:cards notification))))\n601:   ;; update channels as needed\n602:   (when (contains? notification :channels)\n603:     (update-notification-channels! notification (:channels notification))))\n604: \n605: (defn update-pulse!",
+          "line_truncated": false
+        }
+      ]
+    }
+  ],
+  "max_targets_per_gap": 3,
+  "task_lines": [
+    {
+      "id": 1,
+      "text": "# Task: Add Malli Schema Validation for Metabase Alert API"
+    },
+    {
+      "id": 3,
+      "text": "## Background"
+    },
+    {
+      "id": 4,
+      "text": "   Add complete Malli Schema input validation for Metabase's Alert API endpoints"
+    },
+    {
+      "id": 5,
+      "text": "   to ensure type safety and proper validation of incoming requests."
+    },
+    {
+      "id": 7,
+      "text": "## Files to Create/Modify"
+    },
+    {
+      "id": 8,
+      "text": "   - src/metabase/api/alert.clj"
+    },
+    {
+      "id": 9,
+      "text": "   - test/metabase/api/alert_malli_test.clj"
+    },
+    {
+      "id": 11,
+      "text": "## Requirements"
+    },
+    {
+      "id": 13,
+      "text": "   Endpoints to Add Schema:"
+    },
+    {
+      "id": 14,
+      "text": "   - POST /api/alert"
+    },
+    {
+      "id": 15,
+      "text": "   - PUT /api/alert/:id"
+    },
+    {
+      "id": 17,
+      "text": "   Schema Fields:"
+    },
+    {
+      "id": 18,
+      "text": "   - card_id: Positive integer, required"
+    },
+    {
+      "id": 19,
+      "text": "   - channels: Non-empty array, each item must contain channel_type string"
+    },
+    {
+      "id": 20,
+      "text": "   - alert_condition: Enum (\"rows\" or \"goal\"), required"
+    },
+    {
+      "id": 21,
+      "text": "   - alert_first_only: Boolean, optional, default false"
+    },
+    {
+      "id": 23,
+      "text": "   Implementation:"
+    },
+    {
+      "id": 24,
+      "text": "   - Use metabase.util.malli.schema existing base types"
+    },
+    {
+      "id": 25,
+      "text": "   - Proper constraint definitions"
+    },
+    {
+      "id": 26,
+      "text": "   - Clear error messages"
+    },
+    {
+      "id": 28,
+      "text": "### Expected Functionality"
+    },
+    {
+      "id": 30,
+      "text": "   1) Valid input → 200 OK"
+    },
+    {
+      "id": 31,
+      "text": "   2) Missing card_id → 400 Bad Request"
+    },
+    {
+      "id": 32,
+      "text": "   3) channels is empty array → 400 Bad Request"
+    },
+    {
+      "id": 33,
+      "text": "   4) Invalid alert_condition value → 400 Bad Request"
+    },
+    {
+      "id": 35,
+      "text": "## Acceptance Criteria"
+    },
+    {
+      "id": 37,
+      "text": "   - All validation errors return proper status codes"
+    },
+    {
+      "id": 38,
+      "text": "   - No schema validation bypasses"
+    }
+  ]
+}

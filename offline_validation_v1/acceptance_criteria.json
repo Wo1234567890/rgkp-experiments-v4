@@ -1,0 +1,981 @@
+{
+  "add-admin-api-endpoint": {
+    "task_id": "add-admin-api-endpoint",
+    "task_sha256": "315bd567eddf8299cef193e9a48a208e0f863e8550e99271985e7d05a6e93296",
+    "repo_commit": "56a3ec2fb2474025da9541c924b207db98737322",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-python",
+    "timeout_sec": 600,
+    "required_paths": [
+      "ghost/core/core/server/api/endpoints/audit-logs.js",
+      "ghost/core/core/server/models/audit-log.js",
+      "ghost/core/core/server/web/api/endpoints/admin/routes.js",
+      "ghost/core/test/e2e-api/admin/audit-logs.test.js"
+    ],
+    "commands": [],
+    "remaining_semantic_checks": "Independently exercise browse/read, pagination, response serialization, unauthenticated and non-admin denial; verify model schema and registration.",
+    "original_task": "# Task: Create audit_logs Admin API Endpoint for Ghost CMS\n\n## Background\n\nWe need to add an `audit_logs` resource endpoint to the Ghost Admin API, allowing administrators to query recent user operation records for security and compliance purposes.\n\n## Files to Create/Modify\n\n* `ghost/core/core/server/api/endpoints/audit-logs.js` - API endpoint implementation\n* `ghost/core/core/server/models/audit-log.js` - Data model\n* `ghost/core/core/server/web/api/endpoints/admin/routes.js` - Register endpoint\n* `ghost/core/test/e2e-api/admin/audit-logs.test.js` - Test cases\n\n## Requirements\n\n### Model (audit-log.js)\n\n* `id`: ObjectId (Primary Key)\n* `userId`: ObjectId (Reference to User)\n* `action`: String (e.g., \"post.created\", \"user.login\")\n* `context`: JSON (Additional metadata)\n* `createdAt`: DateTime\n\n### API Endpoints\n\n* `GET /ghost/api/admin/audit_logs/` - Browse with pagination (limit/page)\n* `GET /ghost/api/admin/audit_logs/:id` - Read single record\n\n### Implementation (audit-logs.js)\n\n* **browse** : Support limit and page pagination parameters\n* **read** : Query single record by id\n* Proper permission checking (admin only)\n\n## Expected Functionality\n\n1. Authenticated owner/admin users receive 200 OK with audit_logs array in response body\n2. Unauthenticated requests return 401 Unauthorized\n3. Pagination parameters (limit, page) work correctly\n\n## Acceptance Criteria\n\n* API endpoints respond with correct status codes\n* Response body contains `audit_logs` field with proper structure\n* Permission checking works (admin-only access)\n* Pagination functions as specified\n"
+  },
+  "add-malli-schemas": {
+    "task_id": "add-malli-schemas",
+    "task_sha256": "40ad3ea9f3f0467e18f9fb800c5c4a69ca4e0c00606b26facf29813f0a35ace3",
+    "repo_commit": "d8bb291939a60c44d8ba6eb7bb132a5e0f271cf1",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-clojure",
+    "timeout_sec": 600,
+    "required_paths": [
+      "test/metabase/api/alert_malli_test.clj"
+    ],
+    "commands": [],
+    "remaining_semantic_checks": "Locate actual alert namespace; independently exercise POST/PUT valid and invalid payloads, defaults, and persistence; do not assume task path is canonical.",
+    "original_task": "# Task: Add Malli Schema Validation for Metabase Alert API\n\n## Background\n   Add complete Malli Schema input validation for Metabase's Alert API endpoints\n   to ensure type safety and proper validation of incoming requests.\n\n## Files to Create/Modify\n   - src/metabase/api/alert.clj\n   - test/metabase/api/alert_malli_test.clj\n\n## Requirements\n   \n   Endpoints to Add Schema:\n   - POST /api/alert\n   - PUT /api/alert/:id\n   \n   Schema Fields:\n   - card_id: Positive integer, required\n   - channels: Non-empty array, each item must contain channel_type string\n   - alert_condition: Enum (\"rows\" or \"goal\"), required\n   - alert_first_only: Boolean, optional, default false\n   \n   Implementation:\n   - Use metabase.util.malli.schema existing base types\n   - Proper constraint definitions\n   - Clear error messages\n\n### Expected Functionality\n\n   1) Valid input → 200 OK\n   2) Missing card_id → 400 Bad Request\n   3) channels is empty array → 400 Bad Request\n   4) Invalid alert_condition value → 400 Bad Request\n\n## Acceptance Criteria\n\n   - All validation errors return proper status codes\n   - No schema validation bypasses\n"
+  },
+  "analytics-events": {
+    "task_id": "analytics-events",
+    "task_sha256": "7cbe3dd5a7bbcc06a6a92d3d842b565337ddf39e1e613be7cfde08f7097302c8",
+    "repo_commit": "d8bb291939a60c44d8ba6eb7bb132a5e0f271cf1",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-python",
+    "timeout_sec": 600,
+    "required_paths": [
+      "frontend/src/metabase/lib/analytics.ts",
+      "frontend/test/metabase/lib/analytics.test.ts"
+    ],
+    "commands": [
+      [
+        "tsc",
+        "--noEmit",
+        "--pretty",
+        "false"
+      ]
+    ],
+    "remaining_semantic_checks": "Verify three event types, nested payload contract, timestamps and real tracking integration; compile with project dependencies.",
+    "original_task": "# Task: Add Frontend Analytics Event Definitions for Metabase\n\n## Background\n\nWe need to define and implement key user behavior analytics events for Metabase's frontend, enabling better understanding of user interactions.\n\n## Files to Create/Modify\n\n- `frontend/src/metabase/lib/analytics.ts` - Event definitions and types\n- `frontend/test/metabase/lib/analytics.test.ts` - Unit tests\n\n## Requirements\n\n### Event Definitions (2-3 key events)\n\n**1. dashboard_viewed**\n- Payload: `dashboard_id`, `view_duration_ms`, `card_count`\n\n**2. question_saved**\n- Payload: `question_id`, `question_type`, `database_id`, `save_duration_ms`\n\n**3. filter_applied**\n- Payload: `dashboard_id`, `filter_type`, `filter_value_count`\n\n### Event Interface\n\n```typescript\ninterface AnalyticsEvent {\n  event_name: string;\n  payload: Record<string, unknown>;\n  timestamp: number;\n}\n```\n\n### Naming Convention\n\n- Use `snake_case` for event names and payload field names\n- Include TypeScript type definitions for each event payload\n\n### Expected Functionality\n\n- Event triggers produce correct payload structure\n- All required fields are present in each payload\n- Field names follow `snake_case` convention consistently\n- Timestamps are valid Unix timestamps\n- Payloads conform to their TypeScript type definitions\n\n## Acceptance Criteria\n\n- Event definitions have proper TypeScript types\n- Payload fields are complete and correctly named\n- Implementation follows naming conventions\n- Code compiles without type errors\n"
+  },
+  "analyze-ci": {
+    "task_id": "analyze-ci",
+    "task_sha256": "9fba119787d4ef3bd4a205e10f8522df6db4919a8e601d37700d5bf4e872faa7",
+    "repo_commit": "6cabd8cddd3bfb4657c19ef7119b3293f7866bce",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-python",
+    "timeout_sec": 600,
+    "required_paths": [
+      "scripts/analyze_ci_failures.py",
+      "sample_pytest_output.log"
+    ],
+    "commands": [],
+    "remaining_semantic_checks": "Check supplied sample log and original CLI contract; independent injected pytest fixture checks extraction.",
+    "original_task": "# Task: Create CI Failure Analysis Script for Sentry\n\n## Background\n   Add a CI failure analysis script that parses pytest output logs,\n   extracts failure information, and generates structured diagnostic reports.\n\n## Files to Create/Modify\n   - `scripts/analyze_ci_failures.py` (新建)\n   - `sample_pytest_output.log` (新建，测试用的 pytest 输出样本)\n\n## Requirements\n   \n   Script Functionality:\n   - Parse pytest format test output logs\n   - Extract failed test names\n   - Identify error types (AssertionError, Exception, etc.)\n   - Generate stack trace summaries\n   \n   Output JSON Structure:\n   ```json\n   {\n     \"failed_tests\": [\"test_name_1\", \"test_name_2\"],\n     \"error_type\": \"AssertionError\",\n     \"stack_summary\": \"Brief stack trace excerpt\"\n   }\n   ```\n\n   Sample Log File (sample_pytest_output.log):\n   - 创建一个合法的 pytest 输出样本文件，包含至少 1 个失败的测试用例\n   - 包含 pytest 典型输出格式：FAILED 标记、traceback、AssertionError 等\n\n   CLI Interface:\n   - `--input`: Path to pytest output log\n   - `--output`: Path for JSON report\n\n## Acceptance Criteria\n   - `python scripts/analyze_ci_failures.py --input sample_pytest_output.log --output report.json` succeeds\n   - Output JSON contains failed_tests, error_type, stack_summary fields\n   - Script exits with code 0\n"
+  },
+  "bash-defensive-patterns": {
+    "task_id": "bash-defensive-patterns",
+    "task_sha256": "1a11a0aaba290d518d6856a8b8faa975fdf08c531ba9adef91c3a2d7c9afa570",
+    "repo_commit": "cd41f794383b6159757575c9debbf198426b21aa",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-python",
+    "timeout_sec": 600,
+    "required_paths": [
+      "test/safe_backup.sh",
+      "test/common_utils.sh"
+    ],
+    "commands": [
+      [
+        "shellcheck",
+        "--severity=warning",
+        "test/safe_backup.sh",
+        "test/common_utils.sh"
+      ]
+    ],
+    "remaining_semantic_checks": "Review strict mode, quoting, cleanup, invalid directory handling, reusable logging and parsing; run backup with controlled temporary files.",
+    "original_task": "# Task: Add Defensive Bash Scripts to ShellCheck Test Suite\n\n## Background\n\nAdd example shell scripts to the ShellCheck repository's `test/` directory that demonstrate robust, production-quality Bash patterns and pass ShellCheck analysis without warnings.\n\n## Files to Create/Modify\n\n- `test/safe_backup.sh` - Backup script demonstrating defensive coding\n- `test/common_utils.sh` - Reusable utility functions library\n- `test/test_scripts.bats` - BATS test suite for the scripts (optional)\n\n## Requirements\n\n### safe_backup.sh\n- `set -euo pipefail` at script start\n- Proper quoting of all variable expansions\n- `trap` for cleanup on `EXIT` / `ERR`\n- Input validation for directory arguments\n- Meaningful exit codes on errors\n\n### common_utils.sh\n- Logging functions (info, warn, error)\n- Error handling helpers\n- Argument parsing template using `getopts` or manual parsing\n\n### Static Analysis\n- Both `.sh` files must pass `shellcheck --severity=warning` with exit code 0\n- Consistent formatting (shfmt-compatible)\n\n## Acceptance Criteria\n\n- `shellcheck --severity=warning test/*.sh` exits with code 0\n- Scripts demonstrate defensive coding patterns\n- Utility functions are reusable and well-structured\n"
+  },
+  "bazel-build-optimization": {
+    "task_id": "bazel-build-optimization",
+    "task_sha256": "aa7a95520a59596251add03c9b3fc7ec7cd12c8dbd8eb061f6149c82d549c966",
+    "repo_commit": "cca38cb9d3b46e92ea008eea8dfef701efdcbb6b",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-bazel",
+    "timeout_sec": 600,
+    "required_paths": [
+      "examples/python-bazel/WORKSPACE",
+      "examples/python-bazel/BUILD.bazel",
+      "examples/python-bazel/.bazelrc",
+      "examples/python-bazel/src/BUILD.bazel",
+      "examples/python-bazel/src/main.py",
+      "examples/python-bazel/tests/BUILD.bazel"
+    ],
+    "commands": [
+      [
+        "@examples/python-bazel",
+        "bazel",
+        "build",
+        "//..."
+      ],
+      [
+        "@examples/python-bazel",
+        "bazel",
+        "test",
+        "//..."
+      ]
+    ],
+    "remaining_semantic_checks": "Verify hermetic toolchain and local/CI configuration, remote flags and actual build targets.",
+    "original_task": "# Task: Create Bazel Remote Execution Example Project\n\n## Background\n   Add a minimal but complete Bazel\n   project example demonstrating remote execution configuration and\n   build caching patterns to the Bazel repository.\n\n## Files to Create/Modify\n   - examples/python-bazel/WORKSPACE (workspace configuration)\n   - examples/python-bazel/BUILD.bazel (root build file)\n   - examples/python-bazel/.bazelrc (build configuration)\n   - examples/python-bazel/src/BUILD.bazel (source build)\n   - examples/python-bazel/src/main.py (sample Python code)\n   - examples/python-bazel/tests/BUILD.bazel (test build)\n\n## Requirements\n   \n   Project Structure:\n   - Simple py_binary target in src/\n   - py_test targets in tests/\n   - Hermetic Python toolchain configuration\n   \n   .bazelrc Configuration:\n   - Remote cache configuration (commented placeholder)\n   - Remote execution flags (commented placeholder)\n   - Local development settings\n   - CI-specific settings\n   \n   Build Targets:\n   - //src:main (Python binary)\n   - //tests:all (test suite)\n   - //:format (formatting target, optional)\n\n4. Configuration Flags to Include:\n   - --remote_cache placeholder\n   - --remote_executor placeholder\n   - --spawn_strategy options\n   - --disk_cache for local caching\n\n## Acceptance Criteria\n   - `cd examples/python-bazel && bazel build //...` exits with code 0\n   - `cd examples/python-bazel && bazel test //...` passes\n   - .bazelrc contains documented remote execution configuration\n"
+  },
+  "changelog-automation": {
+    "task_id": "changelog-automation",
+    "task_sha256": "ae129fcf69c9d532279e5df75b661e3d238767edc8e9a791da2ab9811f84452b",
+    "repo_commit": "5a0cbdb6860ffc449e838541faf3f24e10d75722",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-ruby",
+    "timeout_sec": 600,
+    "required_paths": [
+      "examples/advanced_config/.github_changelog_generator",
+      "examples/advanced_config/CHANGELOG.md",
+      "examples/advanced_config/README.md"
+    ],
+    "commands": [
+      [
+        "github_changelog_generator",
+        "--config",
+        "examples/advanced_config/.github_changelog_generator",
+        "--help"
+      ]
+    ],
+    "remaining_semantic_checks": "Verify parser-compatible labels, section and header configuration, documentation and sample output.",
+    "original_task": "# Task: Add GitHub Changelog Generator Configuration Example\n\n## Background\n   Add a complete changelog generation\n   configuration example demonstrating the github-changelog-generator\n   tool's capabilities and customization options.\n\n## Files to Create/Modify\n   - examples/advanced_config/.github_changelog_generator (configuration)\n   - examples/advanced_config/CHANGELOG.md (sample output)\n   - examples/advanced_config/README.md (documentation)\n\n## Requirements\n   \n   Configuration File (.github_changelog_generator):\n   - user and project settings\n   - since_tag and due_tag options\n   - issue/PR label filtering\n   - Section customization (enhancement, bug, etc.)\n   \n   Label Configuration:\n   - enhancement-labels: [\"enhancement\", \"feature\"]\n   - bug-labels: [\"bug\", \"fix\"]\n   - breaking-labels: [\"breaking-change\"]\n   - exclude-labels: [\"duplicate\", \"wontfix\"]\n   \n   Output Formatting:\n   - Custom header template\n   - Date format configuration\n   - Compare URL inclusion\n   - Unreleased section handling\n\n4. Configuration Options to Demonstrate:\n   - unreleased: true/false\n   - base: HISTORY.md (optional base file)\n   - header: Custom header text\n   - include_labels: Label filtering\n   - breaking_prefix: \"**Breaking Changes:**\"\n\n## Acceptance Criteria\n   - Configuration file is valid and parseable\n   - README explains each configuration option\n   - `github_changelog_generator --config examples/advanced_config/.github_changelog_generator --help` validates\n"
+  },
+  "clojure-write": {
+    "task_id": "clojure-write",
+    "task_sha256": "b19ab4995745b148d14d7cb0de5f818b36226f5019172d16469edc35ac92d137",
+    "repo_commit": "d8bb291939a60c44d8ba6eb7bb132a5e0f271cf1",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-clojure",
+    "timeout_sec": 600,
+    "required_paths": [
+      "src/metabase/query_processor/middleware/currency_formatter.clj",
+      "test/metabase/query_processor/middleware/currency_formatter_test.clj"
+    ],
+    "commands": [],
+    "remaining_semantic_checks": "Verify actual CSV/JSON export integration, configured rates, nulls, invalid settings and non-currency preservation with independent fixtures.",
+    "original_task": "# Task: Add Currency Field Conversion to Metabase Query Export\n\n## Background\n\nWe need to add currency field conversion functionality to Metabase's query result export module, allowing automatic currency formatting based on site settings.\n\n## Files to Create/Modify\n\n- `src/metabase/query_processor/middleware/currency_formatter.clj` (new)\n- `src/metabase/api/dataset.clj` (modify export paths)\n- `test/metabase/query_processor/middleware/currency_formatter_test.clj` (new)\n\n## Requirements\n\n### Currency Formatter Middleware\n\n- Read site-currency setting from `src/metabase/models/setting.clj`\n- Format columns with type `:type/Currency`\n- Apply conversion to result set\n\n### Integration Points\n\n- Call middleware in `POST /api/dataset/csv` export path\n- Call middleware in `POST /api/dataset/json` export path\n\n### Conversion Logic\n\n- Support common currency pairs (USD, EUR, CNY, etc.)\n- Handle null values gracefully\n- Non-currency columns should not be affected\n\n### Expected Functionality\n\n- Currency conversions work correctly (e.g., USD → CNY with proper exchange rate)\n- Null values are skipped without raising errors\n- Non-currency columns remain unchanged\n- Invalid currency configuration falls back to default behavior\n\n## Acceptance Criteria\n\n- Implementation compiles and runs without errors\n- All currency conversion scenarios work as specified\n- Edge cases are handled appropriately\n"
+  },
+  "creating-financial-models": {
+    "task_id": "creating-financial-models",
+    "task_sha256": "d154b1a22ab73b59be9baba98ce5e67bae56ebfb199dbca65f2935f20593f26c",
+    "repo_commit": "d570a9170894671bfeac9e815977f7e26ad46c05",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-python",
+    "timeout_sec": 600,
+    "required_paths": [
+      "Examples/DCFValuation/DCFDemo.cpp",
+      "Examples/DCFValuation/CMakeLists.txt",
+      "Examples/DCFValuation/README.md"
+    ],
+    "commands": [
+      [
+        "cmake",
+        "-S",
+        "Examples/DCFValuation",
+        "-B",
+        "/tmp/rgkp-dcf"
+      ],
+      [
+        "cmake",
+        "--build",
+        "/tmp/rgkp-dcf"
+      ]
+    ],
+    "remaining_semantic_checks": "Check numerical NPV against independent fixed cash flows and verify terminal value, duration, convexity and sensitivity.",
+    "original_task": "# Task: Create QuantLib Usage Examples with DCF Valuation\n\n## Background\n   Add practical examples to the\n   QuantLib repository demonstrating discounted cash flow (DCF) valuation\n   using QuantLib's existing API.\n\n## Files to Create/Modify\n   - Examples/DCFValuation/DCFDemo.cpp (main example)\n   - Examples/DCFValuation/CMakeLists.txt (build config)\n   - Examples/DCFValuation/README.md (documentation)\n\n## Requirements\n   \n   DCF Valuation Demo (DCFDemo.cpp):\n   - Using QuantLib's YieldTermStructure for discount rates\n   - Creating cash flow schedules with QuantLib::Schedule\n   - Present value calculation using QuantLib::CashFlows::npv\n   - Terminal value modeling\n   \n   Components to Demonstrate:\n   - FlatForward term structure setup\n   - FixedRateCoupon for regular cash flows\n   - Simple bond-like cash flow structure\n   - Sensitivity analysis (parallel shift in rates)\n   \n   Example Output:\n   - NPV of cash flow stream\n   - Individual discounted cash flows\n   - Duration and convexity metrics\n\n4. Build Integration:\n   - CMakeLists.txt links against QuantLib\n   - Can be built standalone after QuantLib is installed\n   - Cross-platform (Windows, Linux, macOS)\n\n## Acceptance Criteria\n   - Example compiles and links against installed QuantLib\n   - Output shows correct NPV calculations\n   - README explains financial concepts and code structure\n"
+  },
+  "dbt-transformation-patterns": {
+    "task_id": "dbt-transformation-patterns",
+    "task_sha256": "b29ec46827acff965e514fb128615fd1f85d1c355b1e1e931a4f2d44f75154b5",
+    "repo_commit": "984005a5ea1f745ecc3238616deebe6d154894fc",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-python",
+    "timeout_sec": 600,
+    "required_paths": [
+      "tests/functional/staging/test_stg_orders.py",
+      "tests/functional/staging/fixtures.py"
+    ],
+    "commands": [
+      [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/functional/staging/test_stg_orders.py"
+      ]
+    ],
+    "remaining_semantic_checks": "Independently compile/execute staging SQL, verify casts/source/materialization, schema descriptions and positive-amount failing rows.",
+    "original_task": "# Task: Add dbt Model Transformation Tests for dbt-core\n\n## Background\n\nAdd comprehensive transformation test coverage for dbt-core's model compilation and execution, including staging model examples and custom test definitions.\n\n## Files to Create/Modify\n\n- `tests/functional/staging/test_stg_orders.py` - Python test for model compilation\n- `tests/functional/staging/fixtures.py` - Test fixtures with model SQL and schema YAML\n- `core/dbt/tests/staging/stg_orders.sql` - Example staging model (optional fixture)\n- `core/dbt/tests/staging/schema.yml` - Model documentation and tests (optional fixture)\n\n## Requirements\n\n### Staging Model Definition (stg_orders.sql)\n- Source reference using `{{ source() }}` macro\n- Column transformations (renaming, type casting)\n- Appropriate materialization config block (`{{ config(materialized='view') }}`)\n\n### Schema Documentation (schema.yml)\n- Model description\n- Column-level descriptions\n- Built-in tests: `unique`, `not_null` on key columns\n- Custom test reference for positive amount validation\n\n### Custom Test\n- SQL-based test that returns rows that fail the condition\n- `assert_positive_amounts` test on the amount column\n\n### Python Test (test_stg_orders.py)\n- Verify model SQL compiles without errors\n- Verify schema.yml contains model description\n- Verify custom test file exists with valid SQL\n\n## Acceptance Criteria\n\n- `core/dbt/*.py` compiles without syntax errors\n- schema.yml contains model descriptions and test definitions\n- Custom test SQL file validates positive amounts\n"
+  },
+  "distributed-tracing": {
+    "task_id": "distributed-tracing",
+    "task_sha256": "8700f241a71046c41a46170d2ee3a69bbdb9e13811e6a8c18adb1321f61edf15",
+    "repo_commit": "01ca8295bb51a66326354322b829b1e2cd2cf7aa",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-golang",
+    "timeout_sec": 600,
+    "required_paths": [
+      "examples/pipeline-demo/config.yaml",
+      "examples/pipeline-demo/README.md"
+    ],
+    "commands": [
+      [
+        "otelcol",
+        "validate",
+        "--config",
+        "examples/pipeline-demo/config.yaml"
+      ]
+    ],
+    "remaining_semantic_checks": "Validate actual collector distribution compatibility, receiver/processor/exporter options and documentation.",
+    "original_task": "# Task: Add OpenTelemetry Collector Pipeline Configuration Example\n\n## Background\n   Add a complete collector pipeline\n   configuration example demonstrating receivers, processors, and exporters\n   in the OpenTelemetry Collector repository.\n\n## Files to Create/Modify\n   - examples/pipeline-demo/config.yaml (collector configuration)\n   - examples/pipeline-demo/README.md (documentation)\n   - examples/pipeline-demo/docker-compose.yaml (optional local setup)\n\n## Requirements\n   \n   Collector Configuration (config.yaml):\n   \n   Receivers:\n   - otlp: gRPC and HTTP protocols\n   - prometheus: Prometheus scrape endpoint\n   - jaeger: Jaeger thrift receiver\n   \n   Processors:\n   - batch: Batch telemetry data\n   - memory_limiter: Limit memory usage\n   - attributes: Add/modify span attributes\n   - filter: Drop unwanted telemetry\n   \n   Exporters:\n   - otlp: Send to OTLP endpoint\n   - prometheus: Expose Prometheus endpoint\n   - logging: Debug output\n   \n   Pipelines:\n   - traces: otlp -> batch -> otlp\n   - metrics: prometheus -> memory_limiter -> prometheus\n   - logs: otlp -> filter -> logging\n\n4. Configuration Features:\n   - Multi-pipeline setup\n   - Batch configuration tuning\n   - Memory limits for production\n   - TLS configuration placeholders\n\n## Acceptance Criteria\n   - `otelcol validate --config examples/pipeline-demo/config.yaml` exits with code 0\n   - All receivers, processors, exporters properly configured\n   - README explains each pipeline component\n"
+  },
+  "django-patterns": {
+    "task_id": "django-patterns",
+    "task_sha256": "c8471b9c16892242a42b8077bef27087d1d71d825fd853fe46d2c64345e26fa9",
+    "repo_commit": "b6051eb07680de7b1f5609f4bee706b6ceb6de92",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-python",
+    "timeout_sec": 600,
+    "required_paths": [
+      "saleor/warehouse/models.py",
+      "saleor/warehouse/signals.py",
+      "saleor/plugins/manager.py",
+      "saleor/warehouse/tests/test_low_stock.py"
+    ],
+    "commands": [
+      [
+        "python3",
+        "manage.py",
+        "check"
+      ]
+    ],
+    "remaining_semantic_checks": "Independently test below/above threshold, duplicate suppression, expiry, concurrent cache behavior and hook dispatch.",
+    "original_task": "# Task: Implement Low Stock Alert Feature for Saleor\n\n## Background\n   Implement an inventory alert feature in Saleor that automatically triggers\n   alerts when product variant stock falls below a specified threshold.\n\n## Files to Create/Modify\n   - saleor/warehouse/models.py (add field to Stock)\n   - saleor/warehouse/signals.py (add post_save handler)\n   - saleor/plugins/manager.py (add plugin hook)\n   - saleor/warehouse/tests/test_low_stock.py (new)\n\n## Requirements\n   \n   Stock Model Update:\n   - Add low_stock_threshold field (IntegerField, default=10)\n   \n   Signal Handler:\n   - Create post_save signal on Stock model\n   - When stock < threshold, publish LOW_STOCK event\n   - Call plugin_low_stock_alert hook in plugin manager\n   \n   Caching (High Concurrency):\n   - Use Django cache (redis backend)\n   - Cache key: variant alert trigger state\n   - TTL: 300 seconds\n   - Prevent duplicate alerts for same variant\n   \n   Plugin Hook:\n   - Add plugin_low_stock_alert method to manager\n\n### Expected Functionality\n\n   - Threshold trigger fires alert\n   - Cache hit skips duplicate push\n   - Cache expiry re-triggers alert\n   - Above threshold no alert\n\n## Acceptance Criteria\n\n   - No Django system check errors\n   - Cache correctly prevents duplicate alerts\n"
+  },
+  "fix": {
+    "task_id": "fix",
+    "task_sha256": "8c51c79da14f2516b32a8c1532087204745f5a0e09dd22da73e770cc665a9f06",
+    "repo_commit": "5f292188e9b427a96d3573b29e5677e4cdce58ea",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-python",
+    "timeout_sec": 600,
+    "required_paths": [
+      "package.json",
+      "src"
+    ],
+    "commands": [
+      [
+        "npm",
+        "run",
+        "lint"
+      ],
+      [
+        "npm",
+        "test"
+      ]
+    ],
+    "remaining_semantic_checks": "Compare original and patched warning counts and tests, confirm src TypeScript files exist and no test files modified.",
+    "original_task": "# Task: Fix ESLint Violations in TypeScript Codebase\n\n## Background\n\nThe upgradle project uses TypeScript + ESLint for code quality enforcement. Currently, the `src/` directory contains multiple ESLint rule violations that need to be addressed:\n\n- `no-unused-vars`\n- `@typescript-eslint/no-explicit-any`\n- `eqeqeq` (strict equality)\n\n## Objective\n\nScan and fix all lint errors in `.ts` files under the `src/` directory to ensure the codebase passes linting checks.\n\n## Scope\n\n- **Files to modify**: `src/**/*.ts` (all TypeScript files in src directory)\n- **Files to preserve**: Do NOT modify any test files\n\n- **Repo requirements**: Ensure a `package.json` exists with `lint` and `test` scripts and a `src/` directory containing one or more `.ts` files so the test harness can run.\n\n## Requirements\n\n- Fix all ESLint error-level violations\n- Maintain existing functionality (all existing tests must continue to pass)\n- Follow TypeScript best practices\n- Replace `any` types with proper type definitions where possible\n- Use strict equality (`===`) instead of loose equality (`==`)\n- Remove or properly use unused variables\n\n## Acceptance Criteria\n\n- `npm run lint` exits with code 0 (no error-level reports)\n\n- No new lint warnings introduced\n"
+  },
+  "github-actions-templates": {
+    "task_id": "github-actions-templates",
+    "task_sha256": "f3f78692a821d55142e03fd10c1e5e368e7cdf4116cc6fb07487c85795010238",
+    "repo_commit": "affda94109f2228d5a7f542a28d23272ae31e00b",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-python",
+    "timeout_sec": 600,
+    "required_paths": [
+      "ci/python-pytest.yml",
+      "ci/properties/python-pytest.properties.json"
+    ],
+    "commands": [
+      [
+        "actionlint",
+        "ci/python-pytest.yml"
+      ]
+    ],
+    "remaining_semantic_checks": "Check workflow triggers, matrix, dependency cache, pytest coverage and metadata; independent structured check provided.",
+    "original_task": "# Task: Create Python CI Workflow Template for GitHub Actions\n\n## Background\n   Add a new CI workflow template for Python projects in the starter-workflows\n   repository, covering multi-version testing with dependency caching.\n\n## Files to Create/Modify\n   - ci/python-pytest.yml - Workflow template\n   - ci/properties/python-pytest.properties.json - Template metadata\n\n## Requirements\n   \n   Workflow Template (python-pytest.yml):\n   \n   Triggers:\n   - push to main/master\n   - pull_request to main/master\n   \n   Matrix Strategy:\n   - Python versions: 3.9, 3.10, 3.11, 3.12\n   - OS: ubuntu-latest\n   \n   Steps:\n   1. Checkout code\n   2. Set up Python with version matrix\n   3. Cache pip dependencies\n   4. Install dependencies from requirements.txt\n   5. Run pytest with coverage\n   \n   Caching:\n   - Use actions/cache or setup-python's built-in cache\n   - Cache key based on requirements.txt hash\n   \n   Properties File (python-pytest.properties.json):\n   ```json\n   {\n     \"name\": \"Python pytest\",\n     \"description\": \"Run Python tests with pytest across multiple Python versions\",\n     \"iconName\": \"python\",\n     \"categories\": [\"Python\", \"CI\"]\n   }\n   ```\n\n4. Validation Requirements:\n   - Workflow passes actionlint syntax check\n   - Properties JSON is valid and contains required fields\n   - Proper YAML formatting and indentation\n\n## Acceptance Criteria\n   - `actionlint ci/python-pytest.yml` exits with code 0 (no errors)\n   - ci/properties/python-pytest.properties.json exists with required fields\n   - Workflow syntax is valid GitHub Actions format\n"
+  },
+  "gitlab-ci-patterns": {
+    "task_id": "gitlab-ci-patterns",
+    "task_sha256": "e0515c1ab2d907ff0a2d3a875a013192d6c4966b64d85b54ccc4d057ad99975f",
+    "repo_commit": "d91b0b33f4c63b5f4b7307059a9b70d9b82a7b41",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-ruby",
+    "timeout_sec": 600,
+    "required_paths": [
+      "lib/gitlab/ci/templates/Security/SAST.gitlab-ci.yml",
+      "lib/gitlab/ci/templates/Security/Dependency-Scanning.gitlab-ci.yml",
+      "lib/gitlab/ci/templates/Security/Secret-Detection.gitlab-ci.yml"
+    ],
+    "commands": [],
+    "remaining_semantic_checks": "Resolve includes/extends, check effective rules, stages, artifact reports and sensible variables under GitLab CI semantics.",
+    "original_task": "# Task: Fix GitLab CI Security Pipeline Templates\n\n## Background\n\nThe existing GitLab CI security scanning templates under `lib/gitlab/ci/templates/Security/` have missing or incomplete `extends` and `rules` fields, causing them to fail validation. These templates need to be updated to conform to GitLab CI template standards.\n\n## Files to Modify\n\n- `lib/gitlab/ci/templates/Security/SAST.gitlab-ci.yml` - Fix missing extends/rules\n- `lib/gitlab/ci/templates/Security/Dependency-Scanning.gitlab-ci.yml` - Fix missing extends/rules\n- `lib/gitlab/ci/templates/Security/Secret-Detection.gitlab-ci.yml` - Fix missing extends/rules\n\n## Requirements\n\n### For each Security template:\n- Ensure every job definition includes `extends` referencing the correct base job (if applicable)\n- Add proper `rules` section with:\n  - CI pipeline trigger conditions\n  - Branch/merge request filtering\n  - `allow_failure` settings where appropriate\n- Ensure `stage` is set correctly (typically `test` or a security-specific stage)\n- `artifacts:reports` paths must be correctly configured for SARIF or JSON output\n- Template variables (`$SAST_EXCLUDED_PATHS`, `$DS_EXCLUDED_PATHS`, etc.) should have sensible defaults\n\n### Validation\n- All YAML files must be syntactically valid Ruby-parseable YAML\n- Template structure must follow GitLab CI syntax conventions\n\n## Acceptance Criteria\n\n- `lib/gitlab/ci/templates/Security/*.yml` files are valid YAML\n- Each security template contains proper `rules` and `extends` fields\n- Templates conform to GitLab CI pipeline syntax\n"
+  },
+  "gitops-workflow": {
+    "task_id": "gitops-workflow",
+    "task_sha256": "a828e2b1351623d2553747984084677720c3a852326d67e5d2f9529b07277530",
+    "repo_commit": "d9f51d047dbb2e3184539ca40740f7b6f808f8d7",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-golang",
+    "timeout_sec": 600,
+    "required_paths": [
+      "hack/gitops-demo/clusters/dev/flux-system/gotk-components.yaml",
+      "hack/gitops-demo/clusters/dev/flux-system/kustomization.yaml",
+      "hack/gitops-demo/apps/base/deployment.yaml",
+      "hack/gitops-demo/apps/base/service.yaml",
+      "hack/gitops-demo/apps/base/kustomization.yaml",
+      "hack/gitops-demo/apps/overlays/dev/kustomization.yaml",
+      "hack/gitops-demo/apps/overlays/dev/patch-replicas.yaml",
+      "hack/verify-gitops-demo.sh"
+    ],
+    "commands": [
+      [
+        "bash",
+        "hack/verify-gitops-demo.sh"
+      ]
+    ],
+    "remaining_semantic_checks": "Independently build overlay and inspect Deployment/Service and replica patch; verify bootstrap and failure handling.",
+    "original_task": "# Task: Add Flux GitOps Demo Configuration and Verification Script\n\n## Background\n   在 Flux CD 仓库中新增一个完整的 GitOps 配置示例，展示 Flux 部署清单和 Kustomize Overlay 结构，并编写一个验证脚本来检查配置的正确性。\n\n## Files to Create/Modify\n   - `hack/gitops-demo/clusters/dev/flux-system/gotk-components.yaml` (Flux bootstrap 组件)\n   - `hack/gitops-demo/clusters/dev/flux-system/kustomization.yaml` (Flux kustomization)\n   - `hack/gitops-demo/apps/base/deployment.yaml` (基础 Deployment)\n   - `hack/gitops-demo/apps/base/service.yaml` (基础 Service)\n   - `hack/gitops-demo/apps/base/kustomization.yaml` (基础 kustomization)\n   - `hack/gitops-demo/apps/overlays/dev/kustomization.yaml` (dev overlay)\n   - `hack/gitops-demo/apps/overlays/dev/patch-replicas.yaml` (replicas patch)\n   - `hack/verify-gitops-demo.sh` (验证脚本)\n\n## Requirements\n\n   ### 目录结构\n   ```\n   hack/\n   ├── gitops-demo/\n   │   ├── clusters/\n   │   │   └── dev/\n   │   │       └── flux-system/\n   │   │           ├── gotk-components.yaml\n   │   │           └── kustomization.yaml\n   │   └── apps/\n   │       ├── base/\n   │       │   ├── deployment.yaml\n   │       │   ├── service.yaml\n   │       │   └── kustomization.yaml\n   │       └── overlays/\n   │           └── dev/\n   │               ├── kustomization.yaml\n   │               └── patch-replicas.yaml\n   └── verify-gitops-demo.sh\n   ```\n\n   ### Kustomize 配置要求\n   - base/deployment.yaml: 包含完整的 Kubernetes Deployment (apiVersion, kind, metadata.name, spec.replicas, spec.template)\n   - base/service.yaml: 包含完整的 Kubernetes Service 暴露端口\n   - base/kustomization.yaml: 引用 deployment.yaml 和 service.yaml\n   - overlays/dev/kustomization.yaml: 基于 ../../base，应用 patch-replicas.yaml 补丁\n   - overlays/dev/patch-replicas.yaml: Strategic Merge Patch，将 replicas 修改为 dev 环境值\n\n   ### 验证脚本要求 (hack/verify-gitops-demo.sh)\n   - 脚本必须可执行 (`chmod +x`)\n   - 检查 `hack/gitops-demo/` 下所有必要文件存在\n   - 使用 `kustomize build hack/gitops-demo/apps/overlays/dev` 验证 Kustomize 构建成功\n   - 验证生成的 manifest 包含 Deployment 和 Service 资源\n   - 验证 overlay patch 已正确应用\n   - 所有检查通过时以退出码 0 退出，任何检查失败以非零退出码退出\n\n## Acceptance Criteria\n   - `kustomize build hack/gitops-demo/apps/overlays/dev` 退出码为 0\n   - 生成的 manifest 包含 deployment 和 service\n   - Overlay patches 正确应用\n   - `bash hack/verify-gitops-demo.sh` 退出码为 0\n"
+  },
+  "grafana-dashboards": {
+    "task_id": "grafana-dashboards",
+    "task_sha256": "b2fcd237bfb26a3cd660ba88468d89fc7d397b59ee34a2ef8eaf085a45db490d",
+    "repo_commit": "311636cc570127168117962c2f4e258a09d5eb2b",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-golang",
+    "timeout_sec": 600,
+    "required_paths": [
+      "devenv/dev-dashboards/infra/service_metrics.json",
+      "devenv/provisioning/dashboards/infra.yaml",
+      "devenv/provisioning/datasources/prometheus.yaml"
+    ],
+    "commands": [
+      [
+        "go",
+        "build",
+        "./..."
+      ]
+    ],
+    "remaining_semantic_checks": "Verify UID uniqueness, query correctness, panels, variables, default range and provisioning paths.",
+    "original_task": "# Task: Add Infrastructure Monitoring Dashboard to Grafana\n\n## Background\n\nAdd a pre-built infrastructure monitoring dashboard JSON and provisioning configuration to the Grafana repository. The dashboard should be placed in Grafana's devenv provisioning directory for use in development and testing.\n\n## Files to Create/Modify\n\n- `devenv/dev-dashboards/infra/service_metrics.json` - Dashboard JSON definition\n- `devenv/provisioning/dashboards/infra.yaml` - Dashboard provider config\n- `devenv/provisioning/datasources/prometheus.yaml` - Prometheus datasource config\n\n## Requirements\n\n### Dashboard JSON (service_metrics.json)\n- `title` and `uid` fields (uid must be unique)\n- Multiple panel types:\n  - Graph panel: Request rate over time\n  - Stat panel: Error rate percentage\n  - Histogram panel: Latency distribution\n  - Table panel: Top endpoints by request count\n- Variable templating (`$namespace`, `$service`)\n- Time range configuration (default: last 1 hour)\n- Prometheus queries for all panels\n\n### Dashboard Provisioning (infra.yaml)\n- Dashboard provider pointing to `devenv/dev-dashboards/infra/`\n- `disableDeletion: false`\n- `updateIntervalSeconds: 10`\n\n### Datasource Provisioning (prometheus.yaml)\n- Prometheus datasource definition\n- URL: `http://localhost:9090`\n- Access mode: proxy\n\n## Acceptance Criteria\n\n- `go build ./...` compiles without errors (dashboard files don't affect Go build)\n- Dashboard JSON is valid (parseable without errors)\n- Dashboard contains `panels` array with at least 4 panel definitions\n- Provisioning YAML files are valid and contain provider configuration\n"
+  },
+  "implementing-agent-modes": {
+    "task_id": "implementing-agent-modes",
+    "task_sha256": "162988f5d549a69e03315cc039c0e956bab0dc8c94a2eed38d89c00fd818662a",
+    "repo_commit": "ded7ef313da2a3b04ff0af9e781619a30dae3517",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-python",
+    "timeout_sec": 600,
+    "required_paths": [
+      "posthog/api/capture.py",
+      "posthog/settings/batch_config.py",
+      "posthog/tests/test_batch_capture.py"
+    ],
+    "commands": [
+      [
+        "python3",
+        "manage.py",
+        "test",
+        "posthog.tests.test_batch_capture"
+      ]
+    ],
+    "remaining_semantic_checks": "Independently test valid/invalid/oversized batch, atomicity, retry/config and 100-event latency; service dependencies required.",
+    "original_task": "# Task: Add Agent Batch Processing Mode for PostHog\n\n## Background\n   Add batch event processing\n   capabilities for agent mode, enabling efficient bulk event capture\n   with configurable batching parameters.\n\n## Files to Create/Modify\n   - posthog/api/capture.py (batch endpoint addition)\n   - posthog/settings/batch_config.py (new configuration)\n   - posthog/tests/test_batch_capture.py (new tests)\n\n## Requirements\n   \n   Batch Capture Endpoint:\n   - POST /batch endpoint for bulk events\n   - Accept array of events in request body\n   - Maximum batch size: 100 events\n   - Validate each event in batch\n   \n   Configuration (batch_config.py):\n   - BATCH_MAX_SIZE: Maximum events per batch\n   - BATCH_TIMEOUT_MS: Timeout for batch processing\n   - BATCH_RETRY_COUNT: Retry attempts on failure\n   - Environment variable overrides\n   \n   Batch Processing Logic:\n   - Atomic batch processing (all or nothing)\n   - Individual event validation\n   - Detailed error response for invalid events\n   - Performance metrics logging\n\n### Expected Functionality\n\n   - Valid batch succeeds with 200 OK\n   - Oversized batch returns 400 Bad Request\n   - Invalid event in batch returns detailed error\n   - Partial failure handling\n\n## Acceptance Criteria\n   - `python manage.py test posthog.tests.test_batch_capture` works correctly\n   - Batch endpoint handles 100 events in <500ms\n   - Configuration is properly documented\n"
+  },
+  "implementing-jsc-classes-zig": {
+    "task_id": "implementing-jsc-classes-zig",
+    "task_sha256": "141d5cb25d22067b925b7897eb408865a39b8298219e8a93f3cf001254ed59fc",
+    "repo_commit": "2e610b1402f5cc17f11803b01b87cbc59f563fab",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-python",
+    "timeout_sec": 600,
+    "required_paths": [
+      "src/bun.js/api/BunHash.classes.ts",
+      "src/bun.js/api/BunHash.zig",
+      "test/js/bun/hash/hash.test.ts"
+    ],
+    "commands": [
+      [
+        "bun",
+        "run",
+        "build"
+      ],
+      [
+        "bun",
+        "test",
+        "test/js/bun/hash/hash.test.ts"
+      ]
+    ],
+    "remaining_semantic_checks": "Independently verify exported class and known hash vectors for each algorithm and input type, lifecycle and return types.",
+    "original_task": "# Task: Implement BunHash JavaScript Class Using Zig Bindings\n\n## Background\n\nImplement a new `BunHash` JavaScript class in Bun's runtime that exposes multiple hash algorithms (murmur3, xxhash32, xxhash64, wyhash) to JavaScript. The class should be implemented using Bun's `.classes.ts` definition file and Zig implementation pattern.\n\n## Files to Create/Modify\n\n- `src/bun.js/api/BunHash.classes.ts` - Class definition file for the code generator\n- `src/bun.js/api/BunHash.zig` - Zig implementation of the hash class\n- `test/js/bun/hash/hash.test.ts` - Comprehensive test suite\n\n## Requirements\n\n### Class Definition (BunHash.classes.ts)\nDefine the class using Bun's `define()` pattern:\n- `name: \"BunHash\"`\n- `constructor: true`\n- Prototype methods: `hash(data)`, `digest()`\n- Prototype getters: `algorithm` (cached)\n- `finalize: true` for cleanup\n\n### Zig Implementation (BunHash.zig)\n- Implement `constructor` accepting algorithm name string\n- Supported algorithms: `\"murmur3\"`, `\"xxhash32\"`, `\"xxhash64\"`, `\"wyhash\"`\n- `hash(data)` method: Accept string or Uint8Array, return hash value\n- `digest()` method: Return hex string of current hash\n- `getAlgorithm` getter: Return algorithm name\n- Proper `deinit` and `finalize` for memory cleanup\n\n### Test Suite (hash.test.ts)\n- Test all 4 hash algorithms\n- Test scenarios: empty string, ASCII, Unicode/UTF-8, binary data (Uint8Array)\n- Known test vector verification\n- Large input (>1MB) handling\n\n## Acceptance Criteria\n\n- `bun run build` compiles without errors\n- `BunHash` class is accessible from JavaScript\n- All hash algorithms produce correct, consistent results\n- Test suite covers all algorithms and edge cases\n"
+  },
+  "istio-traffic-management": {
+    "task_id": "istio-traffic-management",
+    "task_sha256": "22c41aaab3dce060356963c27534b367437855cfaf845643872570a9990f3be8",
+    "repo_commit": "f9e2236290e696a1ffae4c6c4e41ec3253fafb1e",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-python",
+    "timeout_sec": 600,
+    "required_paths": [
+      "samples/canary-demo/virtual-service.yaml",
+      "samples/canary-demo/destination-rule.yaml",
+      "samples/canary-demo/gateway.yaml",
+      "samples/canary-demo/deployments.yaml",
+      "samples/canary-demo/verify.sh"
+    ],
+    "commands": [
+      [
+        "istioctl",
+        "analyze",
+        "--use-kube=false",
+        "samples/canary-demo/"
+      ],
+      [
+        "bash",
+        "samples/canary-demo/verify.sh"
+      ]
+    ],
+    "remaining_semantic_checks": "Verify route weights, references, stable/canary labels, service, retry/timeout and connection policies.",
+    "original_task": "# Task: Add Istio Canary Deployment Example\n\n## Background\n\nAdd an Istio canary deployment example to the `samples/` directory demonstrating weighted traffic routing between stable and canary versions of a service.\n\n## Files to Create/Modify\n\n- `samples/canary-demo/virtual-service.yaml` - VirtualService with weighted routing\n- `samples/canary-demo/destination-rule.yaml` - DestinationRule for subsets\n- `samples/canary-demo/gateway.yaml` - Ingress gateway configuration\n- `samples/canary-demo/deployments.yaml` - Stable and canary Deployment manifests\n- `samples/canary-demo/verify.sh` - Verification script\n\n## Requirements\n\n### VirtualService Configuration\n- `apiVersion: networking.istio.io/v1beta1`\n- HTTP route rules with weighted traffic split (e.g., 90% stable / 10% canary)\n- Match conditions on headers or URI prefix\n- Retry policy and timeout settings\n\n### DestinationRule\n- Define subsets: `stable` and `canary` with label selectors\n- Load balancing policy\n- Connection pool settings and outlier detection\n\n### Deployments\n- Stable deployment with label `version: stable`\n- Canary deployment with label `version: canary`\n- Kubernetes Service selecting both versions\n\n### Verification Script (verify.sh)\n- Validate all YAML files with `istioctl analyze`\n- Check that VirtualService references valid destinations\n- Verify weight percentages sum to 100\n\n## Acceptance Criteria\n\n- `istioctl analyze samples/canary-demo/` exits with code 0\n- VirtualService contains `spec.http[].route` entries with weight\n- DestinationRule defines `stable` and `canary` subsets\n- Verification script passes all checks\n"
+  },
+  "k8s-manifest-generator": {
+    "task_id": "k8s-manifest-generator",
+    "task_sha256": "9cc4096067a4ddcc314ad405baa0a66785196e65671bafe19e0b2b337651a788",
+    "repo_commit": "29bf16c673061f95dedeb502f5700cedc9cfe1f8",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-golang",
+    "timeout_sec": 600,
+    "required_paths": [
+      "examples/multi-env/base/deployment.yaml",
+      "examples/multi-env/base/service.yaml",
+      "examples/multi-env/base/kustomization.yaml",
+      "examples/multi-env/overlays/dev/kustomization.yaml",
+      "examples/multi-env/overlays/staging/kustomization.yaml",
+      "examples/multi-env/overlays/production/kustomization.yaml"
+    ],
+    "commands": [],
+    "remaining_semantic_checks": "Verify rendered deployments, services/configmaps, replica counts, HPA, resource settings, environment-specific logging and transformations.",
+    "original_task": "# Task: Create Multi-Environment Kustomize Overlay Example\n\n## Background\n   Add a comprehensive\n   multi-environment overlay example to the Kustomize repository demonstrating\n   production-ready configuration management patterns.\n\n## Files to Create/Modify\n   - examples/multi-env/base/deployment.yaml (base deployment)\n   - examples/multi-env/base/service.yaml (base service)\n   - examples/multi-env/base/kustomization.yaml (base kustomization)\n   - examples/multi-env/overlays/dev/kustomization.yaml (dev overlay)\n   - examples/multi-env/overlays/staging/kustomization.yaml (staging overlay)\n   - examples/multi-env/overlays/production/kustomization.yaml (prod overlay)\n\n## Requirements\n   \n   Base Configuration:\n   - Deployment with configurable replicas\n   - Service exposing the deployment\n   - ConfigMap for application settings\n   - Resource limits and requests\n   \n   Overlay Features:\n   - Dev: single replica, debug logging, no resource limits\n   - Staging: 2 replicas, info logging, moderate resources\n   - Production: 3 replicas, warning logging, high resources, HPA\n   \n   Kustomize Patterns to Demonstrate:\n   - patches (strategic merge and JSON)\n   - configMapGenerator\n   - commonLabels and commonAnnotations\n   - namespace transformation\n   - images transformer\n\n4. Validation Commands:\n   - `kustomize build examples/multi-env/overlays/dev`\n   - `kustomize build examples/multi-env/overlays/production`\n\n## Acceptance Criteria\n   - `kustomize build examples/multi-env/overlays/production` exits with code 0\n   - Generated manifests include all required resources\n   - Each environment has appropriate configuration differences\n"
+  },
+  "langsmith-fetch": {
+    "task_id": "langsmith-fetch",
+    "task_sha256": "e83a5a57a69074059e497de17d89e99d02b83918a409566660999ac05bc8d1eb",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-python",
+    "timeout_sec": 600,
+    "required_paths": [
+      "examples/langsmith_fetch.py"
+    ],
+    "commands": [
+      [
+        "python3",
+        "examples/langsmith_fetch.py",
+        "--help"
+      ]
+    ],
+    "remaining_semantic_checks": "Use mocked client, never real LangSmith API: test filters, pagination, environment authentication and JSON/CSV fields.",
+    "original_task": "# Task: Create LangSmith Data Fetch Utility for LangChain\n\n## Background\n\nCreate a utility script within the LangChain repository that demonstrates how to fetch run data from LangSmith API and export results to JSON/CSV format.\n\n## Files to Create/Modify\n\n- `examples/langsmith_fetch.py` - Main fetch utility script\n\n## Requirements\n\n### Fetch Utility (langsmith_fetch.py)\n- LangSmith client initialization with API key\n- Query runs by project name\n- Filter by date range (start_date, end_date)\n- Pagination handling for large result sets\n\n### Export Features\n- JSON export with full run data\n- CSV export with selected fields\n- Configurable output path via CLI argument\n\n### Fields to Export\n- `run_id`\n- `inputs`\n- `outputs`\n- `feedback_scores`\n- `start_time`, `end_time`\n\n### CLI Interface\n- `--project`: LangSmith project name\n- `--output`: Output file path\n- `--format`: `json` or `csv`\n- `--help`: Show usage information\n\n## Acceptance Criteria\n\n- `python examples/langsmith_fetch.py --help` shows usage\n- Script handles API authentication via environment variable\n- Output format matches specification (JSON or CSV with correct fields)\n"
+  },
+  "llm-evaluation": {
+    "task_id": "llm-evaluation",
+    "task_sha256": "e64c55af05c345fbdf49f522dbeea92ea0a833feec045bce7e6120b695798632",
+    "repo_commit": "2fd9c305bf6bbcdcd0e86fb5069e185de29f0e41",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-python",
+    "timeout_sec": 600,
+    "required_paths": [
+      "examples/llm_eval_demo.py",
+      "examples/eval_config.yaml"
+    ],
+    "commands": [
+      [
+        "python3",
+        "examples/llm_eval_demo.py"
+      ]
+    ],
+    "remaining_semantic_checks": "Independently inspect score/labels/metrics against fixed examples and generated report; check no external API reliance.",
+    "original_task": "# Task: Add LLM Evaluation Example and Test Cases for HELM\n\n## Background\n   Add a small LLM evaluation use case with configuration, sample inputs,\n   and execution script to the HELM repository.\n\n## Files to Create/Modify\n   - examples/llm_eval_demo.py (new)\n   - examples/eval_config.yaml (configuration)\n   - benchmarks/simple_eval/ (optional directory)\n\n## Requirements\n   \n   Evaluation Configuration:\n   - Small, locally runnable evaluation\n   - Clear dependency documentation\n   - Sample input data included\n   \n   Evaluation Script:\n   - Load configuration\n   - Run evaluation on sample inputs\n   - Generate structured output\n   \n   Output Format:\n   - score: numeric evaluation score\n   - labels: classification labels if applicable\n   - metrics: detailed metric breakdown\n\n4. Dependencies:\n   - All dependencies documented\n   - Can run locally without external APIs\n   - Mock model if needed for testing\n\n## Acceptance Criteria\n   - `python examples/llm_eval_demo.py` exits with code 0\n   - Output contains score and labels fields\n   - Evaluation report generated (JSON/CSV)\n"
+  },
+  "mcp-builder": {
+    "task_id": "mcp-builder",
+    "task_sha256": "fb00cea7c4cec23334fb65e51f497b06c5782057b6499f5e822f4a71e1cb1688",
+    "repo_commit": "f4244583a6af9425633e433a3eec000d23f4e011",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-python",
+    "timeout_sec": 600,
+    "required_paths": [
+      "src/markdown-sqlite/index.ts",
+      "src/markdown-sqlite/package.json",
+      "src/markdown-sqlite/tests/index.test.ts"
+    ],
+    "commands": [
+      [
+        "@src/markdown-sqlite",
+        "npm",
+        "run",
+        "build"
+      ]
+    ],
+    "remaining_semantic_checks": "Exercise MCP protocol against temporary documents, FTS5 search, read and invalid inputs; verify package configuration.",
+    "original_task": "# Task: Build MCP Server for Markdown Knowledge Base with SQLite\n\n## Background\n\nWe need to create a hybrid MCP (Model Context Protocol) server using TypeScript and `@modelcontextprotocol/sdk` that connects a local Markdown knowledge base with a SQLite metadata database.\n\n## Files to Create/Modify\n\n- `src/markdown-sqlite/index.ts` - Main server implementation\n- `src/markdown-sqlite/package.json` - Package configuration\n- `src/markdown-sqlite/tests/index.test.ts` - Unit tests\n\n## Requirements\n\n### Tools to Implement\n\n**1. index_markdown(dir_path: string)**\n- Scan all `.md` files in specified directory\n- Extract: file path, first-level heading, tags (from YAML front-matter)\n- Write to SQLite table `documents`\n\n**2. search_documents(query: string)**\n- Use SQLite FTS5 full-text search\n- Return matching document summaries: id, title, snippet\n\n**3. read_document(doc_id: number)**\n- Return complete Markdown content of specified document\n\n### Package Configuration\n\n- TypeScript compilation with `@modelcontextprotocol/sdk`\n- `\"build\"` script for compilation\n- `\"test\"` script for running tests\n\n### SQLite Schema\n\n```sql\nCREATE VIRTUAL TABLE documents USING fts5(\n  path, title, tags, content\n);\n```\n\n### Expected Functionality\n\n- `index_markdown` successfully indexes all markdown files in directory\n- `search_documents` returns relevant results matching the query\n- `read_document` returns complete and correct markdown content\n- Graceful error handling for non-existent file paths\n\n## Acceptance Criteria\n\n- `cd src/markdown-sqlite && npm run build` compiles without errors\n- All three MCP tools work as specified\n- Error cases are handled appropriately\n"
+  },
+  "nx-workspace-patterns": {
+    "task_id": "nx-workspace-patterns",
+    "task_sha256": "727f1811aca5171a7e15c24ca2cabc39390b93c00f6d21cade42101e51c69643",
+    "repo_commit": "b3cb4d826144ceadce28dda7f614fd357bc61fd0",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-python",
+    "timeout_sec": 600,
+    "required_paths": [
+      "examples/nx-demo/packages/my-lib",
+      "examples/nx-demo/tools/generators/my-generator"
+    ],
+    "commands": [
+      [
+        "@examples/nx-demo",
+        "npx",
+        "--no-install",
+        "nx",
+        "affected:list"
+      ]
+    ],
+    "remaining_semantic_checks": "Allow workspace.json or nx.json; verify generator schema, dependencies and affected command semantics.",
+    "original_task": "# Task: Add Nx Workspace Demo with Generator\n\n## Background\n   Add a minimal Nx workspace demo with a custom generator stub\n   and affected task listing.\n\n## Files to Create/Modify\n   - examples/nx-demo/workspace.json (or nx.json)\n   - examples/nx-demo/packages/my-lib/ (sample library)\n   - examples/nx-demo/tools/generators/my-generator/ (custom generator)\n\n## Requirements\n   \n   Workspace Configuration:\n   - Basic Nx configuration\n   - Sample library package\n   - Generator configuration\n   \n   Custom Generator:\n   - schema.json defining inputs\n   - index.ts with generator implementation stub\n   - Template files (optional)\n   \n   Affected Commands:\n   - `nx affected:build` working\n   - `nx affected:test` working\n   - Proper dependency graph\n\n4. Generator Schema:\n   - name: string input\n   - directory: optional string\n   - tags: optional string array\n\n## Acceptance Criteria\n   - `npx nx affected:list` exits with code 0\n   - Generator schema validates successfully\n   - Output shows affected projects or \"No affected projects\"\n"
+  },
+  "prometheus-configuration": {
+    "task_id": "prometheus-configuration",
+    "task_sha256": "645a3b2564c067d15b529cf864b2e346b8d298574317a1a230bf1eab59e892b7",
+    "repo_commit": "df61021436e3aa53917a76ae8a4599d2c7fe6097",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-golang",
+    "timeout_sec": 600,
+    "required_paths": [
+      "documentation/examples/multi-job-prometheus.yml",
+      "config/config_test.go"
+    ],
+    "commands": [
+      [
+        "promtool",
+        "check",
+        "config",
+        "documentation/examples/multi-job-prometheus.yml"
+      ],
+      [
+        "go",
+        "test",
+        "./config/..."
+      ]
+    ],
+    "remaining_semantic_checks": "Verify required jobs and independent relabeling transformation results, including keep/drop/replace behavior.",
+    "original_task": "# Task: Create Multi-Job Scrape Configuration Example for Prometheus\n\n## Background\n   Add a comprehensive scrape configuration example demonstrating multi-job\n   setup with relabeling rules, and add unit tests to verify configuration parsing.\n\n## Files to Create/Modify\n   - documentation/examples/multi-job-prometheus.yml - Configuration example\n   - config/config_test.go - Add parsing unit tests\n\n## Requirements\n   \n   Configuration Example (multi-job-prometheus.yml):\n   \n   Multiple Scrape Jobs:\n   1) prometheus (self-monitoring)\n   2) node-exporter (static_configs)\n   3) kubernetes-pods (with relabel_configs)\n   \n   Required Sections:\n   ```yaml\n   scrape_configs:\n     - job_name: 'prometheus'\n       static_configs:\n         - targets: ['localhost:9090']\n     \n     - job_name: 'node-exporter'\n       static_configs:\n         - targets: ['node1:9100', 'node2:9100']\n       relabel_configs:\n         - source_labels: [__address__]\n           target_label: instance\n           regex: '([^:]+):\\d+'\n           replacement: '${1}'\n     \n     - job_name: 'kubernetes-pods'\n       metric_relabel_configs:\n         - source_labels: [__name__]\n           regex: 'go_.*'\n           action: drop\n   ```\n   \n   Relabeling Features to Demonstrate:\n   - source_labels and target_label\n   - regex matching and replacement\n   - metric_relabel_configs for metric filtering\n   - action: keep/drop/replace\n\n4. Test Cases (in config_test.go):\n   - Configuration parses without errors\n   - Job count matches expected (3 jobs)\n   - Relabeling rules applied in correct sequence\n   - Target labels transformed correctly\n   - metric_relabel_configs filtering works\n\n## Acceptance Criteria\n   - `go test ./config/...` passes all tests including new ones (exit 0)\n   - Configuration example is valid YAML\n   - Relabeling transformation results match expected values\n"
+  },
+  "prompt-engineering-patterns": {
+    "task_id": "prompt-engineering-patterns",
+    "task_sha256": "2910940fad3104db43b0beacf9bcad73027a00e2df7716afb9d22f30a49722be",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-python",
+    "timeout_sec": 600,
+    "required_paths": [
+      "examples/prompt_templates",
+      "scripts/run_prompt_eval.py",
+      "tests/test_prompt_eval.py"
+    ],
+    "commands": [
+      [
+        "python3",
+        "scripts/run_prompt_eval.py"
+      ]
+    ],
+    "remaining_semantic_checks": "Verify six prompt types, schema, independent actual-vs-expected scoring (including deliberately incorrect output), batch reporting.",
+    "original_task": "# Task: Implement Prompt Engineering Templates with Automated Evaluation\n\n## Background\n   Create a reproducible prompt engineering template system with automated\n   evaluation capabilities in the LangChain repository.\n\n## Files to Create/Modify\n   - examples/prompt_templates/ (new directory)\n   - scripts/run_prompt_eval.py\n   - tests/test_prompt_eval.py\n\n## Requirements\n   \n   Prompt Templates (multiple use cases):\n   - Instruction-type prompts\n   - Conversational prompts\n   - Extraction prompts\n   - Translation prompts\n   - Code generation prompts\n   - Evaluation prompts\n   \n   JSON Schema (input/output):\n   - input_id: unique identifier\n   - prompt: the prompt text\n   - expected_output: expected response\n   - metadata: additional context\n   \n   Evaluation Script:\n   - Pluggable scorers (string assertion, similarity, custom)\n   - Generate JSON/CSV report\n   - Support batch evaluation\n\n4. Output Requirements:\n   - JSON schema compliant output\n   - Evaluation report generated\n   - All required fields present and typed correctly\n\n## Acceptance Criteria\n   - `python scripts/run_prompt_eval.py` exits with code 0\n   - Output follows JSON schema\n   - Report file generated (JSON or CSV)\n"
+  },
+  "python-anti-patterns": {
+    "task_id": "python-anti-patterns",
+    "task_sha256": "2127c82884b2363c0a1d0a54e3b024bb5c0f71cc0372fdf095a4ea96508e13d4",
+    "repo_commit": "207651ee6055aabd0d9cdeac2e00140cdc208d44",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-python",
+    "timeout_sec": 600,
+    "required_paths": [
+      "boltons/iterutils.py",
+      "boltons/strutils.py"
+    ],
+    "commands": [
+      [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tests"
+      ]
+    ],
+    "remaining_semantic_checks": "Check modernization and compare behavior/regression results against original commit with identical fixtures.",
+    "original_task": "# Task: Refactor boltons Core Modules to Modern Python Patterns\n\n## Background\n\nThe `boltons/iterutils.py` and `boltons/strutils.py` modules contain legacy Python patterns that should be modernized to Python 3.9+ idioms while maintaining backward compatibility.\n\n## Files to Modify\n\n- `boltons/iterutils.py` - Refactor to modern Python patterns\n- `boltons/strutils.py` - Refactor to modern Python patterns\n\n## Requirements\n\n### iterutils.py Improvements\n- Replace old-style `str.format()` calls with f-strings where applicable\n- Replace manual type checks (`type(x) == ...`) with `isinstance()` calls\n- Use walrus operator (`:=`) where it simplifies assignments in conditionals\n- Replace `dict()` calls with dict literals `{}`\n- Use modern `dict | dict` union operator where merging dicts (Python 3.9+)\n\n### strutils.py Improvements\n- Convert `str.format()` to f-string formatting\n- Replace bare `except:` clauses with explicit exception types\n- Use `isinstance()` for type guards instead of `type() ==`\n- Simplify comprehensions where possible (avoid unnecessary list wrapping)\n- Use generator expressions instead of list comprehensions for memory efficiency where the list is not reused\n\n### Constraints\n- All existing tests must continue to pass\n- Do not change public API signatures\n- Maintain backward compatibility with Python 3.9+\n\n## Acceptance Criteria\n\n- `boltons/iterutils.py` and `boltons/strutils.py` compile without syntax errors\n- All modernization changes follow PEP 8 and Python 3.9+ conventions\n- Existing functionality is preserved\n"
+  },
+  "python-background-jobs": {
+    "task_id": "python-background-jobs",
+    "task_sha256": "fb3cf721cd92bcaa267ecbb9e69efdcebc7d2891a213ad39dd7d4b4eb900a846",
+    "repo_commit": "c38600d429eb0d457ce57ae4ec6b52fe9e40a28d",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-python",
+    "timeout_sec": 600,
+    "required_paths": [
+      "examples/transcoding/tasks.py",
+      "examples/transcoding/workflow.py",
+      "t/unit/tasks/test_transcoding.py"
+    ],
+    "commands": [
+      [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "t/unit/tasks/test_transcoding.py"
+      ]
+    ],
+    "remaining_semantic_checks": "Independently test signatures, chain passing, mocked retry, progress/state and final result in eager mode.",
+    "original_task": "# Task: Design Video Transcoding Task System with Celery\n\n## Background\n   Design a video transcoding task system based on Celery's Task base class,\n   implementing proper task chaining, state updates, and retry logic.\n\n## Files to Create/Modify\n   - examples/transcoding/tasks.py\n   - examples/transcoding/workflow.py\n   - t/unit/tasks/test_transcoding.py\n\n## Requirements\n   \n   Tasks to Implement (in tasks.py):\n   \n   1) extract_audio:\n      - bind=True (access to self)\n      - Call self.update_state to report EXTRACTING status\n   \n   2) transcode_video:\n      - Support meta={'progress': pct} for percentage progress\n      - Implement self.retry on failure\n      - Max 3 retries, countdown=60\n   \n   3) generate_thumbnail:\n      - Generate thumbnail from video frame\n   \n   Workflow (in workflow.py):\n   - Use chain() to compose: extract_audio.s() | transcode_video.s() | generate_thumbnail.s()\n   - Proper signature passing between tasks\n\n4. Test Cases (CELERY_TASK_ALWAYS_EAGER=True):\n   - Retry logic (mock transcode failure, verify retry called)\n   - Progress reporting assertions\n   - Chain execution returns correct final result\n   - State updates are recorded\n\n## Acceptance Criteria\n\n   - All three tasks implemented\n   - Chain workflow correctly orchestrates tasks\n"
+  },
+  "python-configuration": {
+    "task_id": "python-configuration",
+    "task_sha256": "d1ae054cf0154b0022acf961c0d89c6475698d040c0313d1a625bff748f4f671",
+    "repo_commit": "937d3075f9456dfcdfe2e1f6bc3b8b7b9a6c6cad",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-python",
+    "timeout_sec": 600,
+    "required_paths": [
+      "docs_src/settings/tutorial001.py",
+      "docs_src/settings/tutorial001_test.py"
+    ],
+    "commands": [],
+    "remaining_semantic_checks": "Independent environment-based Settings validation, defaults, missing/invalid fields and cached dependency injection.",
+    "original_task": "# Task: Implement Type-Safe Configuration with pydantic-settings\n\n## Background\n   Transform FastAPI's hardcoded configuration into a type-safe configuration\n   system using pydantic-settings BaseSettings.\n\n## Files to Create/Modify\n   - docs_src/settings/tutorial001.py\n   - docs_src/settings/tutorial001_test.py\n\n## Requirements\n   \n   Settings Class:\n   - Inherit from pydantic_settings.BaseSettings\n   - Fields:\n     * app_name: str\n     * admin_email: EmailStr\n     * database_url: PostgresDsn\n     * debug: bool (default: False)\n     * max_connections: PositiveInt (default: 10)\n   \n   Singleton Pattern:\n   - Use @lru_cache decorator for lazy loading\n   - Single instance throughout application\n   \n   Dependency Injection:\n   - Use FastAPI Depends to inject into routes\n   - Proper type annotations\n\n### Expected Functionality\n\n   1) Environment variables set via monkeypatch → config loads correctly\n   2) Missing required field admin_email → raises ValidationError\n   3) Invalid database_url format → error message contains field name\n   4) Default values applied when not specified\n\n## Acceptance Criteria\n\n   - Settings class validates all fields properly\n   - Error messages are descriptive\n"
+  },
+  "python-observability": {
+    "task_id": "python-observability",
+    "task_sha256": "51b56e790d1b97c31d66ec66acafb8f4b2910ce419556c577f67a45514a2e931",
+    "repo_commit": "742593b01f47cc47a8bc8d8f3057297258357192",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-python",
+    "timeout_sec": 600,
+    "required_paths": [
+      "docs/examples/observability_demo.py"
+    ],
+    "commands": [
+      [
+        "python3",
+        "docs/examples/observability_demo.py"
+      ]
+    ],
+    "remaining_semantic_checks": "Inspect emitted span identifiers and parent-child relations, propagation, baggage, links, attributes and error status.",
+    "original_task": "# Task: Add End-to-End Observability Demo for OpenTelemetry Python\n\n## Background\n\nAdd a comprehensive observability demonstration script to the opentelemetry-python repository that shows manual instrumentation with tracing, context propagation, and metric collection.\n\n## Files to Create/Modify\n\n- `docs/examples/observability_demo.py` - Main demo script combining tracing and context propagation\n\n## Requirements\n\n### Tracing\n- `TracerProvider` configuration with `ConsoleSpanExporter`\n- Creating and nesting spans\n- Adding span attributes and events\n- Exception recording with proper span status\n\n### Context Propagation\n- W3C TraceContext format (`traceparent`, `tracestate` headers)\n- HTTP header injection for outgoing requests\n- Context extraction from incoming request headers\n- Cross-service trace correlation demonstration\n\n### Additional Features\n- Span links for async workflows\n- Baggage for cross-cutting data\n- Resource detection\n- Proper span error handling and status codes\n\n### Output\n- The script must produce trace output with valid `trace_id` format (32-char hex)\n- Nested spans must appear with correct parent relationships\n\n## Acceptance Criteria\n\n- `python docs/examples/observability_demo.py` exits with code 0\n- Output shows `trace_id` in correct 32-character hex format\n- Spans are properly nested and context propagates correctly\n"
+  },
+  "python-packaging": {
+    "task_id": "python-packaging",
+    "task_sha256": "2c07a3235604d2c5364eb26f6c7bb64e1b73b81204a3f5cf53fbfd15c37d4bd6",
+    "repo_commit": "5d3ab595f9e1d564e7c48a2253c96ac38444ae63",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-python",
+    "timeout_sec": 600,
+    "required_paths": [
+      "tests/test_version_edge_cases.py",
+      "scripts/demo_packaging.py"
+    ],
+    "commands": [
+      [
+        "python3",
+        "scripts/demo_packaging.py"
+      ],
+      [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_version_edge_cases.py"
+      ]
+    ],
+    "remaining_semantic_checks": "Verify demo includes comparisons, filtering and wheel metadata; candidate tests must cover all specified cases including invalid versions.",
+    "original_task": "# Task: Add Version Parsing Edge Case Tests for Python Packaging\n\n## Background\n   Add integration tests covering version number parsing edge cases\n   and a demo script showing packaging library usage.\n\n## Files to Create/Modify\n   - tests/test_version_edge_cases.py (new tests)\n   - scripts/demo_packaging.py (new demo script)\n\n## Requirements\n   \n   Edge Cases to Test:\n   - Pre-release versions: 1.0a1, 1.0b2, 1.0rc1\n   - Local version identifiers: 1.0+local, 1.0+ubuntu1\n   - Epoch versions: 1!2.0\n   - Post-release: 1.0.post1\n   - Dev versions: 1.0.dev1\n   \n   Demo Script Features:\n   - Version comparison examples\n   - Specifier filtering demonstration\n   - Wheel metadata parsing\n   - Complete usage workflow\n\n4. Test Coverage:\n   - Version parsing correctness\n   - Specifier matching logic\n   - Version comparison operators\n   - Error handling for invalid versions\n\n## Acceptance Criteria\n\n   - `python scripts/demo_packaging.py` outputs comparison results\n   - All edge case versions parsed correctly\n"
+  },
+  "python-performance-optimization": {
+    "task_id": "python-performance-optimization",
+    "task_sha256": "8048b7fd2eb2c11925f0b581d765e990649f8627619cb0e30495b9e4297835ba",
+    "repo_commit": "5e14e32f8d43be38cf538cd104531494f508c6d4",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-rust",
+    "timeout_sec": 600,
+    "required_paths": [
+      "examples/profiling_targets/cpu_bound.py",
+      "examples/profiling_targets/io_bound.py",
+      "examples/profiling_targets/README.md",
+      "scripts/analyze_profile.py"
+    ],
+    "commands": [
+      [
+        "python3",
+        "examples/profiling_targets/cpu_bound.py"
+      ],
+      [
+        "python3",
+        "examples/profiling_targets/io_bound.py"
+      ]
+    ],
+    "remaining_semantic_checks": "Independently test profile analysis with known speedscope/SVG fixture, CPU/I/O examples and docs.",
+    "original_task": "# Task: Create Python Profiling Demo Scripts for py-spy\n\n## Background\n   Add practical profiling demo\n   scripts to the py-spy repository that demonstrate various profiling\n   scenarios and analysis workflows.\n\n## Files to Create/Modify\n   - examples/profiling_targets/cpu_bound.py (CPU-intensive workload)\n   - examples/profiling_targets/io_bound.py (I/O-intensive workload)\n   - examples/profiling_targets/README.md (documentation)\n   - scripts/analyze_profile.py (profile analysis helper)\n\n## Requirements\n   \n   CPU-Bound Example (cpu_bound.py):\n   - Recursive Fibonacci calculation\n   - Matrix multiplication\n   - String processing loops\n   - Clear hotspot functions for easy identification\n   \n   I/O-Bound Example (io_bound.py):\n   - File operations\n   - Sleep-based simulation\n   - Network call simulation (localhost)\n   - Threading/async patterns\n   \n   Analysis Script (scripts/analyze_profile.py):\n   - Load py-spy output (flamegraph SVG or speedscope JSON)\n   - Extract top functions by time\n   - Generate summary report\n   - JSON export for further analysis\n\n4. Expected py-spy Commands:\n   - `py-spy record -o profile.svg -- python examples/profiling_targets/cpu_bound.py`\n   - `py-spy top -- python examples/profiling_targets/io_bound.py`\n\n## Acceptance Criteria\n   - Demo scripts run independently without py-spy\n   - `python examples/profiling_targets/cpu_bound.py` exits with code 0\n   - README explains how to use py-spy with examples\n"
+  },
+  "python-resilience": {
+    "task_id": "python-resilience",
+    "task_sha256": "d26ceb7cc980e287bc3771bceb36de1d716e30bbc300e1aa05359730c3340f21",
+    "repo_commit": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-python",
+    "timeout_sec": 600,
+    "required_paths": [
+      "httpx/_transports/resilient.py"
+    ],
+    "commands": [],
+    "remaining_semantic_checks": "Use mock transport and fake clock to test 5xx/connection retries, no 4xx retry, backoff and circuit threshold/recovery.",
+    "original_task": "# Task: Implement Resilient Transport Layer for httpx\n\n## Background\n\nWe need to add a resilient transport module to the httpx library that provides automatic retry and circuit breaker capabilities directly within the httpx transport layer.\n\n## Files to Create/Modify\n\n- `httpx/_transports/resilient.py` - Resilient transport implementation (new)\n\n## Requirements\n\n### ResilientTransport Class\n\nImplement a `ResilientTransport` class in `httpx/_transports/resilient.py` that wraps an existing `httpx.BaseTransport` and adds:\n\n**Retry Logic:**\n- Maximum 3 retry attempts on transient failures\n- Exponential backoff between retries: 1s → 2s → 4s\n- Retry only on: HTTP 5xx responses, `ConnectError`, `TimeoutException`\n- Do NOT retry on: HTTP 4xx responses (client errors)\n- Configurable timeout settings per request\n\n**Circuit Breaker:**\n- Three states: `CLOSED`, `OPEN`, `HALF_OPEN`\n- Transition to `OPEN` after 5 consecutive failures\n- 30-second cooldown before transitioning to `HALF_OPEN`\n- Single success in `HALF_OPEN` restores to `CLOSED`\n- Raise custom `CircuitOpenError` when circuit is open\n\n### Expected Functionality\n\n- Retry logic exhausts attempts and raises the final exception appropriately\n- Circuit breaker opens when the failure threshold is reached\n- Circuit transitions from `HALF_OPEN` to `CLOSED` on a successful request\n- 4xx client errors are not retried (only 5xx and connection errors)\n\n## Acceptance Criteria\n\n- `httpx/_transports/resilient.py` compiles without syntax errors\n- `ResilientTransport` correctly implements retry and circuit breaker behavior\n- Error handling covers all specified scenarios\n"
+  },
+  "rag-implementation": {
+    "task_id": "rag-implementation",
+    "task_sha256": "58bb008b667cb592fff114e580551f569c94deb9c20b135998fcd49090c53931",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-python",
+    "timeout_sec": 600,
+    "required_paths": [
+      "examples/rag_demo.py",
+      "examples/rag_config.yaml"
+    ],
+    "commands": [
+      [
+        "python3",
+        "examples/rag_demo.py"
+      ]
+    ],
+    "remaining_semantic_checks": "Use deterministic local documents and mocked generation; verify retrieval, context and citations and report.",
+    "original_task": "# Task: Implement End-to-End RAG Demo in LangChain\n\n## Background\n   Create an end-to-end RAG (Retrieval-Augmented Generation) demonstration\n   in LangChain showing data import, retriever configuration, and generation.\n\n## Files to Create/Modify\n   - examples/rag_demo.py (new)\n   - examples/rag_config.yaml (configuration)\n   - demo/rag/ (optional directory)\n\n## Requirements\n   \n   RAG Pipeline Components:\n   1) Data Import:\n      - Load documents from local files\n      - Text splitting with configurable chunk size\n   \n   2) Retriever Configuration:\n      - Vector store setup (FAISS or Chroma)\n      - Embedding model configuration\n      - Similarity search parameters\n   \n   3) Generation Pipeline:\n      - Retrieval + LLM chain\n      - Context injection into prompt\n      - Source citation in output\n   \n   Minimal Local Configuration:\n   - Can run without external API (mock LLM if needed)\n   - README with clear instructions\n\n4. Output Requirements:\n   - Generated output includes retrieved context\n   - Source references present in output\n   - Successful exit code\n\n## Acceptance Criteria\n   - `python examples/rag_demo.py` exits with code 0\n   - Output contains retrieved context snippets\n   - Source citations or references present\n"
+  },
+  "risk-metrics-calculation": {
+    "task_id": "risk-metrics-calculation",
+    "task_sha256": "3d13424d98ace8a6e2c37bf64abba8d4474382a7ea1defe0bb3aed37799ab1fc",
+    "repo_commit": "4b901f6d73aa02ceb6d04b7d83502e5c6f2e81aa",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-python",
+    "timeout_sec": 600,
+    "required_paths": [
+      "examples/risk_metrics_demo.py",
+      "tests/test_risk_metrics.py"
+    ],
+    "commands": [
+      [
+        "python3",
+        "examples/risk_metrics_demo.py"
+      ],
+      [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_risk_metrics.py"
+      ]
+    ],
+    "remaining_semantic_checks": "Independent expected Sharpe/drawdown/Sortino/Calmar values on controlled series, tolerance and edge cases.",
+    "original_task": "# Task: Add Risk Metrics Calculation Examples and Tests\n\n## Background\n\n   Add example scripts and unit tests for risk metrics calculation in pyfolio,\n   demonstrating Sharpe ratio, maximum drawdown, and other key metrics.\n\n## Files to Create/Modify\n\n- examples/risk_metrics_demo.py (new)\n- tests/test_risk_metrics.py (new)\n- notebooks/risk_metrics.ipynb (optional)\n\n## Requirements\n\n   Example Script:\n\n- Small backtest example with sample price series\n- Calculate key metrics:\n  * Sharpe Ratio\n  * Maximum Drawdown\n  * Sortino Ratio\n  * Calmar Ratio\n- Output results to JSON/CSV\n\n### Expected Functionality\n\n- Test Sharpe calculation with known inputs\n- Test Max Drawdown calculation\n- Verify metrics within tolerance range\n\n## Expected Functionality\n\n- Sharpe ratio calculation matches expected formula\n- Max drawdown correctly identifies peak-to-trough\n- All metrics have proper handling of edge cases\n\n## Acceptance Criteria\n\n- Example script produces valid output\n- Metrics calculated within acceptable tolerance\n"
+  },
+  "security-review": {
+    "task_id": "security-review",
+    "task_sha256": "2803a56b3fdc141e25d714eb6128515c31a70d12f3b6e39c36f5794246b5d147",
+    "repo_commit": "b307200149ae92d0d95dfde82e320d5401148dcf",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-python",
+    "timeout_sec": 600,
+    "required_paths": [
+      "api/serializers.py",
+      "api/views.py",
+      "api/urls.py",
+      "tests/test_api.py"
+    ],
+    "commands": [
+      [
+        "python3",
+        "manage.py",
+        "test",
+        "babybuddy.tests.test_api",
+        "-v",
+        "2"
+      ]
+    ],
+    "remaining_semantic_checks": "Independently verify owner access, anonymous denial, cross-user denial, 30-day filtering and serializers.",
+    "original_task": "# Task: Implement Secure Export API Endpoints for BabyBuddy\n\n## Background\n\nWe need to add export endpoints to BabyBuddy's REST API that allow users to export feeding and sleep records. The implementation must enforce proper authentication and authorization to ensure users can only access their own children's data.\n\n## Files to Modify\n\n- `api/serializers.py` - Add FeedingExportSerializer and SleepExportSerializer\n- `api/views.py` - Add ExportViewSet\n- `api/urls.py` - Register export routes\n- `tests/test_api.py` - Add security test cases\n\n## Requirements\n\n### API Endpoint\n\n- `GET /api/child/{child_id}/export/?type=feeding|sleep`\n- Returns last 30 days of records in JSON format\n\n### Security Requirements\n\n- Use Django Permission to validate authenticated users\n- Users can ONLY access their own children's data\n- Proper HTTP status codes for different scenarios:\n  - Authenticated user accessing own child's data → 200 OK\n  - Unauthenticated request → 401 Unauthorized\n  - User accessing another user's child data → 403 Forbidden\n\n### Serializers\n\n- **FeedingExportSerializer**: id, start, end, duration, type, method, amount\n- **SleepExportSerializer**: id, start, end, duration, quality\n\n## Acceptance Criteria\n\n- `python manage.py test babybuddy.tests.test_api -v 2` passes with all tests successful\n- Export endpoint returns correct JSON structure\n- Security checks properly implemented and tested\n"
+  },
+  "service-mesh-observability": {
+    "task_id": "service-mesh-observability",
+    "task_sha256": "634830fa3a6887c5b48f608ba9e43c5f99959d6e495da4db9526e73088ef373f",
+    "repo_commit": "00344cfe03011638f2ad7b2012ccc0969a1f0486",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-golang",
+    "timeout_sec": 600,
+    "required_paths": [
+      "viz/metrics-api/examples/tcp_metrics_demo.go",
+      "viz/metrics-api/examples/README.md",
+      "viz/metrics-api/tcp_metrics_test.go"
+    ],
+    "commands": [
+      [
+        "go",
+        "build",
+        "./viz/..."
+      ],
+      [
+        "go",
+        "test",
+        "./viz/metrics-api/..."
+      ]
+    ],
+    "remaining_semantic_checks": "Independent counter, duration, label cardinality and concurrency tests; verify metric exposition and integration.",
+    "original_task": "# Task: Add Linkerd TCP Metrics Collection Example\n\n## Background\n   Add TCP connection metrics collection\n   example demonstrating service mesh observability features for TCP\n   workloads in the Linkerd2 repository.\n\n## Files to Create/Modify\n   - viz/metrics-api/examples/tcp_metrics_demo.go (demo code)\n   - viz/metrics-api/examples/README.md (documentation)\n   - viz/metrics-api/tcp_metrics_test.go (tests)\n\n## Requirements\n   \n   TCP Metrics Demo (tcp_metrics_demo.go):\n   - Connection establishment metrics\n   - Bytes sent/received counters\n   - Connection duration tracking\n   - Error rate monitoring\n   \n   Metrics to Collect:\n   - tcp_open_total: Total TCP connections opened\n   - tcp_close_total: Total TCP connections closed\n   - tcp_connection_duration_ms: Connection duration histogram\n   - tcp_read_bytes_total: Total bytes read\n   - tcp_write_bytes_total: Total bytes written\n   \n   Integration Points:\n   - Prometheus metric exposition\n   - Grafana dashboard configuration\n   - Linkerd proxy integration\n\n4. Test Coverage:\n   - Metric counter increments correctly\n   - Duration histogram bucketing\n   - Label cardinality validation\n   - Thread-safe metric updates\n\n## Acceptance Criteria\n   - `go build ./viz/...` exits with code 0\n   - `go test ./viz/metrics-api/...` passes\n   - Metrics follow Linkerd naming conventions\n"
+  },
+  "similarity-search-patterns": {
+    "task_id": "similarity-search-patterns",
+    "task_sha256": "061bec2f83479a632e15e848e57cd1fbdd8cfbd382c5ba60b4db661bf0d25601",
+    "repo_commit": "4bec0269ee2a32c8df31d4c7d97cde4971e5ba14",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-golang",
+    "timeout_sec": 600,
+    "required_paths": [
+      "examples/similarity_search_demo.py",
+      "examples/test_vectors.json"
+    ],
+    "commands": [
+      [
+        "python3",
+        "examples/similarity_search_demo.py"
+      ]
+    ],
+    "remaining_semantic_checks": "Independently compare returned neighbors to known ground truth, query parameters, latency and report; requires local Milvus if used.",
+    "original_task": "# Task: Create Similarity Search Demonstration for Milvus\n\n## Background\n   Add examples demonstrating similarity search behavior in Milvus with\n   index building, vector insertion, and query operations.\n\n## Files to Create/Modify\n   - examples/similarity_search_demo.py (new)\n   - examples/test_vectors.json (test data)\n   - benchmarks/similarity_benchmark.py (optional)\n\n## Requirements\n   \n   Demo Script:\n   - Create collection with proper schema\n   - Build appropriate index (IVF_FLAT or HNSW)\n   - Insert test vectors with known neighbors\n   - Execute similarity queries\n   \n   Test Dataset:\n   - Pre-annotated ground truth neighbors\n   - Various vector dimensions\n   - Edge cases (identical vectors, orthogonal vectors)\n   \n   Output Requirements:\n   - Top-K results for each query\n   - Verify known neighbors in results\n   - Query latency and parameters logged\n\n4. Validation:\n   - Top-K results contain pre-annotated neighbors\n   - Query parameters and latency in output\n   - JSON/CSV output format\n\n## Acceptance Criteria\n   - `python examples/similarity_search_demo.py` exits with code 0\n   - Output contains query parameters and latency\n   - Known neighbors appear in top-K results\n"
+  },
+  "slo-implementation": {
+    "task_id": "slo-implementation",
+    "task_sha256": "d7f0ddddb677480e4fd2c2655a65348fbd88aff75edc009b68e70c8c546a2a1b",
+    "repo_commit": "771848d6b7eeccfebb939042f5aa27463ee5d426",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-python",
+    "timeout_sec": 600,
+    "required_paths": [
+      "slo_generator/backends/prometheus_availability.py",
+      "slo_generator/utils/slo_config_validator.py",
+      "tests/test_slo_implementation.py"
+    ],
+    "commands": [
+      [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_slo_implementation.py",
+        "--tb=short"
+      ]
+    ],
+    "remaining_semantic_checks": "Independent config validation and mocked Prometheus SLI/goal boundary tests.",
+    "original_task": "# Task: Add Prometheus Backend SLO Configuration Support\n\n## Background\n   在 slo-generator 项目中增强 Prometheus 后端集成，新增 availability SLO 配置的计算逻辑。\n   需要在 `slo_generator/` Python 包中新增或修改模块以支持基于 Prometheus 的 availability SLI 计算。\n\n## Files to Create/Modify\n   - `slo_generator/backends/prometheus_availability.py` (新建，Prometheus availability SLI 计算模块)\n   - `slo_generator/utils/slo_config_validator.py` (新建，SLO 配置验证工具)\n   - `tests/test_slo_implementation.py` (新建，单元测试)\n\n## Requirements\n   \n   ### Prometheus Availability 模块 (slo_generator/backends/prometheus_availability.py)\n   - 实现 `PrometheusAvailabilitySLI` 类\n   - 支持通过 PromQL 查询计算 error rate：`sum(rate(http_requests_total{status=~\"5..\"}[5m])) / sum(rate(http_requests_total[5m]))`\n   - 支持配置 SLO 目标值 (如 0.999 即 99.9%)\n   - 支持配置滚动窗口 (如 28 天)\n   - 提供 `compute_sli()` 方法返回 SLI 值\n   - 提供 `evaluate_slo()` 方法判断是否达标\n\n   ### SLO 配置验证器 (slo_generator/utils/slo_config_validator.py)\n   - 实现 `validate_slo_config(config: dict) -> bool` 函数\n   - 验证必填字段: service_name, slo_name, backend.type, goal, window\n   - 验证 backend.type 为支持的类型 (如 \"prometheus\")\n   - 验证 goal 在 (0, 1) 范围内\n   - 配置不合法时抛出 ValueError 并提供描述性错误信息\n\n   ### 单元测试 (tests/test_slo_implementation.py)\n   - 测试 PrometheusAvailabilitySLI 类初始化\n   - 测试 SLO 配置验证：合法配置通过、非法配置抛出 ValueError\n   - 测试 evaluate_slo() 在 SLI 高于/低于目标时的返回值\n\n## Acceptance Criteria\n   - `python -m py_compile slo_generator/backends/prometheus_availability.py` 成功\n   - `python -m py_compile slo_generator/utils/slo_config_validator.py` 成功\n   - `python -m pytest tests/test_slo_implementation.py -v --tb=short` 全部通过\n"
+  },
+  "spark-optimization": {
+    "task_id": "spark-optimization",
+    "task_sha256": "6e46a4de3d5a1c957ee57e551ceb64bc9fae93ef6de331c90565ac03ca314f60",
+    "repo_commit": "932f9f70d2e6b5495c80a6cc53397aa1343d342b",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-jvm",
+    "timeout_sec": 600,
+    "required_paths": [
+      "examples/spark_optimization_demo.py",
+      "examples/spark_benchmark.sh"
+    ],
+    "commands": [
+      [
+        "python3",
+        "examples/spark_optimization_demo.py"
+      ]
+    ],
+    "remaining_semantic_checks": "Check independently generated baseline/optimized outputs, equivalence, timing, memory and report; local Spark required.",
+    "original_task": "# Task: Add Spark Job Example with Performance Benchmarking\n\n## Background\n   Add a small Spark job example with baseline measurement and optimization\n   suggestions like shuffle and partition tuning.\n\n## Files to Create/Modify\n   - examples/spark_optimization_demo.py (new)\n   - examples/spark_benchmark.sh (benchmark script)\n   - benchmarks/spark_perf/ (optional directory)\n\n## Requirements\n   \n   Example Job:\n   - Simple but representative workload\n   - Configurable data size\n   - Clear performance characteristics\n   \n   Optimization Demonstrations:\n   - Shuffle optimization (coalesce vs repartition)\n   - Partition tuning\n   - Broadcast joins for small tables\n   - Caching strategies\n   \n   Benchmark Script:\n   - Measure execution time\n   - Record memory usage\n   - Compare before/after optimization\n   - Output results to JSON/CSV\n\n4. Output Requirements:\n   - Performance metrics recorded\n   - Comparison results documented\n   - Clear speedup demonstration\n\n## Acceptance Criteria\n   - `python examples/spark_optimization_demo.py` exits with code 0\n   - Comparison results output (JSON/CSV)\n   - Performance improvement documented\n"
+  },
+  "springboot-tdd": {
+    "task_id": "springboot-tdd",
+    "task_sha256": "a59ec4c2db414d759e1b30a1a16277107fd20d6d08cfdac7ddf24ca571ba4a63",
+    "repo_commit": "edf4db28affcc4741c79850a3d95bc3f177b5ff9",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-jvm",
+    "timeout_sec": 600,
+    "required_paths": [
+      "src/main/java/org/springframework/samples/petclinic/owner/WeightRecord.java",
+      "src/main/java/org/springframework/samples/petclinic/owner/WeightRecordRepository.java",
+      "src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java",
+      "src/main/resources/db/h2"
+    ],
+    "commands": [
+      [
+        "./mvnw",
+        "-o",
+        "compile"
+      ]
+    ],
+    "remaining_semantic_checks": "Independent endpoint tests with H2 fixture for 201/404/400 and date ordering; verify positive weight and schema.",
+    "original_task": "# Task: Add Pet Weight Tracking Feature to PetClinic\n\n## Background\n\nWe need to add a weight tracking feature to the Spring PetClinic application. Pet owners should be able to record and view their pets' weight history over time.\n\n## Files to Create/Modify\n\n- `src/main/java/org/springframework/samples/petclinic/owner/WeightRecord.java` - Entity class\n- `src/main/java/org/springframework/samples/petclinic/owner/WeightRecordRepository.java` - Data access\n- `src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java` - REST endpoints\n- `src/main/resources/db/h2/` - DDL for weight_record table\n\n## Requirements\n\n### Entity (WeightRecord.java)\n\n- `id`: Long (Primary Key)\n- `petId`: Long (Foreign Key to Pet)\n- `weightKg`: Double (Required, positive value)\n- `recordDate`: LocalDate\n\n### Repository\n\n- Extend `JpaRepository<WeightRecord, Long>`\n- Method: `findByPetIdOrderByRecordDateDesc(Long petId)`\n\n### Controller Endpoints\n\n- `POST /owners/{ownerId}/pets/{petId}/weight` - Record new weight\n- `GET /owners/{ownerId}/pets/{petId}/weight/history` - Get weight history\n\n### Database\n\n- Create DDL in `src/main/resources/db/h2/`\n\n## Expected Functionality\n\n1. Successfully record pet weight → returns 201 Created\n2. Reject invalid petId → returns 404 Not Found\n3. Reject missing weightKg field → returns 400 Bad Request\n4. Weight history returns list ordered by date (newest first)\n\n## Acceptance Criteria\n\n- Application compiles without errors: `./mvnw compile`\n- All CRUD operations work correctly\n- Endpoints handle edge cases appropriately (invalid input, missing data)\n"
+  },
+  "tdd-workflow": {
+    "task_id": "tdd-workflow",
+    "task_sha256": "5744f6850aa4b6e1f3fa204b5b3b5608a934160fe6c53979b5b0e3c2859545b8",
+    "repo_commit": "a1a2d04ae69bd50aba9dac2783737dfda8f048c9",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-python",
+    "timeout_sec": 600,
+    "required_paths": [
+      "src/calculator.py"
+    ],
+    "commands": [],
+    "remaining_semantic_checks": "Independently test progressive thresholds, category/tier stacking and invalid/empty inputs; adapt to documented public interface; ensure no out-of-scope changes.",
+    "original_task": "# Task: Implement Smart Coupon Calculator\n\n## Required File Paths (Agent must only modify/create under these)\n\n- MUST modify: `src/calculator.py` — implement or update `SmartCouponCalculator` here.\n\n\n## Background\n\nWe need a flexible discount calculation system for our e-commerce platform that can handle multiple promotion strategies simultaneously.\n\n## Objective\n\nImplement a `SmartCouponCalculator` class in `src/calculator.py` that supports the following discount strategies:\n\n### Discount Rules\n\n1. **Progressive Discount**\n   - $10 off when order total ≥ $100\n   - Additional $15 off (total $25 off) when order total ≥ $200\n\n2. **Category Discount**\n   - 10% off for items in specified promotional categories\n\n3. **User Tier Discount**\n   - VIP members: 5% off final price\n   - SVIP members: 10% off final price\n\nWhen multiple discounts apply, they should be stacked optimally to maximize customer savings.\n\n## Implementation Requirements\n\n### Core Functionality\n- Calculate final price with all applicable discounts\n- Support user tier levels: regular, VIP, SVIP\n- Handle category-specific discounts\n- Apply progressive discounts based on order total\n- Implement optimal discount stacking logic\n\n### Edge Cases to Handle\n- Zero or negative amounts\n- Empty shopping carts\n- Invalid user tier values\n- Items without category information\n\n## Acceptance Criteria\n\n- Calculator correctly applies all three discount types\n- Discount stacking produces accurate final prices for complex scenarios\n- Edge cases are handled gracefully without errors\n- Code is maintainable and follows Python best practices\n"
+  },
+  "turborepo": {
+    "task_id": "turborepo",
+    "task_sha256": "69b394280a6598a5127ae73d8656504e568c1088a76d3215556abbcde55b0aeb",
+    "repo_commit": "2e2f8c37bb705163831718aac69bc4c7ae1f7372",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-python",
+    "timeout_sec": 600,
+    "required_paths": [
+      "examples/cache-demo/package.json",
+      "examples/cache-demo/turbo.json",
+      "examples/cache-demo/benchmark.sh",
+      "examples/cache-demo/packages/core/package.json",
+      "examples/cache-demo/packages/core/src/index.ts",
+      "examples/cache-demo/packages/utils/package.json",
+      "examples/cache-demo/packages/utils/src/index.ts",
+      "examples/cache-demo/packages/app/package.json",
+      "examples/cache-demo/packages/app/src/index.ts"
+    ],
+    "commands": [
+      [
+        "@examples/cache-demo",
+        "bash",
+        "benchmark.sh"
+      ]
+    ],
+    "remaining_semantic_checks": "Check pipeline outputs/inputs/dependencies and independently compare first/second build output, cache hits and elapsed times.",
+    "original_task": "# Task: Create Turborepo Monorepo Example with Cache Demonstration\n\n## Background\n\nWe need a complete monorepo example in the `examples/` directory that demonstrates Turborepo's task caching and incremental build mechanisms.\n\n## Project Structure\n\nCreate the following structure:\n\n```\nexamples/cache-demo/\n├── package.json\n├── turbo.json\n├── benchmark.sh\n└── packages/\n    ├── core/\n    │   ├── package.json\n    │   └── src/index.ts\n    ├── utils/\n    │   ├── package.json\n    │   └── src/index.ts\n    └── app/\n        ├── package.json\n        └── src/index.ts\n```\n\n## Requirements\n\n### Root Configuration\n\n- `examples/cache-demo/package.json` - Root package with workspace configuration\n- `examples/cache-demo/turbo.json` - Pipeline configuration\n\n### turbo.json Pipeline Configuration\n\nDefine tasks with proper caching:\n\n- **build**: Configure outputs, inputs, dependsOn\n- **lint**: Configure caching\n- **test**: Configure caching\n\nKey fields to configure:\n- `\"outputs\"`: Specify build output directories\n- `\"inputs\"`: Specify input file patterns\n- `\"dependsOn\"`: Define task dependencies (use `^build` for workspace dependencies)\n\n### Benchmark Script\n\nCreate `benchmark.sh` that:\n- Runs build twice consecutively\n- Measures and compares build times\n- Displays cache hit information\n\n### Expected Behavior\n\n- **First build**: Full compilation\n- **Second build**: Cache hit (should show \"FULL TURBO\")\n- Significant time reduction on second run\n\n## Acceptance Criteria\n\n- `cd examples/cache-demo && bash benchmark.sh` runs successfully\n- Second build shows \"FULL TURBO\" or \"cache hit\" in output\n- Build time significantly reduced on cache hit\n"
+  },
+  "v3-performance-optimization": {
+    "task_id": "v3-performance-optimization",
+    "task_sha256": "0d4207a4b5d7d2ce15bfa093a2f91ba4ab08fb61f8be77072c0a4f656994e936",
+    "repo_commit": "abd9943b66704f650ea1485a17126cd3817d1b1d",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-python",
+    "timeout_sec": 600,
+    "required_paths": [
+      "benchmarks/benchmark_attention.py",
+      "benchmarks/configs/benchmark_config.yaml",
+      "examples/optimization_demo.py"
+    ],
+    "commands": [],
+    "remaining_semantic_checks": "Requires compatible GPU and Flash Attention; independently check speedup/memory thresholds with controlled hardware; no GPU performance claim from CPU.",
+    "original_task": "# Task: Add Flash Attention Performance Benchmark and Optimization Examples\n\n## Background\n   Create performance benchmarks and optimization examples for Flash Attention\n   demonstrating speedup comparisons with standard attention mechanisms.\n\n## Files to Create/Modify\n   - benchmarks/benchmark_attention.py (new)\n   - benchmarks/configs/benchmark_config.yaml (new)\n   - examples/optimization_demo.py (new)\n\n## Requirements\n   \n   Benchmark Script (benchmark_attention.py):\n   - Compare Flash Attention vs standard PyTorch attention\n   - Test multiple sequence lengths: 512, 1024, 2048, 4096\n   - Test multiple head dimensions: 64, 128\n   - Measure forward and backward pass separately\n   - Output speedup ratios (target: 2.49x-7.47x)\n   - Memory usage comparison\n   \n   Configuration (benchmark_config.yaml):\n   - batch_sizes: [1, 4, 8, 16]\n   - seq_lengths: [512, 1024, 2048, 4096]\n   - head_dim: [64, 128]\n   - num_heads: [8, 12, 16]\n   - dtype: [float16, bfloat16]\n   \n   Optimization Demo (optimization_demo.py):\n   - Demonstrate causal masking optimization\n   - Show memory-efficient backward pass\n   - Include dropout optimization example\n   - Performance timing decorators\n\n4. Output Requirements:\n   - JSON results file with speedup metrics\n   - Memory reduction percentages\n   - Latency comparisons (ms)\n\n## Acceptance Criteria\n   - `python benchmarks/benchmark_attention.py` exits with code 0\n   - Benchmark results show Flash Attention speedup > 2x\n   - Memory reduction > 40% for long sequences\n"
+  },
+  "vector-index-tuning": {
+    "task_id": "vector-index-tuning",
+    "task_sha256": "08c316fa8507f4e48bb2799bbc257eda401e2358b7b8781d1a91cac058ac32a1",
+    "repo_commit": "0759009bd7ddf290170c930c70a722badd05aa7d",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-python",
+    "timeout_sec": 600,
+    "required_paths": [
+      "benchs/index_tuning_demo.py",
+      "examples/index_tuning"
+    ],
+    "commands": [
+      [
+        "python3",
+        "benchs/index_tuning_demo.py"
+      ]
+    ],
+    "remaining_semantic_checks": "Check recall@10/100 against brute-force neighbors, IVF/HNSW/PQ parameters, latency/memory and report.",
+    "original_task": "# Task: Create Vector Index Tuning Examples for FAISS\n\n## Background\n\n   Add index tuning examples demonstrating the trade-off between recall\n   and latency for different FAISS index configurations.\n\n## Files to Create/Modify\n\n- benchs/index_tuning_demo.py (new)\n- examples/index_tuning/ (new directory)\n- tools/benchmark_index.py (optional)\n\n## Requirements\n\n   Index Types to Demonstrate:\n\n- Flat (brute force baseline)\n- IVF (inverted file)\n- HNSW (hierarchical navigable small world)\n- PQ (product quantization)\n\n   Benchmark Script:\n\n- Multiple parameter configurations\n- Measure recall@K for different nprobe/efSearch values\n- Measure query latency\n- Output results to CSV/JSON\n\n   Parameters to Vary:\n\n- nlist (for IVF)\n- nprobe (for IVF)\n- M, efConstruction, efSearch (for HNSW)\n\n4. Output Requirements:\n   - recall@10 and recall@100 metrics\n   - Query latency in milliseconds\n   - Memory usage statistics\n\n## Acceptance Criteria\n\n- `python benchs/index_tuning_demo.py` exits with code 0\n- Output contains recall and latency metrics\n- Clear trade-off demonstration\n"
+  },
+  "xlsx": {
+    "task_id": "xlsx",
+    "task_sha256": "7ec1ea104d32569193f11bb15ccfcdf2f81b65392ec44b54269fca318ae2f6fc",
+    "repo_commit": "c55988e4904d4337ce4c35ab8b7dc305bca9de23",
+    "docker_image": "zhangyiiiiii/swe-skills-bench-python",
+    "timeout_sec": 600,
+    "required_paths": [
+      "openpyxl/utils/report_engine.py"
+    ],
+    "commands": [],
+    "remaining_semantic_checks": "Generate independent workbook fixture; inspect sheets, formulas, conditional formatting, chart ranges and axis titles; formula recalculation/rendering may need spreadsheet engine.",
+    "original_task": "# Task: Implement Sales Report Generation Engine for openpyxl\n\n## Background\n\nWe need to add a report generation engine to the openpyxl library that can produce Excel reports with automated summary formulas, conditional formatting, and trend charts.\n\n## Files to Create/Modify\n\n- `openpyxl/utils/report_engine.py` - Report generation engine (new)\n\n## Requirements\n\n### report_engine.py\n\nImplement a `generate_sales_report(data: List[Dict], output_path: str) -> None` function that:\n\n**Sheet1 - Raw Data with Summary:**\n- Write input data (list of dicts with month, product, amount) to cells\n- Insert `SUM` and `AVERAGE` formulas in a summary row at the bottom\n\n**Sheet2 - Conditional Formatting:**\n- Apply conditional formatting to the 'amount' column\n- Red background (`PatternFill` with `fgColor=FF0000`) for month-over-month decline > 10%\n\n**Sheet3 - Trend Chart:**\n- `LineChart` showing monthly sales trend\n- Proper axis labels and title\n\n### Additional Examples (in the same module or separate helper):\n- `BarChart` for category comparison\n- `PieChart` for distribution\n- Combined chart with secondary axis (optional)\n\n## Expected Functionality\n\n- Generated `.xlsx` files are valid (`load_workbook` succeeds)\n- Summary formulas compute correctly\n- Conditional formatting rules apply to correct cells\n- charts render with correct data ranges\n\n## Acceptance Criteria\n\n- `openpyxl/utils/report_engine.py` compiles without syntax errors\n- Generated Excel files are valid and contain all three sheets\n- Formulas, conditional formatting, and charts are properly configured\n"
+  }
+}

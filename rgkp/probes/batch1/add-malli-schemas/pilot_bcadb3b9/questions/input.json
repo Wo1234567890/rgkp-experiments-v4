@@ -1,0 +1,215 @@
+{
+  "task_description": "# Task: Add Malli Schema Validation for Metabase Alert API\n\n## Background\n   Add complete Malli Schema input validation for Metabase's Alert API endpoints\n   to ensure type safety and proper validation of incoming requests.\n\n## Files to Create/Modify\n   - src/metabase/api/alert.clj\n   - test/metabase/api/alert_malli_test.clj\n\n## Requirements\n   \n   Endpoints to Add Schema:\n   - POST /api/alert\n   - PUT /api/alert/:id\n   \n   Schema Fields:\n   - card_id: Positive integer, required\n   - channels: Non-empty array, each item must contain channel_type string\n   - alert_condition: Enum (\"rows\" or \"goal\"), required\n   - alert_first_only: Boolean, optional, default false\n   \n   Implementation:\n   - Use metabase.util.malli.schema existing base types\n   - Proper constraint definitions\n   - Clear error messages\n\n### Expected Functionality\n\n   1) Valid input → 200 OK\n   2) Missing card_id → 400 Bad Request\n   3) channels is empty array → 400 Bad Request\n   4) Invalid alert_condition value → 400 Bad Request\n\n## Acceptance Criteria\n\n   - All validation errors return proper status codes\n   - No schema validation bypasses\n",
+  "knowledge_targets": [
+    {
+      "target_id": "G1_KT1",
+      "knowledge_target": "The `api.macros/defendpoint` form in `metabase.pulse.api.alert` accepts a Malli `[:map ...]` body schema as the third positional binding, using `ms/PositiveInt`, `ms/BooleanValue`, and `AlertConditions` types from the same namespace.",
+      "evidence_ids": [
+        "G1_E3",
+        "G1_E6",
+        "G1_E7",
+        "G1_E8"
+      ],
+      "supporting_evidence": [
+        {
+          "evidence_id": "G1_E3",
+          "file_path": "src/metabase/pulse/api/alert.clj",
+          "start_line": 83,
+          "end_line": 99,
+          "retrieval_score": 82.789,
+          "matched_cues": [
+            "alert_condition",
+            "alert_first_only",
+            "api.macros/defendpoint",
+            "card_id",
+            "channels",
+            "metabase.pulse.api.alert",
+            "metabase.util.malli.schema",
+            "ms/booleanvalue",
+            "ms/positiveint"
+          ],
+          "content": "83: ;;\n84: #_{:clj-kondo/ignore [:metabase/validate-defendpoint-query-params-use-kebab-case\n85:                       :metabase/validate-defendpoint-has-response-schema]}\n86: (api.macros/defendpoint :get \"/\"\n87:   \"Fetch alerts which the current user has created or will receive, or all alerts if the user is an admin.\n88:   The optional `user_id` will return alerts created by the corresponding user, but is ignored for non-admin users.\"\n89:   [_route-params\n90:    {:keys [archived user_id]} :- [:map\n91:                                   [:archived {:default false} [:maybe ms/BooleanValue]]\n92:                                   [:user_id  {:optional true} [:maybe ms/PositiveInt]]]]\n93:   (let [user-id (if api/*is-superuser?*\n94:                   user_id\n95:                   api/*current-user-id*)]\n96:     (->> (notification.api/list-notifications\n97:           {:payload_type   :notification/card\n98:            :legacy-user-id user-id\n99:            :legacy-active  (not archived)})",
+          "line_truncated": false
+        },
+        {
+          "evidence_id": "G1_E6",
+          "file_path": "src/metabase/pulse/models/pulse.clj",
+          "start_line": 186,
+          "end_line": 202,
+          "retrieval_score": 62.168,
+          "matched_cues": [
+            "alert_condition",
+            "alert_first_only",
+            "alertconditions",
+            "card_id",
+            "channels",
+            "metabase.util.malli.schema",
+            "ms/booleanvalue",
+            "ms/positiveint",
+            "update-notification!"
+          ],
+          "content": "186:    ;; if we're trying to create this Pulse inside a Collection, and it is not a dashboard subscription,\n187:    ;; make sure we have write permissions for that collection\n188:    (or (nil? collection-id) (mi/can-write? :model/Collection collection-id))\n189:    ;; prohibit creating dashboard subs if the the user doesn't have at least read access for the dashboard\n190:    (or (nil? dashboard-id) (mi/can-read? :model/Dashboard dashboard-id))))\n191: \n192: ;;; ---------------------------------------------------- Schemas -----------------------------------------------------\n193: \n194: (def AlertConditions\n195:   \"Schema for valid values of `:alert_condition` for Alerts.\"\n196:   [:enum \"rows\" \"goal\"])\n197: \n198: (def CardBase\n199:   \"Schema for the map we use to internally represent the base elements of a Card used for Notifications. id is not\n200:   required since the card may be a placeholder.\"\n201:   (mu/with-api-error-message\n202:    [:map",
+          "line_truncated": false
+        },
+        {
+          "evidence_id": "G1_E7",
+          "file_path": "src/metabase/notification/api/notification.clj",
+          "start_line": 128,
+          "end_line": 144,
+          "retrieval_score": 54.609,
+          "matched_cues": [
+            "api.macros/defendpoint",
+            "card_id",
+            "create-notification!",
+            "metabase.notification.api.notification",
+            "metabase.util.malli.schema",
+            "ms/booleanvalue",
+            "ms/positiveint",
+            "update-notification!"
+          ],
+          "content": "128:   - `creator_or_recipient_id`: if provided returns only notification that has user_id as creator or recipient\n129:   - `card_id`: if provided returns only notification that has card_id as payload\"\n130:   [_route-params\n131:    {:keys [creator_id creator_or_recipient_id recipient_id card_id include_inactive payload_type]} :-\n132:    [:map\n133:     [:creator_id              {:optional true} ms/PositiveInt]\n134:     [:recipient_id            {:optional true} ms/PositiveInt]\n135:     [:creator_or_recipient_id {:optional true} ms/PositiveInt]\n136:     [:card_id                 {:optional true} ms/PositiveInt]\n137:     [:include_inactive        {:optional true} ms/BooleanValue]\n138:     [:payload_type            {:optional true} [:maybe (into [:enum] models.notification/notification-types)]]]]\n139:   (list-notifications {:creator_id              creator_id\n140:                        :recipient_id            recipient_id\n141:                        :creator_or_recipient_id creator_or_recipient_id\n142:                        :card_id                 card_id\n143:                        :include_inactive        include_inactive\n144:                        :payload_type            payload_type}))",
+          "line_truncated": false
+        },
+        {
+          "evidence_id": "G1_E8",
+          "file_path": "src/metabase/notification/api/notification.clj",
+          "start_line": 233,
+          "end_line": 249,
+          "retrieval_score": 54.609,
+          "matched_cues": [
+            "api.macros/defendpoint",
+            "card_id",
+            "create-notification!",
+            "metabase.notification.api.notification",
+            "metabase.util.malli.schema",
+            "ms/booleanvalue",
+            "ms/positiveint",
+            "update-notification!"
+          ],
+          "content": "233:   \"Update a notification, can also update its subscriptions, handlers.\n234:   Return the updated notification.\"\n235:   [{:keys [id]} :- [:map [:id ms/PositiveInt]]\n236:    _query\n237:    body :- ::NotificationApiInput]\n238:   (check-no-resource-templates! (:handlers body))\n239:   (let [existing-notification (get-notification id)]\n240:     (api/update-check existing-notification body)\n241:     (models.notification/update-notification! existing-notification body)\n242:     (when (card-notification? existing-notification)\n243:       (notify-notification-updates! body existing-notification))\n244:     (u/prog1 (get-notification id)\n245:       (events/publish-event! :event/notification-update {:object          <>\n246:                                                          :previous-object existing-notification\n247:                                                          :user-id         api/*current-user-id*}))))\n248: \n249: ;; TODO (Cam 2025-11-25) please add a response schema to this API endpoint, it makes it easier for our customers to",
+          "line_truncated": false
+        }
+      ]
+    },
+    {
+      "target_id": "G1_KT2",
+      "knowledge_target": "The `AlertConditions` schema defined in `metabase.pulse.models.pulse` is `[:enum \"rows\" \"goal\"]` and must be used for `alert_condition` validation in the new endpoints.",
+      "evidence_ids": [
+        "G1_E6",
+        "G1_E4"
+      ],
+      "supporting_evidence": [
+        {
+          "evidence_id": "G1_E6",
+          "file_path": "src/metabase/pulse/models/pulse.clj",
+          "start_line": 186,
+          "end_line": 202,
+          "retrieval_score": 62.168,
+          "matched_cues": [
+            "alert_condition",
+            "alert_first_only",
+            "alertconditions",
+            "card_id",
+            "channels",
+            "metabase.util.malli.schema",
+            "ms/booleanvalue",
+            "ms/positiveint",
+            "update-notification!"
+          ],
+          "content": "186:    ;; if we're trying to create this Pulse inside a Collection, and it is not a dashboard subscription,\n187:    ;; make sure we have write permissions for that collection\n188:    (or (nil? collection-id) (mi/can-write? :model/Collection collection-id))\n189:    ;; prohibit creating dashboard subs if the the user doesn't have at least read access for the dashboard\n190:    (or (nil? dashboard-id) (mi/can-read? :model/Dashboard dashboard-id))))\n191: \n192: ;;; ---------------------------------------------------- Schemas -----------------------------------------------------\n193: \n194: (def AlertConditions\n195:   \"Schema for valid values of `:alert_condition` for Alerts.\"\n196:   [:enum \"rows\" \"goal\"])\n197: \n198: (def CardBase\n199:   \"Schema for the map we use to internally represent the base elements of a Card used for Notifications. id is not\n200:   required since the card may be a placeholder.\"\n201:   (mu/with-api-error-message\n202:    [:map",
+          "line_truncated": false
+        },
+        {
+          "evidence_id": "G1_E4",
+          "file_path": "src/metabase/pulse/models/pulse.clj",
+          "start_line": 576,
+          "end_line": 592,
+          "retrieval_score": 62.168,
+          "matched_cues": [
+            "alert_condition",
+            "alert_first_only",
+            "alertconditions",
+            "card_id",
+            "channels",
+            "metabase.util.malli.schema",
+            "ms/booleanvalue",
+            "ms/positiveint",
+            "update-notification!"
+          ],
+          "content": "576:   (when (card-refs-have-changed? notification-or-id new-card-refs)\n577:     (update-notification-cards! notification-or-id new-card-refs)))\n578: \n579: (mu/defn update-notification!\n580:   \"Update the supplied keys in a `notification`.\"\n581:   [notification :- [:map\n582:                     [:id                    ms/PositiveInt]\n583:                     [:name                {:optional true} ms/NonBlankString]\n584:                     [:alert_condition     {:optional true} AlertConditions]\n585:                     [:alert_above_goal    {:optional true} boolean?]\n586:                     [:alert_first_only    {:optional true} boolean?]\n587:                     [:skip_if_empty       {:optional true} boolean?]\n588:                     [:collection_id       {:optional true} [:maybe ms/PositiveInt]]\n589:                     [:collection_position {:optional true} [:maybe ms/PositiveInt]]\n590:                     [:cards               {:optional true} [:sequential CoercibleToCardRef]]\n591:                     [:channels            {:optional true} [:sequential :map]]\n592:                     [:archived            {:optional true} boolean?]",
+          "line_truncated": false
+        }
+      ]
+    },
+    {
+      "target_id": "G1_KT3",
+      "knowledge_target": "The PUT endpoint must extract `:id` from route params validated as `ms/PositiveInt`, then delegate to `update-notification!`; the POST endpoint delegates to `create-notification!` with the validated body map.",
+      "evidence_ids": [
+        "G1_E8",
+        "G1_E4",
+        "G1_E2"
+      ],
+      "supporting_evidence": [
+        {
+          "evidence_id": "G1_E8",
+          "file_path": "src/metabase/notification/api/notification.clj",
+          "start_line": 233,
+          "end_line": 249,
+          "retrieval_score": 54.609,
+          "matched_cues": [
+            "api.macros/defendpoint",
+            "card_id",
+            "create-notification!",
+            "metabase.notification.api.notification",
+            "metabase.util.malli.schema",
+            "ms/booleanvalue",
+            "ms/positiveint",
+            "update-notification!"
+          ],
+          "content": "233:   \"Update a notification, can also update its subscriptions, handlers.\n234:   Return the updated notification.\"\n235:   [{:keys [id]} :- [:map [:id ms/PositiveInt]]\n236:    _query\n237:    body :- ::NotificationApiInput]\n238:   (check-no-resource-templates! (:handlers body))\n239:   (let [existing-notification (get-notification id)]\n240:     (api/update-check existing-notification body)\n241:     (models.notification/update-notification! existing-notification body)\n242:     (when (card-notification? existing-notification)\n243:       (notify-notification-updates! body existing-notification))\n244:     (u/prog1 (get-notification id)\n245:       (events/publish-event! :event/notification-update {:object          <>\n246:                                                          :previous-object existing-notification\n247:                                                          :user-id         api/*current-user-id*}))))\n248: \n249: ;; TODO (Cam 2025-11-25) please add a response schema to this API endpoint, it makes it easier for our customers to",
+          "line_truncated": false
+        },
+        {
+          "evidence_id": "G1_E4",
+          "file_path": "src/metabase/pulse/models/pulse.clj",
+          "start_line": 576,
+          "end_line": 592,
+          "retrieval_score": 62.168,
+          "matched_cues": [
+            "alert_condition",
+            "alert_first_only",
+            "alertconditions",
+            "card_id",
+            "channels",
+            "metabase.util.malli.schema",
+            "ms/booleanvalue",
+            "ms/positiveint",
+            "update-notification!"
+          ],
+          "content": "576:   (when (card-refs-have-changed? notification-or-id new-card-refs)\n577:     (update-notification-cards! notification-or-id new-card-refs)))\n578: \n579: (mu/defn update-notification!\n580:   \"Update the supplied keys in a `notification`.\"\n581:   [notification :- [:map\n582:                     [:id                    ms/PositiveInt]\n583:                     [:name                {:optional true} ms/NonBlankString]\n584:                     [:alert_condition     {:optional true} AlertConditions]\n585:                     [:alert_above_goal    {:optional true} boolean?]\n586:                     [:alert_first_only    {:optional true} boolean?]\n587:                     [:skip_if_empty       {:optional true} boolean?]\n588:                     [:collection_id       {:optional true} [:maybe ms/PositiveInt]]\n589:                     [:collection_position {:optional true} [:maybe ms/PositiveInt]]\n590:                     [:cards               {:optional true} [:sequential CoercibleToCardRef]]\n591:                     [:channels            {:optional true} [:sequential :map]]\n592:                     [:archived            {:optional true} boolean?]",
+          "line_truncated": false
+        },
+        {
+          "evidence_id": "G1_E2",
+          "file_path": "src/metabase/pulse/api/alert.clj",
+          "start_line": 24,
+          "end_line": 40,
+          "retrieval_score": 82.789,
+          "matched_cues": [
+            "alert_condition",
+            "alert_first_only",
+            "api.macros/defendpoint",
+            "card_id",
+            "channels",
+            "metabase.pulse.api.alert",
+            "metabase.util.malli.schema",
+            "ms/booleanvalue",
+            "ms/positiveint"
+          ],
+          "content": "24:   (let [subscription      (-> notification :subscriptions first)\n25:         notification-card (-> notification :payload)\n26:         card              (->> notification :payload :card_id (t2/select-one :model/Card))]\n27:     (merge\n28:      (select-keys notification [:id :creator_id :creator :created_at :updated_at])\n29:      {:name                nil\n30:       :alert_condition     (if (-> notification-card :send_condition (= :has_result)) \"rows\" \"goal\")\n31:       :alert_above_goal    (if (-> notification-card :send_condition (= :goal_above)) true nil)\n32:       :alert_first_only    (-> notification :payload :send_once)\n33:       :archived            (not (:active notification))\n34:       :collection_position nil\n35:       :collection_id       nil\n36:       :skip_if_empty       true\n37:       :parameters          []\n38:       :dashboard_id        nil\n39:       :card                (merge\n40:                             (select-keys card [:name :description :collection_id :display])",
+          "line_truncated": false
+        }
+      ]
+    }
+  ]
+}

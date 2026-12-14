@@ -1,0 +1,34 @@
+```json
+{
+  "diagnostic_questions": [
+    {
+      "target_id": "G1_KT1",
+      "status": "insufficient_evidence",
+      "reason": "The evidence does not show a `defendpoint` form in `metabase.pulse.api.alert` that accepts a `[:map ...]` body schema as the third positional binding using `ms/PositiveInt`, `ms/BooleanValue`, and `AlertConditions` for POST/PUT alert endpoints. The evidence shows these types used in other namespaces (notification.api.notification, pulse.models.pulse) and shows only a GET endpoint in pulse.api.alert. The specific compound claim about the third positional binding in pulse.api.alert's POST/PUT endpoints is not substantiated by the supplied evidence."
+    },
+    {
+      "target_id": "G1_KT2",
+      "status": "ready",
+      "question": "In the Metabase codebase, what is the Malli schema definition for `AlertConditions` as defined in `metabase.pulse.models.pulse`, which is used to validate the `alert_condition` field?",
+      "options": {
+        "A": "`[:enum \"rows\" \"goal\"]`",
+        "B": "`[:or :string :keyword]`",
+        "C": "`[:enum \"rows\" \"goal\" \"progress\"]`",
+        "D": "`ms/NonBlankString`"
+      },
+      "correct_answer": "A",
+      "reference_explanation": "The evidence in `src/metabase/pulse/models/pulse.clj` lines 194–196 shows: `(def AlertConditions \"Schema for valid values of `:alert_condition` for Alerts.\" [:enum \"rows\" \"goal\"])`. The schema is exactly `[:enum \"rows\" \"goal\"]`, permitting only those two string values.",
+      "evidence_ids": ["G1_E6"],
+      "alternate_questions": [
+        "When validating the `alert_condition` field for an alert in the Metabase notification system, which Malli schema correctly captures all and only the permitted values according to the existing model definitions?",
+        "A developer needs to validate `alert_condition` in a new alert endpoint using the shared schema from the pulse models namespace. Which schema definition matches what is already established in that namespace?"
+      ]
+    },
+    {
+      "target_id": "G1_KT3",
+      "status": "insufficient_evidence",
+      "reason": "The evidence shows the pattern used in `metabase.notification.api.notification` for extracting `:id` from route params validated as `ms/PositiveInt` and delegating to `update-notification!`, but does not contain evidence of the POST alert endpoint delegating to `create-notification!` with a validated body map in the alert-specific API file. The claim about the POST endpoint's specific delegation is not directly supported for `src/metabase/api/alert.clj` or `src/metabase/pulse/api/alert.clj`."
+    }
+  ]
+}
+```

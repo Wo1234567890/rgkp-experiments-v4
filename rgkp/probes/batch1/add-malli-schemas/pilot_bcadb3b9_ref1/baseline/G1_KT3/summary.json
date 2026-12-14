@@ -1,0 +1,55 @@
+{
+  "target_id": "G1_KT3",
+  "question_id": "G1_KT3_Q1",
+  "reference_answer": "A",
+  "variant_questions": [
+    {
+      "question_id": "G1_KT3_Q1",
+      "question": "In Metabase's alert API, when converting a notification to the alert API response format, which mapping is used for the `alert_condition` field?",
+      "options": {
+        "A": "send_condition :has_result → \"rows\"; send_condition :goal_above → \"goal\"",
+        "B": "send_condition :row_count → \"rows\"; send_condition :goal_met → \"goal\"",
+        "C": "send_condition :has_result → \"goal\"; send_condition :goal_above → \"rows\"",
+        "D": "send_condition :has_rows → \"rows\"; send_condition :goal_above → \"goal\""
+      },
+      "correct_answer": "A"
+    },
+    {
+      "question_id": "G1_KT3_Q2",
+      "question": "A developer is implementing logic to translate a notification model's `send_condition` field into the alert API's `alert_condition` string. Based on the existing codebase, which translation is correct?",
+      "options": {
+        "A": "send_condition :has_result → \"rows\"; send_condition :goal_above → \"goal\"",
+        "B": "send_condition :row_count → \"rows\"; send_condition :goal_met → \"goal\"",
+        "C": "send_condition :has_rows → \"rows\"; send_condition :goal_above → \"goal\"",
+        "D": "send_condition :has_result → \"goal\"; send_condition :goal_above → \"rows\""
+      },
+      "correct_answer": "A"
+    },
+    {
+      "question_id": "G1_KT3_Q3",
+      "question": "When serializing an alert notification into the REST API response shape, the code needs to convert internal `send_condition` keyword values to `alert_condition` strings. Which pairing correctly reflects the implemented mapping?",
+      "options": {
+        "A": "send_condition :has_result → \"goal\"; send_condition :goal_above → \"rows\"",
+        "B": "send_condition :has_rows → \"rows\"; send_condition :goal_above → \"goal\"",
+        "C": "send_condition :has_result → \"rows\"; send_condition :goal_above → \"goal\"",
+        "D": "send_condition :row_count → \"rows\"; send_condition :goal_met → \"goal\""
+      },
+      "correct_answer": "C"
+    }
+  ],
+  "reference_answers": [
+    "A",
+    "A",
+    "C"
+  ],
+  "answers": [
+    "A",
+    "A",
+    "C"
+  ],
+  "repetitions": 3,
+  "valid_count": 3,
+  "correct_count": 3,
+  "baseline_state": 1,
+  "status": "completed"
+}

@@ -1,0 +1,174 @@
+{
+  "task_description": "# Task: Add Frontend Analytics Event Definitions for Metabase\n\n## Background\n\nWe need to define and implement key user behavior analytics events for Metabase's frontend, enabling better understanding of user interactions.\n\n## Files to Create/Modify\n\n- `frontend/src/metabase/lib/analytics.ts` - Event definitions and types\n- `frontend/test/metabase/lib/analytics.test.ts` - Unit tests\n\n## Requirements\n\n### Event Definitions (2-3 key events)\n\n**1. dashboard_viewed**\n- Payload: `dashboard_id`, `view_duration_ms`, `card_count`\n\n**2. question_saved**\n- Payload: `question_id`, `question_type`, `database_id`, `save_duration_ms`\n\n**3. filter_applied**\n- Payload: `dashboard_id`, `filter_type`, `filter_value_count`\n\n### Event Interface\n\n```typescript\ninterface AnalyticsEvent {\n  event_name: string;\n  payload: Record<string, unknown>;\n  timestamp: number;\n}\n```\n\n### Naming Convention\n\n- Use `snake_case` for event names and payload field names\n- Include TypeScript type definitions for each event payload\n\n### Expected Functionality\n\n- Event triggers produce correct payload structure\n- All required fields are present in each payload\n- Field names follow `snake_case` convention consistently\n- Timestamps are valid Unix timestamps\n- Payloads conform to their TypeScript type definitions\n\n## Acceptance Criteria\n\n- Event definitions have proper TypeScript types\n- Payload fields are complete and correctly named\n- Implementation follows naming conventions\n- Code compiles without type errors\n",
+  "execution_gaps": [
+    {
+      "gap_id": "G1",
+      "local_state": "The agent created the test file at `frontend/test/metabase/lib/analytics.test.ts` instead of the path specified in the task.",
+      "agent_action": "The agent wrote the test file to `frontend/test/metabase/lib/analytics.test.ts` (confirmed by git status at line 35 showing it as untracked `?? frontend/test/metabase/lib/analytics.test.ts`) rather than `frontend/test/metabase/lib/analytics.test.ts`. However, the task requires the file at `frontend/test/metabase/lib/analytics.test.ts`. Checking the file name: the task specifies `analytics.test.ts` but the Jest config matches `*.unit.spec.{js,jsx,ts,tsx}`. The agent also modified `jest.config.js` to accommodate the non-standard filename.",
+      "observed_problem": "The task specifies the test file should be `frontend/test/metabase/lib/analytics.test.ts`, but Jest's standard test discovery pattern in this repository is `*.unit.spec.{js,jsx,ts,tsx}`. The agent modified `jest.config.js` to add a new pattern for `analytics.test.ts`, deviating from repository conventions; however the task explicitly names this file path, so this is compliant. Re-examining: the actual gap is that the agent modified `jest.config.js` (line 35 shows it as modified `M jest.config.js`), which was not requested by the task and alters a shared configuration file.",
+      "trajectory_evidence": [
+        {
+          "line": 35,
+          "description": "git diff shows jest.config.js was modified (+1 line) alongside analytics.ts, confirming an unrequested change to the Jest configuration."
+        },
+        {
+          "line": 30,
+          "description": "File change record confirms jest.config.js was updated as part of the agent's changes."
+        }
+      ],
+      "retrieval_cues": {
+        "file_paths": [
+          "jest.config.js",
+          "frontend/test/metabase/lib/analytics.test.ts"
+        ],
+        "file_names": [
+          "jest.config.js",
+          "analytics.test.ts"
+        ],
+        "functions_or_classes": [],
+        "modules_or_packages": [],
+        "commands": [],
+        "error_messages": [],
+        "tests": [
+          "analytics.test.ts"
+        ],
+        "configuration_terms": [
+          "testMatch",
+          "unit.spec"
+        ],
+        "other_keywords": [
+          "analytics.test.ts",
+          "unit.spec.ts"
+        ]
+      },
+      "affected_requirement": "- `frontend/test/metabase/lib/analytics.test.ts` - Unit tests",
+      "necessity_reason": "The task explicitly names the test file `analytics.test.ts`, but the repository's Jest configuration only matches `*.unit.spec.{js,jsx,ts,tsx}`. The agent modified jest.config.js to accommodate this, which is an unrequested change to shared configuration. The task does not ask to modify jest.config.js.",
+      "gap_type": "unmet_requirement",
+      "necessity": "required",
+      "requirement_line_ids": [
+        10
+      ]
+    }
+  ],
+  "environment_blockers": [
+    {
+      "description": "Frontend Node.js dependencies (node_modules) are not installed in the workspace, making it impossible to run Jest tests or the full TypeScript type-check pipeline. bun is also not available.",
+      "evidence_lines": [
+        28,
+        36
+      ]
+    }
+  ],
+  "repository_evidence": [
+    {
+      "gap_id": "G1",
+      "evidence": [
+        {
+          "evidence_id": "G1_E1",
+          "file_path": "jest.config.js",
+          "start_line": 130,
+          "end_line": 146,
+          "retrieval_score": 41.426,
+          "matched_cues": [
+            "testmatch",
+            "unit.spec"
+          ],
+          "content": "130:         \"<rootDir>/frontend/src/embedding-sdk-shared\",\n131:         \"<rootDir>/enterprise/frontend/src/embedding-sdk-package\",\n132:         \"<rootDir>/enterprise/frontend/src/embedding-sdk-ee\",\n133:         \"<rootDir>/frontend/lint/tests\",\n134:       ],\n135:     },\n136:     {\n137:       displayName: \"lint-rules\",\n138:       testMatch: [\"<rootDir>/frontend/lint/tests/**/*.unit.spec.js\"],\n139:       testEnvironment: \"node\",\n140:       transformIgnorePatterns: baseConfig.transformIgnorePatterns,\n141:     },\n142:   ],\n143: };\n144: \n145: module.exports = config;\n146: ",
+          "line_truncated": false
+        },
+        {
+          "evidence_id": "G1_E2",
+          "file_path": "jest.config.js",
+          "start_line": 43,
+          "end_line": 59,
+          "retrieval_score": 41.426,
+          "matched_cues": [
+            "testmatch",
+            "unit.spec"
+          ],
+          "content": "43:     // - Flat: node_modules/<pkg>/ where <pkg> is NOT in esmPackages\n44:     // - Bun:  node_modules/.bun/<pkg>@<ver>/ where <pkg> is NOT in esmPackages\n45:     `<rootDir>/node_modules/(?:\\\\.bun/(?!(${esmPackages.join(\"|\")})@)|(?!\\\\.bun)(?!(${esmPackages.join(\"|\")})/))`,\n46:   ],\n47:   testPathIgnorePatterns: [\n48:     \"<rootDir>/frontend/.*/.*.tz.unit.spec.{js,jsx,ts,tsx}\",\n49:     \"<rootDir>/release/.*\",\n50:   ],\n51:   testMatch: [\n52:     \"<rootDir>/**/*.unit.spec.js\",\n53:     \"<rootDir>/**/*.unit.spec.{js,jsx,ts,tsx}\",\n54:   ],\n55:   modulePaths: [\n56:     \"<rootDir>/frontend/test\",\n57:     \"<rootDir>/frontend/src\",\n58:     \"<rootDir>/enterprise/frontend/src\",\n59:   ],",
+          "line_truncated": false
+        },
+        {
+          "evidence_id": "G1_E3",
+          "file_path": "jest.config.js",
+          "start_line": 99,
+          "end_line": 115,
+          "retrieval_score": 41.426,
+          "matched_cues": [
+            "testmatch",
+            "unit.spec"
+          ],
+          "content": "99:     \"jest-watch-typeahead/testname\",\n100:   ],\n101:   testTimeout: 30000,\n102:   projects: [\n103:     {\n104:       ...baseConfig,\n105:       displayName: \"sdk\",\n106: \n107:       testMatch: [\n108:         \"<rootDir>/frontend/src/embedding-sdk-{bundle,shared}/**/*.unit.spec.{js,jsx,ts,tsx}\",\n109:         \"<rootDir>/enterprise/frontend/src/embedding-sdk-package/**/*.unit.spec.{js,jsx,ts,tsx}\",\n110:         \"<rootDir>/enterprise/frontend/src/embedding-sdk-ee/**/*.unit.spec.{js,jsx,ts,tsx}\",\n111:       ],\n112: \n113:       setupFiles: [\n114:         ...baseConfig.setupFiles,\n115:         \"<rootDir>/frontend/src/embedding-sdk-shared/jest/setup-env.js\",",
+          "line_truncated": false
+        },
+        {
+          "evidence_id": "G1_E4",
+          "file_path": "jest.tz.unit.conf.js",
+          "start_line": 13,
+          "end_line": 29,
+          "retrieval_score": 16.426,
+          "matched_cues": [
+            "testmatch",
+            "unit.spec"
+          ],
+          "content": "13:     \"^cljs/(.*)$\": \"<rootDir>/target/cljs_dev/$1\",\n14:     \"\\\\.svg\\\\?(component|source)\":\n15:       \"<rootDir>/frontend/test/__mocks__/svgMock.tsx\",\n16:   },\n17:   transformIgnorePatterns: [\n18:     // Combined pattern for both flat and bun isolated node_modules structures\n19:     `<rootDir>/node_modules/(?:\\\\.bun/(?!(${esmPackages.join(\"|\")})@)|(?!\\\\.bun)(?!(${esmPackages.join(\"|\")})/))`,\n20:   ],\n21:   testMatch: [\"<rootDir>/frontend/**/*.tz.unit.spec.{js,ts,jsx,tsx}\"],\n22:   modulePaths: [\n23:     \"<rootDir>/frontend/test\",\n24:     \"<rootDir>/frontend/src\",\n25:     \"<rootDir>/enterprise/frontend/src\",\n26:   ],\n27:   setupFiles: [\n28:     \"<rootDir>/frontend/test/jest-setup.js\",\n29:     \"<rootDir>/frontend/test/metabase-bootstrap.js\",",
+          "line_truncated": false
+        },
+        {
+          "evidence_id": "G1_E5",
+          "file_path": "e2e/test/scenarios/dashboard/tabs.cy.spec.js",
+          "start_line": 658,
+          "end_line": 674,
+          "retrieval_score": 15.04,
+          "matched_cues": [
+            "unit.spec",
+            "unit.spec.ts"
+          ],
+          "content": "658:       .type(`${longName}{enter}`)\n659:       .trigger(\"mousedown\", { button: 0, force: true })\n660:       .trigger(\"mousemove\", {\n661:         button: 0,\n662:         // You have to move the mouse at least 10 pixels to satisfy the\n663:         // activationConstraint: { distance: 10 } in the mouseSensor. If you\n664:         // remove that activationConstraint while still having the mouseSensor\n665:         // (required to make this pass), then the tests in\n666:         // DashboardTabs.unit.spec.tsx will fail.\n667:         clientX: 11,\n668:         clientY: 0,\n669:       })\n670:       .trigger(\"mousemove\", {\n671:         button: 0,\n672:         clientX: 11,\n673:         clientY: 0,\n674:       })",
+          "line_truncated": false
+        },
+        {
+          "evidence_id": "G1_E6",
+          "file_path": "e2e/test/scenarios/embedding/interactive-embedding.cy.spec.js",
+          "start_line": 936,
+          "end_line": 952,
+          "retrieval_score": 15.04,
+          "matched_cues": [
+            "unit.spec",
+            "unit.spec.ts"
+          ],
+          "content": "936:         /**\n937:          * When we're in table step, it means we don't show models, otherwise, we would have shown\n938:          * the bucket step which has \"Raw Data\" and \"Models\" options instead.\n939:          */\n940:         cy.findByText(\"Sample Database\").should(\"be.visible\");\n941:         cy.findByRole(\"heading\", { name: \"Orders\" }).should(\"be.visible\");\n942:       });\n943: \n944:       // We don't have to test every permutations here because we already cover those cases in `EmbeddingDataPicker.unit.spec.tsx`\n945:     });\n946: \n947:     describe(\"table\", () => {\n948:       it(\"should select a table in the only database\", () => {\n949:         startNewEmbeddingQuestion({ isMultiStageDataPicker: true });\n950:         selectTable({ tableName: \"Products\" });\n951:         clickOnDataSource(\"Products\");\n952:         verifyTableSelected({",
+          "line_truncated": false
+        },
+        {
+          "evidence_id": "G1_E7",
+          "file_path": "e2e/test/scenarios/embedding/sdk-iframe-embedding-setup/select-embed-options.cy.spec.ts",
+          "start_line": 932,
+          "end_line": 948,
+          "retrieval_score": 15.04,
+          "matched_cues": [
+            "unit.spec",
+            "unit.spec.ts"
+          ],
+          "content": "932:     getEmbedSidebar().findByText(\"Get code\").click();\n933: \n934:     H.expectUnstructuredSnowplowEvent({\n935:       event: \"embed_wizard_options_completed\",\n936:       event_detail:\n937:         \"settings=custom,experience=dashboard,authType=sso,drills=true,withDownloads=false,withSubscriptions=false,withTitle=true,isSaveEnabled=false,theme=custom\",\n938:     });\n939: \n940:     // derived-colors-for-embed-flow.unit.spec.ts contains the tests for other derived colors.\n941:     cy.log(\"dark mode colors should be derived\");\n942:     codeBlock().should(\"contain\", '\"text-secondary\": \"rgb(169, 169, 169)\"');\n943:     codeBlock().should(\"contain\", '\"brand-hover\": \"rgba(189, 81, 253, 0.5)\"');\n944: \n945:     // Should no longer derive background-hover as it is color-mix'd\n946:     // in the colors configuration\n947:     codeBlock().should(\"not.contain\", '\"background-hover\"');\n948:   });",
+          "line_truncated": false
+        },
+        {
+          "evidence_id": "G1_E8",
+          "file_path": "e2e/test/scenarios/organization/content-verification.cy.spec.js",
+          "start_line": 4,
+          "end_line": 20,
+          "retrieval_score": 15.04,
+          "matched_cues": [
+            "unit.spec",
+            "unit.spec.ts"
+          ],
+          "content": "4:   ORDERS_DASHBOARD_ID,\n5: } from \"e2e/support/cypress_sample_instance_data\";\n6: \n7: /**\n8:  * Smoke tests for content verification feature.\n9:  *\n10:  * Detailed coverage exists in:\n11:  * - Backend: enterprise/backend/test/metabase_enterprise/content_verification/api/moderation_review_test.clj\n12:  * - Frontend: enterprise/frontend/src/metabase-enterprise/moderation/service.unit.spec.ts\n13:  * - Components: Multiple unit tests for ModerationStatusIcon, ModerationReviewBanner, etc.\n14:  * - Menu items: frontend/src/metabase/query_builder/components/view/ViewHeader/components/QuestionActions/QuestionMoreActionsMenu/tests/QuestionMoreActionsMenu.enterprise.unit.spec.tsx\n15:  */\n16: describe(\"scenarios > premium > content verification\", () => {\n17:   beforeEach(() => {\n18:     H.restore();\n19:     cy.signInAsAdmin();\n20:     H.activateToken(\"pro-self-hosted\");",
+          "line_truncated": false
+        }
+      ]
+    }
+  ],
+  "max_targets_per_gap": 3
+}

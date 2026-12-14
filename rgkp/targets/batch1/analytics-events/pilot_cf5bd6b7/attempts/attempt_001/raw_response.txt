@@ -1,0 +1,70 @@
+```json
+{
+  "gap_results": [
+    {
+      "gap_id": "G1",
+      "assessment": "grounded",
+      "assessment_reason": "The repository's jest.config.js explicitly defines testMatch patterns restricted to '*.unit.spec.{js,jsx,ts,tsx}', demonstrating that the standard test file naming convention does not include '*.test.ts'. The agent modified jest.config.js to accommodate the task-specified filename, which is an unrequested change to shared configuration. The repository evidence directly supports a knowledge target about the required naming convention.",
+      "evidence_classification": [
+        {
+          "evidence_id": "G1_E1",
+          "type": "descriptive",
+          "reason": "Shows the lint-rules project testMatch pattern using '*.unit.spec.js', consistent with the repository-wide convention."
+        },
+        {
+          "evidence_id": "G1_E2",
+          "type": "prescriptive",
+          "reason": "Explicitly defines the base testMatch patterns as '*.unit.spec.js' and '*.unit.spec.{js,jsx,ts,tsx}', establishing the repository-wide test file naming rule that the agent violated."
+        },
+        {
+          "evidence_id": "G1_E3",
+          "type": "descriptive",
+          "reason": "Shows the SDK project testMatch pattern also using '*.unit.spec.{js,jsx,ts,tsx}', reinforcing the convention."
+        },
+        {
+          "evidence_id": "G1_E4",
+          "type": "descriptive",
+          "reason": "Shows the timezone test config uses '*.tz.unit.spec.{js,ts,jsx,tsx}', a variant of the same unit.spec convention."
+        },
+        {
+          "evidence_id": "G1_E5",
+          "type": "descriptive",
+          "reason": "References a file named 'DashboardTabs.unit.spec.tsx', confirming that existing test files follow the '*.unit.spec.*' naming convention."
+        },
+        {
+          "evidence_id": "G1_E6",
+          "type": "descriptive",
+          "reason": "References 'EmbeddingDataPicker.unit.spec.tsx', another example of the '*.unit.spec.*' naming convention in practice."
+        },
+        {
+          "evidence_id": "G1_E7",
+          "type": "descriptive",
+          "reason": "References 'derived-colors-for-embed-flow.unit.spec.ts', confirming the '*.unit.spec.ts' naming pattern for TypeScript test files."
+        },
+        {
+          "evidence_id": "G1_E8",
+          "type": "descriptive",
+          "reason": "References 'service.unit.spec.ts' and other '*.unit.spec.*' files, further confirming the repository-wide naming convention."
+        }
+      ],
+      "knowledge_targets": [
+        {
+          "knowledge_target": "Jest test files in this repository must follow the `*.unit.spec.{js,jsx,ts,tsx}` naming pattern to be discovered without modifying jest.config.js.",
+          "target_descriptor": "The required test file naming convention for Jest test discovery in this repository.",
+          "subject": "jest_test_filename",
+          "decision_scope": "What filename suffix pattern must a new test file use to be picked up by the existing Jest configuration",
+          "task_requirement": "frontend/test/metabase/lib/analytics.test.ts - Unit tests",
+          "evidence_quotes": [
+            {
+              "evidence_id": "G1_E2",
+              "quote": "testMatch: [\n    \"<rootDir>/**/*.unit.spec.js\",\n    \"<rootDir>/**/*.unit.spec.{js,jsx,ts,tsx}\",\n  ],"
+            }
+          ],
+          "evidence_ids": ["G1_E2"],
+          "rationale": "The base Jest configuration's testMatch at lines 51-54 of jest.config.js prescribes exactly which file naming patterns are discovered. A file named 'analytics.test.ts' does not match these patterns, explaining why the agent had to modify jest.config.js — a deviation that could be avoided by using the standard naming convention."
+        }
+      ]
+    }
+  ]
+}
+```

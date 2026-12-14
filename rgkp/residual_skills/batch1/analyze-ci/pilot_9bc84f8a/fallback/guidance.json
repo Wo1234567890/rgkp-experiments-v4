@@ -1,0 +1,17 @@
+{
+  "guidance": [
+    {
+      "source_id": "F1",
+      "subject": "Acceptance verification",
+      "decision_scope": "final verification of CLI command and output",
+      "requirement_line_ids": [
+        37,
+        38,
+        39
+      ],
+      "content": "Run `python scripts/analyze_ci_failures.py --input sample_pytest_output.log --output report.json` and confirm exit code 0. Then verify report.json contains all three keys: `failed_tests`, `error_type`, and `stack_summary`.",
+      "evidence_ids": [],
+      "task_requirement": "   - `python scripts/analyze_ci_failures.py --input sample_pytest_output.log --output report.json` succeeds\n   - Output JSON contains failed_tests, error_type, stack_summary fields\n   - Script exits with code 0"
+    }
+  ]
+}

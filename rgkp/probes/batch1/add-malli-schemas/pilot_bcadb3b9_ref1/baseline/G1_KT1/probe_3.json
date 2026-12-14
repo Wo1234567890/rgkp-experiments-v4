@@ -1,0 +1,75 @@
+{
+  "input": {
+    "question": "You are reviewing a pull request that adds Malli schema validation to an `api.macros/defendpoint` handler. The schema for the body parameter `{:keys [card_id channels]}` needs to be declared. Which approach matches the pattern used in the existing codebase?",
+    "options": {
+      "A": "As a :- annotation directly on the binding vector entry for the parameter map",
+      "B": "As a pre-condition `:pre` assertion inside the function body after the bindings",
+      "C": "As a metadata map on the `defendpoint` macro call itself using ^:schema",
+      "D": "As a separate top-level `def` referenced by name inside the function body"
+    }
+  },
+  "model": "gpt-6.1-terra",
+  "provider": "openai",
+  "reasoning_effort": "medium",
+  "raw_response": "A",
+  "answer": "A",
+  "valid": true,
+  "stop_reason": "end_turn",
+  "response_status": "completed",
+  "wall_time_sec": 1.6718416250078008,
+  "usage": {
+    "input_tokens": 191,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 30,
+    "output_tokens_details": {
+      "reasoning_tokens": 23
+    },
+    "total_tokens": 221
+  },
+  "attempt_count": 1,
+  "attempts": [
+    {
+      "input": {
+        "question": "You are reviewing a pull request that adds Malli schema validation to an `api.macros/defendpoint` handler. The schema for the body parameter `{:keys [card_id channels]}` needs to be declared. Which approach matches the pattern used in the existing codebase?",
+        "options": {
+          "A": "As a :- annotation directly on the binding vector entry for the parameter map",
+          "B": "As a pre-condition `:pre` assertion inside the function body after the bindings",
+          "C": "As a metadata map on the `defendpoint` macro call itself using ^:schema",
+          "D": "As a separate top-level `def` referenced by name inside the function body"
+        }
+      },
+      "model": "gpt-6.1-terra",
+      "provider": "openai",
+      "reasoning_effort": "medium",
+      "raw_response": "A",
+      "answer": "A",
+      "valid": true,
+      "stop_reason": "end_turn",
+      "response_status": "completed",
+      "wall_time_sec": 1.6718416250078008,
+      "usage": {
+        "input_tokens": 191,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          }
+        },
+        "output_tokens": 30,
+        "output_tokens_details": {
+          "reasoning_tokens": 23
+        },
+        "total_tokens": 221
+      }
+    }
+  ]
+}

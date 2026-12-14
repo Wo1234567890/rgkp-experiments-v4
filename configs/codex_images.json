@@ -1,0 +1,18 @@
+{
+  "zhangyiiiiii/swe-skills-bench-bazel": "rgkp-codex-bazel:0.172.0",
+  "zhangyiiiiii/swe-skills-bench-clojure": "rgkp-codex-clojure:0.172.0",
+  "zhangyiiiiii/swe-skills-bench-golang": "rgkp-codex-golang:0.172.0",
+  "zhangyiiiiii/swe-skills-bench-jvm": "rgkp-codex-jvm:0.172.0",
+  "zhangyiiiiii/swe-skills-bench-python": "rgkp-codex-python:0.172.0",
+  "zhangyiiiiii/swe-skills-bench-pytorch@sha256:4bd2ea5e2aec9aaa100b91660fc7e3da59b0755d9c8070454143f11a75e6a8a2": "rgkp-codex-pytorch:0.172.0",
+  "zhangyiiiiii/swe-skills-bench-ruby": "rgkp-codex-ruby:0.172.0",
+  "zhangyiiiiii/swe-skills-bench-rust": "rgkp-codex-rust:0.172.0",
+  "rgkp-codex-bazel:0.172.0": "rgkp-codex-bazel:0.172.0",
+  "rgkp-codex-clojure:0.172.0": "rgkp-codex-clojure:0.172.0",
+  "rgkp-codex-golang:0.172.0": "rgkp-codex-golang:0.172.0",
+  "rgkp-codex-jvm:0.172.0": "rgkp-codex-jvm:0.172.0",
+  "rgkp-codex-python:0.172.0": "rgkp-codex-python:0.172.0",
+  "rgkp-codex-pytorch:0.172.0": "rgkp-codex-pytorch:0.172.0",
+  "rgkp-codex-ruby:0.172.0": "rgkp-codex-ruby:0.172.0",
+  "rgkp-codex-rust:0.172.0": "rgkp-codex-rust:0.172.0"
+}

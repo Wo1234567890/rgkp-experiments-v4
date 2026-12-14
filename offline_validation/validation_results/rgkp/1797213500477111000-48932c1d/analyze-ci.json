@@ -1,0 +1,130 @@
+{
+  "task_id": "analyze-ci",
+  "condition": "rgkp",
+  "commit": "6cabd8cddd3bfb4657c19ef7119b3293f7866bce",
+  "image": "zhangyiiiiii/swe-skills-bench-python",
+  "image_info": {
+    "id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+    "repo_digests": [
+      "zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+    ],
+    "architecture": "amd64"
+  },
+  "workspace": "/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/restored_v2/rgkp/analyze-ci",
+  "execution_complete": true,
+  "screening_verdict": "UNVERIFIED",
+  "final_verdict": "NOT_ADJUDICATED",
+  "checks": [
+    {
+      "criterion": "required_path:scripts/analyze_ci_failures.py",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "syntax:scripts/analyze_ci_failures.py",
+      "status": "PASS",
+      "detail": "Parser accepted",
+      "kind": "static"
+    },
+    {
+      "criterion": "required_path:sample_pytest_output.log",
+      "status": "UNVERIFIED",
+      "detail": "Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "independent_cli_exit",
+      "status": "PASS",
+      "detail": "Controlled pytest log fixture",
+      "kind": "independent",
+      "command": {
+        "argv": [
+          "python3",
+          "scripts/analyze_ci_failures.py",
+          "--input",
+          "/tmp/tmpcuifbp1p/pytest.log",
+          "--output",
+          "/tmp/tmpcuifbp1p/report.json"
+        ],
+        "cwd": "/work",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "\n"
+      }
+    },
+    {
+      "criterion": "structured_acceptance_probe",
+      "status": "PASS",
+      "detail": "Correct failed test, error type and stack summary from independent fixture",
+      "kind": "independent"
+    },
+    {
+      "criterion": "remaining_core_requirements",
+      "status": "UNVERIFIED",
+      "detail": "Check supplied sample log and original CLI contract; independent injected pytest fixture checks extraction.",
+      "kind": "coverage_gap"
+    }
+  ],
+  "evidence": {
+    "tracked_diff_bytes": 0,
+    "untracked_files": 1,
+    "omitted_untracked": [],
+    "truncated": false,
+    "binary_diff_present": false,
+    "ignored_files_not_collected": true,
+    "benchmark_verifier_executed": false,
+    "judge_api_executed": false
+  },
+  "patch_sha256": "20aca26de0940e469842117843cb4451369e5f4169a189e3d44d0537865b579d",
+  "no_diff": false,
+  "source_patch_hash_verified": true,
+  "replayed_patch_sha": "d06c95cab8b35124f6c5d27186c0026b26dcda63f0a7c708693410585ba490b7",
+  "patch_byte_identical": false,
+  "patch_content_verified": true,
+  "restored_status": "?? scripts/analyze_ci_failures.py\n",
+  "status": "SCREENED",
+  "docker_command": [
+    "docker",
+    "run",
+    "--rm",
+    "--name",
+    "rgkp-offline-672cf3e6d4444c7a",
+    "--pull=never",
+    "--platform",
+    "linux/amd64",
+    "--network",
+    "none",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--read-only",
+    "--pids-limit",
+    "256",
+    "--memory",
+    "4g",
+    "--cpus",
+    "2",
+    "--init",
+    "--user",
+    "502:20",
+    "--tmpfs",
+    "/tmp:rw,exec,nosuid,nodev,size=1g",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/validation_runs/analyze-ci-o2s6lc2r/work,dst=/work",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation_v1,dst=/validator,readonly",
+    "--workdir",
+    "/work",
+    "--entrypoint",
+    "/bin/sh",
+    "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+    "-c",
+    "exec env -i PATH=\"$PATH\" HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 python3 -I -B /validator/worker.py \"$1\"",
+    "offline-validation",
+    "analyze-ci"
+  ],
+  "container_exit_code": 0,
+  "container_stderr": ""
+}

@@ -1,0 +1,45 @@
+{
+  "instance_id": "batch1/distributed-tracing",
+  "status": "fail",
+  "passed": false,
+  "checks": [
+    {
+      "level": "L1",
+      "method": "build_check",
+      "params": {
+        "build_command": "go build ./...",
+        "expected_exit_code": 0,
+        "timeout": 300
+      },
+      "command": "go build ./...",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "go: downloading go1.25.0 (linux/amd64)\ngo: download go1.25.0: golang.org/toolchain@v0.0.1-go1.25.0.linux-amd64: Get \"https://proxy.golang.org/golang.org/toolchain/@v/v0.0.1-go1.25.0.linux-amd64.zip\": dial tcp: lookup proxy.golang.org on 192.168.65.7:53: dial udp 192.168.65.7:53: connect: network is unreachable\n",
+      "status": "fail"
+    },
+    {
+      "level": "L2",
+      "method": "unit_test",
+      "params": {
+        "test_command": "python -m pytest /workspace/tests/test_distributed_tracing.py -v --tb=short",
+        "min_pass_rate": 1.0,
+        "timeout": 300
+      },
+      "command": "python -m pytest /workspace/tests/test_distributed_tracing.py -v --tb=short --junitxml=/tmp/rgkp-0d63ebfa6d61404092128f42e714fd79.xml",
+      "exit_code": 1,
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace\nplugins: anyio-4.12.1\ncollecting ... collected 15 items\n\n../tests/test_distributed_tracing.py::TestDistributedTracing::test_config_yaml_exists PASSED [  6%]\n../tests/test_distributed_tracing.py::TestDistributedTracing::test_readme_exists PASSED [ 13%]\n../tests/test_distributed_tracing.py::TestDistributedTracing::test_config_is_valid_yaml PASSED [ 20%]\n../tests/test_distributed_tracing.py::TestDistributedTracing::test_receivers_section PASSED [ 26%]\n../tests/test_distributed_tracing.py::TestDistributedTracing::test_otlp_receiver PASSED [ 33%]\n../tests/test_distributed_tracing.py::TestDistributedTracing::test_processors_section PASSED [ 40%]\n../tests/test_distributed_tracing.py::TestDistributedTracing::test_batch_processor PASSED [ 46%]\n../tests/test_distributed_tracing.py::TestDistributedTracing::test_memory_limiter_processor PASSED [ 53%]\n../tests/test_distributed_tracing.py::TestDistributedTracing::test_exporters_section PASSED [ 60%]\n../tests/test_distributed_tracing.py::TestDistributedTracing::test_service_pipelines PASSED [ 66%]\n../tests/test_distributed_tracing.py::TestDistributedTracing::test_traces_pipeline PASSED [ 73%]\n../tests/test_distributed_tracing.py::TestDistributedTracing::test_metrics_pipeline PASSED [ 80%]\n../tests/test_distributed_tracing.py::TestDistributedTracing::test_readme_explains_components PASSED [ 86%]\n../tests/test_distributed_tracing.py::test_all_task_required_components PASSED [ 93%]\n../tests/test_distributed_tracing.py::test_task_required_otelcol_validation FAILED [100%]\n\n=================================== FAILURES ===================================\n____________________ test_task_required_otelcol_validation _____________________\n../tests/test_distributed_tracing.py:180: in test_task_required_otelcol_validation\n    result = subprocess.run(\n/usr/lib/python3.12/subprocess.py:548: in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/lib/python3.12/subprocess.py:1026: in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n/usr/lib/python3.12/subprocess.py:1955: in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nE   FileNotFoundError: [Errno 2] No such file or directory: 'otelcol'\n------ generated xml file: /tmp/rgkp-0d63ebfa6d61404092128f42e714fd79.xml ------\n=========================== short test summary info ============================\nFAILED ../tests/test_distributed_tracing.py::test_task_required_otelcol_validation\n========================= 1 failed, 14 passed in 0.16s =========================\n",
+      "stderr": "",
+      "status": "fail",
+      "passed": 14,
+      "failed": 1,
+      "errors": 0,
+      "skipped": 0,
+      "pass_rate": 0.9333333333333333,
+      "min_pass_rate": 1.0
+    }
+  ],
+  "verifier_sha256": {
+    "test_distributed_tracing.py": "06ca07ccb64743579cd50fb9d932f5e85beb226336d3a6bdef0c46510220cfa2",
+    "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+  }
+}

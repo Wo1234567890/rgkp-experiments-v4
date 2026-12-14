@@ -1,0 +1,13 @@
+{
+  "files": [
+    "agents/claude_agent.py",
+    "runner/run_no_skill.py",
+    "runner/run_v4_skill.py",
+    "docker/environment.py",
+    "evaluation_private/evaluator.py"
+  ],
+  "new_files": [
+    "utils/infra1_runtime.py",
+    "scripts/infra1_prepare.py"
+  ]
+}

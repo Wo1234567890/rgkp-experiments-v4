@@ -1,0 +1,43 @@
+{
+  "decisions": [
+    {
+      "source_id": "F1",
+      "accept": false,
+      "reason": "No allowed_evidence is provided for this unit, so there is no direct support for the specific technical claims: using @pytest.fixture(scope='class'), calling run_dbt(['compile']), asserting on manifest nodes, or importing from dbt.tests.util. These details go beyond what the task requirement lines state and cannot be validated without repository evidence.",
+      "checks": {
+        "atomic": false,
+        "scope_match": true,
+        "necessary": false,
+        "task_consistent": true,
+        "direct_support": false
+      },
+      "support": []
+    },
+    {
+      "source_id": "F2",
+      "accept": false,
+      "reason": "No allowed_evidence is provided, so there is no direct support for the specific claims: using data_tests key instead of tests, the exact SQL template syntax, or that existing fixtures demonstrate this pattern. The task requirement lines specify what to include but do not specify the data_tests key name vs tests key, making that claim unsupported.",
+      "checks": {
+        "atomic": false,
+        "scope_match": true,
+        "necessary": false,
+        "task_consistent": true,
+        "direct_support": false
+      },
+      "support": []
+    },
+    {
+      "source_id": "F3",
+      "accept": false,
+      "reason": "No allowed_evidence is provided. The claim that the SQL file must be placed 'under the tests/generic/ subdirectory key inside the tests fixture dict' is a specific structural decision not stated in the task requirement lines (28, 29, 40), and cannot be verified without repository evidence. Additionally, the unit conflates file placement with SQL content, making it non-atomic.",
+      "checks": {
+        "atomic": false,
+        "scope_match": false,
+        "necessary": false,
+        "task_consistent": true,
+        "direct_support": false
+      },
+      "support": []
+    }
+  ]
+}

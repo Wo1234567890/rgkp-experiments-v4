@@ -1,0 +1,30 @@
+{
+  "original_selection": [
+    "service-mesh-observability",
+    "langsmith-fetch",
+    "add-uint-support",
+    "spark-optimization",
+    "prometheus-configuration",
+    "nx-workspace-patterns",
+    "springboot-tdd",
+    "linkerd-patterns",
+    "vector-index-tuning",
+    "rag-implementation"
+  ],
+  "updated_selection": [
+    "service-mesh-observability",
+    "langsmith-fetch",
+    "mcp-builder",
+    "spark-optimization",
+    "prometheus-configuration",
+    "nx-workspace-patterns",
+    "springboot-tdd",
+    "linkerd-patterns",
+    "vector-index-tuning",
+    "rag-implementation"
+  ],
+  "excluded": "add-uint-support",
+  "reason": "Embedded repository unsupported by frozen runner",
+  "replacement": "mcp-builder",
+  "random_seed": 42
+}

@@ -1,0 +1,27 @@
+```json
+{
+  "guidance": [
+    {
+      "subject": "Config file format verification",
+      "decision_scope": "All three files under examples/advanced_config/ must be created before claiming completion",
+      "requirement_line_ids": [9, 10, 11, 41],
+      "content": "Verify examples/advanced_config/.github_changelog_generator uses key=value lines (not YAML), comma-separated label lists with no spaces, and that ParserFile can parse it without raising. Confirm all required keys—user, project, since_tag, due_tag, include_labels, exclude_labels, enhancement_labels, bug_labels, breaking_labels, breaking_prefix, header, date_format, compare_link, unreleased, base—are present.",
+      "evidence_ids": []
+    },
+    {
+      "subject": "CLI acceptance criterion",
+      "decision_scope": "The --config alias must be accepted by argv_parser.rb for the acceptance command to pass",
+      "requirement_line_ids": [43],
+      "content": "Confirm lib/github_changelog_generator/argv_parser.rb registers both --config and --config-file on the same option block so that `github_changelog_generator --config examples/advanced_config/.github_changelog_generator --help` exits 0 without an ambiguous-option error. Verify with: ruby -Ilib -r github_changelog_generator/argv_parser -e 'GitHubChangelogGenerator::ArgvParser.new.parser.parse([\"--config\",\"examples/advanced_config/.github_changelog_generator\",\"--help\"])'",
+      "evidence_ids": []
+    },
+    {
+      "subject": "README option documentation completeness",
+      "decision_scope": "README.md must explain every option demonstrated in the config file",
+      "requirement_line_ids": [42, 34, 35, 36, 37, 38],
+      "content": "Ensure examples/advanced_config/README.md documents unreleased, base, header, include_labels, breaking_prefix, since_tag, due_tag, exclude_labels, enhancement_labels, bug_labels, breaking_labels, date_format, and compare_link. Each entry must state what the option does, matching the task's explicit list of options to demonstrate.",
+      "evidence_ids": []
+    }
+  ]
+}
+```

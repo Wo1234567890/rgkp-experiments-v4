@@ -1,0 +1,139 @@
+{
+  "task_id": "service-mesh-observability",
+  "condition": "rgkp",
+  "commit": "00344cfe03011638f2ad7b2012ccc0969a1f0486",
+  "image": "zhangyiiiiii/swe-skills-bench-golang",
+  "image_info": {
+    "id": "sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966",
+    "repo_digests": [
+      "swe-skills-bench-golang-stable@sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966",
+      "zhangyiiiiii/swe-skills-bench-golang@sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966"
+    ],
+    "architecture": "amd64"
+  },
+  "workspace": "/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/restored_v2/rgkp/service-mesh-observability",
+  "execution_complete": true,
+  "screening_verdict": "UNVERIFIED",
+  "final_verdict": "NOT_ADJUDICATED",
+  "checks": [
+    {
+      "criterion": "required_path:viz/metrics-api/examples/tcp_metrics_demo.go",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "required_path:viz/metrics-api/examples/README.md",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "required_path:viz/metrics-api/tcp_metrics_test.go",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "documented_command_1",
+      "status": "UNVERIFIED",
+      "detail": "Command failed or unavailable; inspect logs and distinguish infrastructure from implementation",
+      "kind": "execution_evidence",
+      "command": {
+        "argv": [
+          "go",
+          "build",
+          "./viz/..."
+        ],
+        "cwd": "/work",
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "\ngo: downloading go1.25.8 (linux/amd64)\ngo: download go1.25.8 for linux/amd64: toolchain not available\n"
+      }
+    },
+    {
+      "criterion": "documented_command_2",
+      "status": "UNVERIFIED",
+      "detail": "Command failed or unavailable; inspect logs and distinguish infrastructure from implementation",
+      "kind": "execution_evidence",
+      "command": {
+        "argv": [
+          "go",
+          "test",
+          "./viz/metrics-api/..."
+        ],
+        "cwd": "/work",
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "\ngo: downloading go1.25.8 (linux/amd64)\ngo: download go1.25.8 for linux/amd64: toolchain not available\n"
+      }
+    },
+    {
+      "criterion": "remaining_core_requirements",
+      "status": "UNVERIFIED",
+      "detail": "Independent counter, duration, label cardinality and concurrency tests; verify metric exposition and integration.",
+      "kind": "coverage_gap"
+    }
+  ],
+  "evidence": {
+    "tracked_diff_bytes": 0,
+    "untracked_files": 3,
+    "omitted_untracked": [],
+    "truncated": false,
+    "binary_diff_present": false,
+    "ignored_files_not_collected": true,
+    "benchmark_verifier_executed": false,
+    "judge_api_executed": false
+  },
+  "patch_sha256": "7cd756ee478a873fb7d6a1f46be5b478b50d58174b7b2f28798cf37ea5223190",
+  "no_diff": false,
+  "source_patch_hash_verified": true,
+  "replayed_patch_sha": "7cd756ee478a873fb7d6a1f46be5b478b50d58174b7b2f28798cf37ea5223190",
+  "patch_byte_identical": true,
+  "patch_content_verified": true,
+  "restored_status": "?? viz/metrics-api/examples/README.md\n?? viz/metrics-api/examples/tcp_metrics_demo.go\n?? viz/metrics-api/tcp_metrics_test.go\n",
+  "status": "SCREENED",
+  "docker_command": [
+    "docker",
+    "run",
+    "--rm",
+    "--name",
+    "rgkp-offline-93ec75633ae34330",
+    "--pull=never",
+    "--platform",
+    "linux/amd64",
+    "--network",
+    "none",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--read-only",
+    "--pids-limit",
+    "256",
+    "--memory",
+    "4g",
+    "--cpus",
+    "2",
+    "--init",
+    "--user",
+    "502:20",
+    "--tmpfs",
+    "/tmp:rw,exec,nosuid,nodev,size=1g",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/validation_runs/service-mesh-observability-xjublv1w/work,dst=/work",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation_v1,dst=/validator,readonly",
+    "--workdir",
+    "/work",
+    "--entrypoint",
+    "/bin/sh",
+    "sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966",
+    "-c",
+    "exec env -i PATH=\"$PATH\" HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 python3 -I -B /validator/worker.py \"$1\"",
+    "offline-validation",
+    "service-mesh-observability"
+  ],
+  "container_exit_code": 0,
+  "container_stderr": ""
+}

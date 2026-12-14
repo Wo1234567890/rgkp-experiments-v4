@@ -1,0 +1,31 @@
+{
+  "instance_id": "batch1/gitlab-ci-patterns",
+  "status": "pass",
+  "passed": true,
+  "checks": [
+    {
+      "level": "L2",
+      "method": "unit_test",
+      "params": {
+        "test_command": "python -m pytest /workspace/tests/test_gitlab_ci_patterns.py -v --tb=short",
+        "min_pass_rate": 1.0,
+        "timeout": 600
+      },
+      "command": "python -m pytest /workspace/tests/test_gitlab_ci_patterns.py -v --tb=short --junitxml=/tmp/rgkp-a49c940cfaa94b19a061ec59eb384c07.xml",
+      "exit_code": 0,
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace\nplugins: anyio-4.12.1\ncollecting ... collected 14 items\n\n../tests/test_gitlab_ci_patterns.py::TestGitlabCiPatterns::test_template_exists[lib/gitlab/ci/templates/Security/SAST.gitlab-ci.yml] PASSED [  7%]\n../tests/test_gitlab_ci_patterns.py::TestGitlabCiPatterns::test_template_exists[lib/gitlab/ci/templates/Security/DAST.gitlab-ci.yml] PASSED [ 14%]\n../tests/test_gitlab_ci_patterns.py::TestGitlabCiPatterns::test_template_exists[lib/gitlab/ci/templates/Security/Dependency-Scanning.gitlab-ci.yml] PASSED [ 21%]\n../tests/test_gitlab_ci_patterns.py::TestGitlabCiPatterns::test_template_is_valid_yaml[lib/gitlab/ci/templates/Security/SAST.gitlab-ci.yml] PASSED [ 28%]\n../tests/test_gitlab_ci_patterns.py::TestGitlabCiPatterns::test_template_is_valid_yaml[lib/gitlab/ci/templates/Security/DAST.gitlab-ci.yml] PASSED [ 35%]\n../tests/test_gitlab_ci_patterns.py::TestGitlabCiPatterns::test_template_is_valid_yaml[lib/gitlab/ci/templates/Security/Dependency-Scanning.gitlab-ci.yml] PASSED [ 42%]\n../tests/test_gitlab_ci_patterns.py::TestGitlabCiPatterns::test_sast_has_job_definition PASSED [ 50%]\n../tests/test_gitlab_ci_patterns.py::TestGitlabCiPatterns::test_sast_uses_sast_image PASSED [ 57%]\n../tests/test_gitlab_ci_patterns.py::TestGitlabCiPatterns::test_dast_has_stage PASSED [ 64%]\n../tests/test_gitlab_ci_patterns.py::TestGitlabCiPatterns::test_dependency_scanning_has_artifacts PASSED [ 71%]\n../tests/test_gitlab_ci_patterns.py::TestGitlabCiPatterns::test_templates_have_script_or_include PASSED [ 78%]\n../tests/test_gitlab_ci_patterns.py::TestGitlabCiPatterns::test_sast_generates_report PASSED [ 85%]\n../tests/test_gitlab_ci_patterns.py::TestGitlabCiPatterns::test_templates_have_allow_failure PASSED [ 92%]\n../tests/test_gitlab_ci_patterns.py::TestGitlabCiPatterns::test_templates_use_variables PASSED [100%]\n\n------ generated xml file: /tmp/rgkp-a49c940cfaa94b19a061ec59eb384c07.xml ------\n============================== 14 passed in 0.06s ==============================\n",
+      "stderr": "",
+      "status": "pass",
+      "passed": 14,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "pass_rate": 1.0,
+      "min_pass_rate": 1.0
+    }
+  ],
+  "verifier_sha256": {
+    "test_gitlab_ci_patterns.py": "2912aa372a45c42f14a1c719c02a8c77c24007c6dc576331e28d63fad331160e",
+    "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+  }
+}

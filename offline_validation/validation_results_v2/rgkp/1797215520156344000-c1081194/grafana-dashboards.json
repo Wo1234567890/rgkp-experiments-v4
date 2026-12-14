@@ -1,0 +1,123 @@
+{
+  "task_id": "grafana-dashboards",
+  "condition": "rgkp",
+  "commit": "311636cc570127168117962c2f4e258a09d5eb2b",
+  "image": "zhangyiiiiii/swe-skills-bench-golang",
+  "image_info": {
+    "id": "sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966",
+    "repo_digests": [
+      "swe-skills-bench-golang-stable@sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966",
+      "zhangyiiiiii/swe-skills-bench-golang@sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966"
+    ],
+    "architecture": "amd64"
+  },
+  "workspace": "/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/restored_v2/rgkp/grafana-dashboards",
+  "execution_complete": true,
+  "screening_verdict": "FAIL_CANDIDATE",
+  "final_verdict": "NOT_ADJUDICATED",
+  "checks": [
+    {
+      "criterion": "explicit_histogram_panel",
+      "status": "FAIL",
+      "detail": "histogram panel present: actual=False, expected=True",
+      "kind": "independent"
+    },
+    {
+      "criterion": "observed_panel_types",
+      "status": "OBSERVED",
+      "detail": "[[\"Request Rate\", \"timeseries\"], [\"Error Rate\", \"stat\"], [\"Latency Distribution\", \"timeseries\"], [\"Top Endpoints by Request Count\", \"table\"]]",
+      "kind": "observation"
+    },
+    {
+      "criterion": "dashboard_variables",
+      "status": "PASS",
+      "detail": "variables present: True",
+      "kind": "independent"
+    },
+    {
+      "criterion": "dashboard_time_range",
+      "status": "PASS",
+      "detail": "time.from: 'now-1h'",
+      "kind": "independent"
+    },
+    {
+      "criterion": "provider_config",
+      "status": "PASS",
+      "detail": "provider settings: True",
+      "kind": "independent"
+    },
+    {
+      "criterion": "datasource_config",
+      "status": "PASS",
+      "detail": "datasource settings: True",
+      "kind": "independent"
+    },
+    {
+      "criterion": "remaining_core_requirements",
+      "status": "UNVERIFIED",
+      "detail": "Verify UID uniqueness, query correctness, panels, variables, default range and provisioning paths.",
+      "kind": "coverage_gap"
+    }
+  ],
+  "evidence": {
+    "tracked_diff_bytes": 0,
+    "untracked_files": 3,
+    "omitted_untracked": [],
+    "truncated": false,
+    "binary_diff_present": false,
+    "ignored_files_not_collected": true,
+    "benchmark_verifier_executed": false,
+    "judge_api_executed": false
+  },
+  "patch_sha256": "12d25037aae5b21ed0e7ba368f7ae3a44b8f4fa9c9fb016192bb5118a6d37f05",
+  "no_diff": false,
+  "source_patch_hash_verified": true,
+  "replayed_patch_sha": "465187941d4af7ef26bbd9a9b09e73733e27b4b6b6d5cdc54a60e3ecdb6913dc",
+  "patch_byte_identical": false,
+  "patch_content_verified": true,
+  "restored_status": "?? devenv/dev-dashboards/infra/service_metrics.json\n?? devenv/provisioning/dashboards/infra.yaml\n?? devenv/provisioning/datasources/prometheus.yaml\n",
+  "status": "SCREENED",
+  "docker_command": [
+    "docker",
+    "run",
+    "--rm",
+    "--name",
+    "rgkp-offline-f91066eae66f46da",
+    "--pull=never",
+    "--platform",
+    "linux/amd64",
+    "--network",
+    "none",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--read-only",
+    "--pids-limit",
+    "256",
+    "--memory",
+    "4g",
+    "--cpus",
+    "2",
+    "--init",
+    "--user",
+    "502:20",
+    "--tmpfs",
+    "/tmp:rw,exec,nosuid,nodev,size=1g",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/validation_runs/grafana-dashboards-93s5li2s/work,dst=/work",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation_v2,dst=/validator,readonly",
+    "--workdir",
+    "/work",
+    "--entrypoint",
+    "/bin/sh",
+    "sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966",
+    "-c",
+    "exec env -i PATH=\"$PATH\" HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 python3 -I -B /validator/worker.py \"$1\"",
+    "offline-validation",
+    "grafana-dashboards"
+  ],
+  "container_exit_code": 0,
+  "container_stderr": ""
+}

@@ -1,0 +1,12 @@
+{
+  "status": "generated",
+  "generation_mode": "checklist_fallback",
+  "model": "claude-sonnet-4-6",
+  "validated_knowledge_units": 0,
+  "execution_guidance_units": 0,
+  "source_units": 0,
+  "residual_units": 0,
+  "fallback_units": 1,
+  "skill_file": "rgkp/residual_skills/batch1/bash-defensive-patterns/pilot_1a1bde62/SKILL.md",
+  "skill_characters": 1472
+}

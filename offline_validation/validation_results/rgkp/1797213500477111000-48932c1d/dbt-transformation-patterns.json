@@ -1,0 +1,129 @@
+{
+  "task_id": "dbt-transformation-patterns",
+  "condition": "rgkp",
+  "commit": "984005a5ea1f745ecc3238616deebe6d154894fc",
+  "image": "zhangyiiiiii/swe-skills-bench-python",
+  "image_info": {
+    "id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+    "repo_digests": [
+      "zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+    ],
+    "architecture": "amd64"
+  },
+  "workspace": "/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/restored_v2/rgkp/dbt-transformation-patterns",
+  "execution_complete": true,
+  "screening_verdict": "UNVERIFIED",
+  "final_verdict": "NOT_ADJUDICATED",
+  "checks": [
+    {
+      "criterion": "required_path:tests/functional/staging/test_stg_orders.py",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "syntax:tests/functional/staging/test_stg_orders.py",
+      "status": "PASS",
+      "detail": "Parser accepted",
+      "kind": "static"
+    },
+    {
+      "criterion": "required_path:tests/functional/staging/fixtures.py",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "syntax:tests/functional/staging/fixtures.py",
+      "status": "PASS",
+      "detail": "Parser accepted",
+      "kind": "static"
+    },
+    {
+      "criterion": "documented_command_1",
+      "status": "UNVERIFIED",
+      "detail": "Command failed or unavailable; inspect logs and distinguish infrastructure from implementation",
+      "kind": "execution_evidence",
+      "command": {
+        "argv": [
+          "python3",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/functional/staging/test_stg_orders.py"
+        ],
+        "cwd": "/work",
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/dist-packages/_pytest/config/__init__.py\", line 879, in import_plugin\n    __import__(importspec)\n  File \"/usr/local/lib/python3.12/dist-packages/_pytest/assertion/rewrite.py\", line 197, in exec_module\n    exec(co, module.__dict__)\n  File \"/work/core/dbt/tests/fixtures/project.py\", line 12, in <module>\n    from dbt.adapters.factory import (\nModuleNotFoundError: No module named 'dbt.adapters'\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/usr/local/lib/python3.12/dist-packages/pytest/__main__.py\", line 9, in <module>\n    raise SystemExit(pytest.console_main())\n                     ^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/_pytest/config/__init__.py\", line 223, in console_main\n    code = main()\n           ^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/_pytest/config/__init__.py\", line 193, in main\n    config = _prepareconfig(new_args, plugins)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/_pytest/config/__init__.py\", line 361, in _prepareconfig\n    config: Config = pluginmanager.hook.pytest_cmdline_parse(\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/pluggy/_hooks.py\", line 512, in __call__\n    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/pluggy/_manager.py\", line 120, in _hookexec\n    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/pluggy/_callers.py\", line 167, in _multicall\n    raise exception\n  File \"/usr/local/lib/python3.12/dist-packages/pluggy/_callers.py\", line 139, in _multicall\n    teardown.throw(exception)\n  File \"/usr/local/lib/python3.12/dist-packages/_pytest/helpconfig.py\", line 124, in pytest_cmdline_parse\n    config = yield\n             ^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/pluggy/_callers.py\", line 121, in _multicall\n    res = hook_impl.function(*args)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/_pytest/config/__init__.py\", line 1186, in pytest_cmdline_parse\n    self.parse(args)\n  File \"/usr/local/lib/python3.12/dist-packages/_pytest/config/__init__.py\", line 1556, in parse\n    self.hook.pytest_load_initial_conftests(\n  File \"/usr/local/lib/python3.12/dist-packages/pluggy/_hooks.py\", line 512, in __call__\n    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/pluggy/_manager.py\", line 120, in _hookexec\n    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/pluggy/_callers.py\", line 167, in _multicall\n    raise exception\n  File \"/usr/local/lib/python3.12/dist-packages/pluggy/_callers.py\", line 139, in _multicall\n    teardown.throw(exception)\n  File \"/usr/local/lib/python3.12/dist-packages/_pytest/warnings.py\", line 128, in pytest_load_initial_conftests\n    return (yield)\n            ^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/pluggy/_callers.py\", line 139, in _multicall\n    teardown.throw(exception)\n  File \"/usr/local/lib/python3.12/dist-packages/_pytest/capture.py\", line 173, in pytest_load_initial_conftests\n    yield\n  File \"/usr/local/lib/python3.12/dist-packages/pluggy/_callers.py\", line 121, in _multicall\n    res = hook_impl.function(*args)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/_pytest/config/__init__.py\", line 1270, in pytest_load_initial_conftests\n    self.pluginmanager._set_initial_conftests(\n  File \"/usr/local/lib/python3.12/dist-packages/_pytest/config/__init__.py\", line 602, in _set_initial_conftests\n    self._try_load_conftest(\n  File \"/usr/local/lib/python3.12/dist-packages/_pytest/config/__init__.py\", line 640, in _try_load_conftest\n    self._loadconftestmodules(\n  File \"/usr/local/lib/python3.12/dist-packages/_pytest/config/__init__.py\", line 680, in _loadconftestmodules\n    mod = self._importconftest(\n          ^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/_pytest/config/__init__.py\", line 756, in _importconftest\n    self.consider_conftest(mod, registration_name=conftestpath_plugin_name)\n  File \"/usr/local/lib/python3.12/dist-packages/_pytest/config/__init__.py\", line 837, in consider_conftest\n    self.register(conftestmodule, name=registration_name)\n  File \"/usr/local/lib/python3.12/dist-packages/_pytest/config/__init__.py\", line 533, in register\n    self.consider_module(plugin)\n  File \"/usr/local/lib/python3.12/dist-packages/_pytest/config/__init__.py\", line 845, in consider_module\n    self._import_plugin_specs(getattr(mod, \"pytest_plugins\", []))\n  File \"/usr/local/lib/python3.12/dist-packages/_pytest/config/__init__.py\", line 852, in _import_plugin_specs\n    self.import_plugin(import_spec)\n  File \"/usr/local/lib/python3.12/dist-packages/_pytest/config/__init__.py\", line 881, in import_plugin\n    raise ImportError(\n  File \"/usr/local/lib/python3.12/dist-packages/_pytest/config/__init__.py\", line 879, in import_plugin\n    __import__(importspec)\n  File \"/usr/local/lib/python3.12/dist-packages/_pytest/assertion/rewrite.py\", line 197, in exec_module\n    exec(co, module.__dict__)\n  File \"/work/core/dbt/tests/fixtures/project.py\", line 12, in <module>\n    from dbt.adapters.factory import (\nImportError: Error importing plugin \"dbt.tests.fixtures.project\": No module named 'dbt.adapters'\n"
+      }
+    },
+    {
+      "criterion": "remaining_core_requirements",
+      "status": "UNVERIFIED",
+      "detail": "Independently compile/execute staging SQL, verify casts/source/materialization, schema descriptions and positive-amount failing rows.",
+      "kind": "coverage_gap"
+    }
+  ],
+  "evidence": {
+    "tracked_diff_bytes": 0,
+    "untracked_files": 6,
+    "omitted_untracked": [],
+    "truncated": false,
+    "binary_diff_present": false,
+    "ignored_files_not_collected": true,
+    "benchmark_verifier_executed": false,
+    "judge_api_executed": false
+  },
+  "patch_sha256": "a735300783f875e4e251661d2849cd897942d3d006f56120413b0b6de7bf002c",
+  "no_diff": false,
+  "source_patch_hash_verified": true,
+  "replayed_patch_sha": "a735300783f875e4e251661d2849cd897942d3d006f56120413b0b6de7bf002c",
+  "patch_byte_identical": true,
+  "patch_content_verified": true,
+  "restored_status": "?? core/dbt/tests/staging/positive_amounts.sql\n?? core/dbt/tests/staging/schema.yml\n?? core/dbt/tests/staging/stg_orders.sql\n?? tests/functional/staging/__init__.py\n?? tests/functional/staging/fixtures.py\n?? tests/functional/staging/test_stg_orders.py\n",
+  "status": "SCREENED",
+  "docker_command": [
+    "docker",
+    "run",
+    "--rm",
+    "--name",
+    "rgkp-offline-80848eb6df91484e",
+    "--pull=never",
+    "--platform",
+    "linux/amd64",
+    "--network",
+    "none",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--read-only",
+    "--pids-limit",
+    "256",
+    "--memory",
+    "4g",
+    "--cpus",
+    "2",
+    "--init",
+    "--user",
+    "502:20",
+    "--tmpfs",
+    "/tmp:rw,exec,nosuid,nodev,size=1g",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/validation_runs/dbt-transformation-patterns-lfq47cxm/work,dst=/work",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation_v1,dst=/validator,readonly",
+    "--workdir",
+    "/work",
+    "--entrypoint",
+    "/bin/sh",
+    "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+    "-c",
+    "exec env -i PATH=\"$PATH\" HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 python3 -I -B /validator/worker.py \"$1\"",
+    "offline-validation",
+    "dbt-transformation-patterns"
+  ],
+  "container_exit_code": 0,
+  "container_stderr": ""
+}

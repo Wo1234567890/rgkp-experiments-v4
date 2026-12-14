@@ -1,0 +1,43 @@
+{
+  "decisions": [
+    {
+      "source_id": "F1",
+      "accept": false,
+      "reason": "The unit claims the export endpoint file is at `src/metabase/query_processor/api.clj`, but the task requirement at line 10 specifies `src/metabase/api/dataset.clj`. The unit contradicts the task requirement on this file path. No allowed_evidence exists to support the alternative path claim.",
+      "checks": {
+        "atomic": true,
+        "scope_match": true,
+        "necessary": true,
+        "task_consistent": false,
+        "direct_support": false
+      },
+      "support": []
+    },
+    {
+      "source_id": "F2",
+      "accept": false,
+      "reason": "The unit introduces a technical claim that exchange rates should be hardcoded ('Use hardcoded exchange rates for common pairs (USD, EUR, CNY) since no exchange-rate provider exists in the repo'). This is not stated or implied in the task requirements and goes beyond what the task mandates. No allowed_evidence is provided to support this claim, and the task only requires supporting common currency pairs without prescribing hardcoding. Additionally, the unit conflates multiple decisions (column detection, null handling, unchanged columns, exchange rate strategy) making it non-atomic. The hardcoded-rate claim also cannot be verified against any repository evidence since allowed_evidence is empty.",
+      "checks": {
+        "atomic": false,
+        "scope_match": true,
+        "necessary": false,
+        "task_consistent": false,
+        "direct_support": false
+      },
+      "support": []
+    },
+    {
+      "source_id": "F3",
+      "accept": false,
+      "reason": "The unit claims the CSV and JSON export paths share one `defendpoint` at `/:export-format` in `src/metabase/query_processor/api.clj`. Both the file path (`src/metabase/query_processor/api.clj` vs task-required `src/metabase/api/dataset.clj`) and the specific endpoint shape (`/:export-format` with a `#{:csv :json}` guard) are unsupported technical claims with no allowed_evidence. The task specifies two distinct paths (`POST /api/dataset/csv` and `POST /api/dataset/json`) which does not necessarily imply a single shared `/:export-format` defendpoint. No repository evidence is provided to verify this structure.",
+      "checks": {
+        "atomic": true,
+        "scope_match": true,
+        "necessary": true,
+        "task_consistent": false,
+        "direct_support": false
+      },
+      "support": []
+    }
+  ]
+}

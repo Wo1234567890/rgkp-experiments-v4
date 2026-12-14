@@ -1,0 +1,126 @@
+{
+  "task_id": "bash-defensive-patterns",
+  "condition": "rgkp",
+  "commit": "cd41f794383b6159757575c9debbf198426b21aa",
+  "image": "zhangyiiiiii/swe-skills-bench-python",
+  "image_info": {
+    "id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+    "repo_digests": [
+      "zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+    ],
+    "architecture": "amd64"
+  },
+  "workspace": "/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/restored_v2/rgkp/bash-defensive-patterns",
+  "execution_complete": true,
+  "screening_verdict": "FAIL_CANDIDATE",
+  "final_verdict": "NOT_ADJUDICATED",
+  "checks": [
+    {
+      "criterion": "required_shellcheck:test/safe_backup.sh",
+      "status": "FAIL",
+      "detail": "Exact required warning-level lint on named file",
+      "kind": "independent",
+      "command": {
+        "argv": [
+          "shellcheck",
+          "--severity=warning",
+          "test/safe_backup.sh"
+        ],
+        "cwd": "/work",
+        "exit_code": 1,
+        "stdout": "\nIn test/safe_backup.sh line 11:\ndeclare -r SCRIPT_NAME=\"$(basename \"${BASH_SOURCE[0]}\")\"\n           ^---------^ SC2155 (warning): Declare and assign separately to avoid masking return values.\n\n\nIn test/safe_backup.sh line 15:\ndeclare -i MAX_BACKUP_SIZE=0\n           ^-------------^ SC2034 (warning): MAX_BACKUP_SIZE appears unused. Verify use (or export if used externally).\n\n\nIn test/safe_backup.sh line 182:\n\t\t\t\tLOG_LEVEL=$LOG_INFO\n                                ^-------^ SC2034 (warning): LOG_LEVEL appears unused. Verify use (or export if used externally).\n\nFor more information:\n  https://www.shellcheck.net/wiki/SC2034 -- LOG_LEVEL appears unused. Verify ...\n  https://www.shellcheck.net/wiki/SC2155 -- Declare and assign separately to ...\n",
+        "stderr": "\n"
+      }
+    },
+    {
+      "criterion": "required_shellcheck:test/common_utils.sh",
+      "status": "FAIL",
+      "detail": "Exact required warning-level lint on named file",
+      "kind": "independent",
+      "command": {
+        "argv": [
+          "shellcheck",
+          "--severity=warning",
+          "test/common_utils.sh"
+        ],
+        "cwd": "/work",
+        "exit_code": 1,
+        "stdout": "\nIn test/common_utils.sh line 13:\ndeclare -r LOG_ERROR=1\n           ^-------^ SC2034 (warning): LOG_ERROR appears unused. Verify use (or export if used externally).\n\n\nIn test/common_utils.sh line 102:\n\t\t\t\tARG_NAME=\"$OPTARG\"\n                                ^------^ SC2034 (warning): ARG_NAME appears unused. Verify use (or export if used externally).\n\n\nIn test/common_utils.sh line 105:\n\t\t\t\tARG_VERBOSE=1\n                                ^---------^ SC2034 (warning): ARG_VERBOSE appears unused. Verify use (or export if used externally).\n\n\nIn test/common_utils.sh line 108:\n\t\t\t\tARG_DRY_RUN=1\n                                ^---------^ SC2034 (warning): ARG_DRY_RUN appears unused. Verify use (or export if used externally).\n\nFor more information:\n  https://www.shellcheck.net/wiki/SC2034 -- ARG_DRY_RUN appears unused. Verif...\n",
+        "stderr": "\n"
+      }
+    },
+    {
+      "criterion": "strict_mode_declaration",
+      "status": "PASS",
+      "detail": "Strict-mode declaration present (not proof of all defensive behavior)",
+      "kind": "independent"
+    },
+    {
+      "criterion": "remaining_core_requirements",
+      "status": "UNVERIFIED",
+      "detail": "Review strict mode, quoting, cleanup, invalid directory handling, reusable logging and parsing; run backup with controlled temporary files.",
+      "kind": "coverage_gap"
+    }
+  ],
+  "evidence": {
+    "tracked_diff_bytes": 0,
+    "untracked_files": 2,
+    "omitted_untracked": [],
+    "truncated": false,
+    "binary_diff_present": false,
+    "ignored_files_not_collected": true,
+    "benchmark_verifier_executed": false,
+    "judge_api_executed": false
+  },
+  "patch_sha256": "c226680a8ff936a0b4d636354c40e175d688fdc23bb8cc34721956e6d5303b0d",
+  "no_diff": false,
+  "source_patch_hash_verified": true,
+  "replayed_patch_sha": "c226680a8ff936a0b4d636354c40e175d688fdc23bb8cc34721956e6d5303b0d",
+  "patch_byte_identical": true,
+  "patch_content_verified": true,
+  "restored_status": "?? test/common_utils.sh\n?? test/safe_backup.sh\n",
+  "status": "SCREENED",
+  "docker_command": [
+    "docker",
+    "run",
+    "--rm",
+    "--name",
+    "rgkp-offline-187782be0cdd4c10",
+    "--pull=never",
+    "--platform",
+    "linux/amd64",
+    "--network",
+    "none",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--read-only",
+    "--pids-limit",
+    "256",
+    "--memory",
+    "4g",
+    "--cpus",
+    "2",
+    "--init",
+    "--user",
+    "502:20",
+    "--tmpfs",
+    "/tmp:rw,exec,nosuid,nodev,size=1g",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/validation_runs/bash-defensive-patterns-pljc44re/work,dst=/work",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation_v2,dst=/validator,readonly",
+    "--workdir",
+    "/work",
+    "--entrypoint",
+    "/bin/sh",
+    "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+    "-c",
+    "exec env -i PATH=\"$PATH\" HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 python3 -I -B /validator/worker.py \"$1\"",
+    "offline-validation",
+    "bash-defensive-patterns"
+  ],
+  "container_exit_code": 0,
+  "container_stderr": ""
+}

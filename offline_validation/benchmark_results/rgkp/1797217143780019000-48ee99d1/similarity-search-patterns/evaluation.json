@@ -1,0 +1,45 @@
+{
+  "instance_id": "batch1/similarity-search-patterns",
+  "status": "fail",
+  "passed": false,
+  "checks": [
+    {
+      "level": "L1",
+      "method": "build_check",
+      "params": {
+        "build_command": "make milvus",
+        "expected_exit_code": 0,
+        "timeout": 1200
+      },
+      "command": "make milvus",
+      "exit_code": 2,
+      "stdout": "Download milvus-proto repo ...\n/workspace/milvus/cmake_build/thirdparty /workspace/milvus\nversion: , commitID: \n/workspace/milvus\nBuild 3rdparty ...\nBuild type: Release\nWARN: Cannot find /workspace/milvus/internal/core/output/lib/libjemalloc.so\nConan version mismatch: 0.0.0 != 1.66.0, upgrading...\nDefaulting to user installation because normal site-packages is not writeable\nDefaulting to user installation because normal site-packages is not writeable\n/workspace/milvus/cmake_build /workspace/milvus\nRunning on Ubuntu 24.04.4 LTS\nconan install failed\n",
+      "stderr": "go: downloading go1.24.12 (linux/amd64)\ngo: download go1.24.12: golang.org/toolchain@v0.0.1-go1.24.12.linux-amd64: Get \"https://proxy.golang.org/golang.org/toolchain/@v/v0.0.1-go1.24.12.linux-amd64.zip\": dial tcp: lookup proxy.golang.org on 192.168.65.7:53: dial udp 192.168.65.7:53: connect: network is unreachable\ngo: downloading go1.24.12 (linux/amd64)\ngo: download go1.24.12: golang.org/toolchain@v0.0.1-go1.24.12.linux-amd64: Get \"https://proxy.golang.org/golang.org/toolchain/@v/v0.0.1-go1.24.12.linux-amd64.zip\": dial tcp: lookup proxy.golang.org on 192.168.65.7:53: dial udp 192.168.65.7:53: connect: network is unreachable\nCloning into 'milvus-proto'...\nfatal: unable to access 'https://github.com/milvus-io/milvus-proto.git/': Could not resolve host: github.com\n/workspace/milvus/scripts/download_milvus_proto.sh: line 11: cd: milvus-proto: No such file or directory\nfatal: unable to access 'https://github.com/milvus-io/milvus-proto.git/': Could not resolve host: github.com\nerror: switch `b' requires a value\nldd: /workspace/milvus/internal/core/output/lib/libmilvus_core.so: No such file or directory\nWARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x7ffffd5e4b30>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/conan/\nWARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x7ffffd5e5160>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/conan/\nWARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x7ffffd5e56d0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/conan/\nWARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x7ffffd5e5460>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/conan/\nWARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x7ffffd5cfaa0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/conan/\nERROR: Could not find a version that satisfies the requirement conan==1.66.0 (from versions: none)\nERROR: No matching distribution found for conan==1.66.0\n/workspace/milvus/scripts/3rdparty_build.sh: line 135: conan: command not found\n/workspace/milvus/scripts/3rdparty_build.sh: line 136: conan: command not found\n/workspace/milvus/scripts/3rdparty_build.sh: line 256: conan: command not found\nmake: *** [Makefile:283: build-3rdparty] Error 1\n",
+      "status": "fail"
+    },
+    {
+      "level": "L2",
+      "method": "unit_test",
+      "params": {
+        "test_command": "python -m pytest /workspace/tests/test_similarity_search_patterns.py -v --tb=short",
+        "min_pass_rate": 1.0,
+        "timeout": 300
+      },
+      "command": "python -m pytest /workspace/tests/test_similarity_search_patterns.py -v --tb=short --junitxml=/tmp/rgkp-e38fce0bb2674ce68d226c6304a7cf34.xml",
+      "exit_code": 1,
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace\nplugins: anyio-4.12.1\ncollecting ... collected 10 items\n\n../tests/test_similarity_search_patterns.py::TestSimilaritySearchPatterns::test_search_example_exists PASSED [ 10%]\n../tests/test_similarity_search_patterns.py::TestSimilaritySearchPatterns::test_documentation_exists FAILED [ 20%]\n../tests/test_similarity_search_patterns.py::TestSimilaritySearchPatterns::test_collection_creation PASSED [ 30%]\n../tests/test_similarity_search_patterns.py::TestSimilaritySearchPatterns::test_index_building PASSED [ 40%]\n../tests/test_similarity_search_patterns.py::TestSimilaritySearchPatterns::test_vector_insertion PASSED [ 50%]\n../tests/test_similarity_search_patterns.py::TestSimilaritySearchPatterns::test_search_operation PASSED [ 60%]\n../tests/test_similarity_search_patterns.py::TestSimilaritySearchPatterns::test_distance_metric PASSED [ 70%]\n../tests/test_similarity_search_patterns.py::TestSimilaritySearchPatterns::test_search_params PASSED [ 80%]\n../tests/test_similarity_search_patterns.py::TestSimilaritySearchPatterns::test_schema_definition PASSED [ 90%]\n../tests/test_similarity_search_patterns.py::TestSimilaritySearchPatterns::test_python_scripts_compile PASSED [100%]\n\n=================================== FAILURES ===================================\n____________ TestSimilaritySearchPatterns.test_documentation_exists ____________\n../tests/test_similarity_search_patterns.py:56: in test_documentation_exists\n    assert found, \"No documentation found\"\nE   AssertionError: No documentation found\nE   assert False\n------ generated xml file: /tmp/rgkp-e38fce0bb2674ce68d226c6304a7cf34.xml ------\n=========================== short test summary info ============================\nFAILED ../tests/test_similarity_search_patterns.py::TestSimilaritySearchPatterns::test_documentation_exists\n========================= 1 failed, 9 passed in 36.72s =========================\n",
+      "stderr": "",
+      "status": "fail",
+      "passed": 9,
+      "failed": 1,
+      "errors": 0,
+      "skipped": 0,
+      "pass_rate": 0.9,
+      "min_pass_rate": 1.0
+    }
+  ],
+  "verifier_sha256": {
+    "test_similarity_search_patterns.py": "0815536cc001813401d52e3e6b6c06ff2885c227afdbfd430a51582aa3ccd2e1",
+    "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+  }
+}

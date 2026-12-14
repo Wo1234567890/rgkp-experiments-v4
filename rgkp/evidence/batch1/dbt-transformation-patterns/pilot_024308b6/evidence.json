@@ -1,0 +1,6 @@
+{
+  "instance_id": "batch1/dbt-transformation-patterns",
+  "repository_url": "https://github.com/dbt-labs/dbt-core",
+  "repository_commit": "984005a5ea1f745ecc3238616deebe6d154894fc",
+  "gap_evidence": []
+}

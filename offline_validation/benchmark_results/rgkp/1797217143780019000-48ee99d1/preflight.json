@@ -1,0 +1,1545 @@
+[
+  {
+    "task_id": "add-admin-api-endpoint",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "abc174e8acb8070e2ecf98ea21952db72cf46a72b696160e7dd26f5784f218d0",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "56a3ec2fb2474025da9541c924b207db98737322",
+    "replayed_patch_sha": "abc174e8acb8070e2ecf98ea21952db72cf46a72b696160e7dd26f5784f218d0",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": " M ghost/core/core/server/api/endpoints/index.js\n M ghost/core/core/server/web/api/endpoints/admin/routes.js\n?? ghost/core/core/server/api/endpoints/audit-logs.js\n?? ghost/core/core/server/data/migrations/versions/6.8/2025-12-13-01-00-00-add-audit-logs-table.js\n?? ghost/core/core/server/models/audit-log.js\n?? ghost/core/test/e2e-api/admin/audit-logs.test.js\n",
+    "verifier_sha256": {
+      "test_add_admin_api_endpoint.py": "28227537166fbe6e0c86a82338f3aadac3c72f4e202a4cf4466a645e93ad048a",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_add_admin_api_endpoint.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 600
+        }
+      }
+    ],
+    "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+  },
+  {
+    "task_id": "add-malli-schemas",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "7c15e5fd5d4e7e59f036e266d66f79ef6cbb5cb50afedf010d475fb678994820",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "d8bb291939a60c44d8ba6eb7bb132a5e0f271cf1",
+    "replayed_patch_sha": "e8f7365b25e03648e6c26786af51756cd0b8a3cd7db0a809038bdc972ef56db8",
+    "patch_byte_identical": false,
+    "patch_content_verified": true,
+    "restored_status": " M src/metabase/pulse/api/alert.clj\n?? test/metabase/api/alert_malli_test.clj\n",
+    "verifier_sha256": {
+      "test_add_malli_schemas.py": "e10c4215d545d5964b970e766723705289e7748e67c998e75111110ce4bbe200",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_add_malli_schemas.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 600
+        }
+      }
+    ],
+    "image_id": "sha256:d53c9aedbaaf7e360622af38d4ec2a348466ed9aa35886340960d71424d09ebc"
+  },
+  {
+    "task_id": "analytics-events",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "6c8de6962d8e3b263e5923c948e204e4ccca163951fcb94e0456af850ae901f9",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "d8bb291939a60c44d8ba6eb7bb132a5e0f271cf1",
+    "replayed_patch_sha": "4d5e5b09d2e50e8c25ea561344f4a1a5ea72ba83c5ec0ad8053f12a838b3449e",
+    "patch_byte_identical": false,
+    "patch_content_verified": true,
+    "restored_status": " M frontend/src/metabase-types/analytics/index.ts\n M frontend/src/metabase-types/analytics/schema.ts\n M frontend/src/metabase/lib/analytics.ts\n?? frontend/src/metabase-types/analytics/user-behavior.ts\n?? frontend/test/metabase/lib/analytics.test.ts\n",
+    "verifier_sha256": {
+      "test_analytics_events.py": "c7bebd63cc9640c2b042bfe5586d698b3394f478de4271e0a3fb069e775d5359",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_analytics_events.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        }
+      }
+    ],
+    "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+  },
+  {
+    "task_id": "analyze-ci",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "20aca26de0940e469842117843cb4451369e5f4169a189e3d44d0537865b579d",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "6cabd8cddd3bfb4657c19ef7119b3293f7866bce",
+    "replayed_patch_sha": "d06c95cab8b35124f6c5d27186c0026b26dcda63f0a7c708693410585ba490b7",
+    "patch_byte_identical": false,
+    "patch_content_verified": true,
+    "restored_status": "?? scripts/analyze_ci_failures.py\n",
+    "verifier_sha256": {
+      "test_analyze_ci.py": "1c047da683f24faa8114314d5b49396e660268a49aaaa743dc5faa89b5fa8f6b",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_analyze_ci.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 120
+        }
+      }
+    ],
+    "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+  },
+  {
+    "task_id": "bash-defensive-patterns",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "c226680a8ff936a0b4d636354c40e175d688fdc23bb8cc34721956e6d5303b0d",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "cd41f794383b6159757575c9debbf198426b21aa",
+    "replayed_patch_sha": "c226680a8ff936a0b4d636354c40e175d688fdc23bb8cc34721956e6d5303b0d",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "?? test/common_utils.sh\n?? test/safe_backup.sh\n",
+    "verifier_sha256": {
+      "test_bash_defensive_patterns.py": "dc0c9384b1242e414c4a68ffd5ecce306e05a29def2b97938aeed16caca8cb19",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_bash_defensive_patterns.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 600
+        }
+      }
+    ],
+    "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+  },
+  {
+    "task_id": "bazel-build-optimization",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "cca38cb9d3b46e92ea008eea8dfef701efdcbb6b",
+    "replayed_patch_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "",
+    "verifier_sha256": {
+      "test_bazel_build_optimization.py": "c1dd5423921cab529ee74d084a73ffd0ea2f8c1e4c9289ac417e1805444a413c",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L1",
+        "method": "build_check",
+        "enabled": true,
+        "params": {
+          "build_command": "cd examples/python-bazel && bazel build //...",
+          "expected_exit_code": 0,
+          "timeout": 600
+        }
+      },
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_bazel_build_optimization.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        }
+      }
+    ],
+    "image_id": "sha256:a6983304d5133af69d0e4d0735b5db4d29c49d333adbf0a7d6e1a197678957bd"
+  },
+  {
+    "task_id": "changelog-automation",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "0c448d2821102ae9bf37516950d5d84f686872e568ff33044a3af40749ccb44d",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "5a0cbdb6860ffc449e838541faf3f24e10d75722",
+    "replayed_patch_sha": "0c448d2821102ae9bf37516950d5d84f686872e568ff33044a3af40749ccb44d",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "?? examples/advanced_config/.github_changelog_generator\n?? examples/advanced_config/CHANGELOG.md\n?? examples/advanced_config/README.md\n",
+    "verifier_sha256": {
+      "test_changelog_automation.py": "3ef56acb699dc34333a787d71bf48ff4173b582ad4d161cc090594c7091fd0f8",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_changelog_automation.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        }
+      }
+    ],
+    "image_id": "sha256:88ff7d856c0fc5b3cda6218d2ec3d6137524b1da656d7dfaadfad78abe4e1774"
+  },
+  {
+    "task_id": "clojure-write",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "e6e8e9d13d56e23ed5f3558be9a348e4368ba49a9dcc1b299e4402d47c2d2607",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "d8bb291939a60c44d8ba6eb7bb132a5e0f271cf1",
+    "replayed_patch_sha": "a4549319bd9a30a2ac2c9fa4262b54b3e96d7727c94e12afd9b9854746a7d1a5",
+    "patch_byte_identical": false,
+    "patch_content_verified": true,
+    "restored_status": " M src/metabase/query_processor/api.clj\n M src/metabase/query_processor/postprocess.clj\n M src/metabase/server/settings.clj\n?? src/metabase/query_processor/middleware/currency_formatter.clj\n?? test/metabase/query_processor/middleware/currency_formatter_test.clj\n",
+    "verifier_sha256": {
+      "test_clojure_write.py": "063a98d20cf30eb20c885354d18bb510a99e8e1bb9cc8437781fadd315ae9872",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_clojure_write.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 600
+        }
+      }
+    ],
+    "image_id": "sha256:d53c9aedbaaf7e360622af38d4ec2a348466ed9aa35886340960d71424d09ebc"
+  },
+  {
+    "task_id": "creating-financial-models",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "82d88b3e54b53fb9529ac23851bfa5349f8dd49bff66fa440dc149a35402d606",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "d570a9170894671bfeac9e815977f7e26ad46c05",
+    "replayed_patch_sha": "82d88b3e54b53fb9529ac23851bfa5349f8dd49bff66fa440dc149a35402d606",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": " M Examples/CMakeLists.txt\n?? Examples/DCFValuation/CMakeLists.txt\n?? Examples/DCFValuation/DCFDemo.cpp\n?? Examples/DCFValuation/README.md\n",
+    "verifier_sha256": {
+      "test_creating_financial_models.py": "7a22af77e2f69a24527e36f4fed4e7ec187f798891a0093eeb3c72b9fde128e8",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L1",
+        "method": "build_check",
+        "enabled": true,
+        "params": {
+          "build_command": "cmake -DCMAKE_BUILD_TYPE=Release -B build && cmake --build build --target quantlib-test-suite",
+          "expected_exit_code": 0,
+          "timeout": 3600
+        }
+      },
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_creating_financial_models.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 600
+        }
+      }
+    ],
+    "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+  },
+  {
+    "task_id": "dbt-transformation-patterns",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "a735300783f875e4e251661d2849cd897942d3d006f56120413b0b6de7bf002c",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "984005a5ea1f745ecc3238616deebe6d154894fc",
+    "replayed_patch_sha": "a735300783f875e4e251661d2849cd897942d3d006f56120413b0b6de7bf002c",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "?? core/dbt/tests/staging/positive_amounts.sql\n?? core/dbt/tests/staging/schema.yml\n?? core/dbt/tests/staging/stg_orders.sql\n?? tests/functional/staging/__init__.py\n?? tests/functional/staging/fixtures.py\n?? tests/functional/staging/test_stg_orders.py\n",
+    "verifier_sha256": {
+      "test_dbt_transformation_patterns.py": "46fb6d31cd51fc565878444eafddf4b1593307e57f2a9ffcdaba293b8810b30f",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_dbt_transformation_patterns.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 600
+        }
+      }
+    ],
+    "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+  },
+  {
+    "task_id": "distributed-tracing",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "978630174b169542680703aeec9dedea43d695601f504c9b5a6181018075e6aa",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "01ca8295bb51a66326354322b829b1e2cd2cf7aa",
+    "replayed_patch_sha": "978630174b169542680703aeec9dedea43d695601f504c9b5a6181018075e6aa",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "?? examples/pipeline-demo/README.md\n?? examples/pipeline-demo/config.yaml\n?? examples/pipeline-demo/docker-compose.yaml\n?? examples/pipeline-demo/prometheus.yaml\n",
+    "verifier_sha256": {
+      "test_distributed_tracing.py": "06ca07ccb64743579cd50fb9d932f5e85beb226336d3a6bdef0c46510220cfa2",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L1",
+        "method": "build_check",
+        "enabled": true,
+        "params": {
+          "build_command": "go build ./...",
+          "expected_exit_code": 0,
+          "timeout": 300
+        }
+      },
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_distributed_tracing.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        }
+      }
+    ],
+    "image_id": "sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966"
+  },
+  {
+    "task_id": "django-patterns",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "de28a5ea3fb16e6012b34a5bb710f8f05acc3ee0d1d691cd5a9d3fe5d4fec596",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "b6051eb07680de7b1f5609f4bee706b6ceb6de92",
+    "replayed_patch_sha": "de28a5ea3fb16e6012b34a5bb710f8f05acc3ee0d1d691cd5a9d3fe5d4fec596",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": " M saleor/plugins/manager.py\n M saleor/warehouse/models.py\n?? saleor/warehouse/apps.py\n?? saleor/warehouse/migrations/0036_stock_low_stock_threshold.py\n?? saleor/warehouse/signals.py\n?? saleor/warehouse/tests/test_low_stock.py\n",
+    "verifier_sha256": {
+      "test_django_patterns.py": "f70696b4a557275134391f4e975c171274dd7944225972fdba4ac75d31b98d59",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_django_patterns.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        }
+      }
+    ],
+    "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+  },
+  {
+    "task_id": "fix",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "5f292188e9b427a96d3573b29e5677e4cdce58ea",
+    "replayed_patch_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "",
+    "verifier_sha256": {
+      "test_fix.py": "fa2157b0c65b1372e56e1323fdb872455ce1ad1695c24590eed78caf7c58d5f3",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_fix.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 600
+        }
+      }
+    ],
+    "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+  },
+  {
+    "task_id": "github-actions-templates",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "94568fad5d1a149e8e509d4a7026228e67dc6beeaac3931a3f54a17398a1c250",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "affda94109f2228d5a7f542a28d23272ae31e00b",
+    "replayed_patch_sha": "94568fad5d1a149e8e509d4a7026228e67dc6beeaac3931a3f54a17398a1c250",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "?? ci/properties/python-pytest.properties.json\n?? ci/python-pytest.yml\n",
+    "verifier_sha256": {
+      "test_github_actions_templates.py": "1403dca1ee2215426999eb1cef6f216be740587f3cf7c266cb17f48a2121d704",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_github_actions_templates.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 60
+        }
+      }
+    ],
+    "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+  },
+  {
+    "task_id": "gitlab-ci-patterns",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "564e9482c4df4f0dddd761d24391d2f9165d8ad8bf5cbb6c6ac7dd8b76497d0d",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "d91b0b33f4c63b5f4b7307059a9b70d9b82a7b41",
+    "replayed_patch_sha": "aee63766140a61cc993afac6bb539658d62f94feba2d5a877b5894512ec35162",
+    "patch_byte_identical": false,
+    "patch_content_verified": true,
+    "restored_status": " M lib/gitlab/ci/templates/Security/Dependency-Scanning.gitlab-ci.yml\n M lib/gitlab/ci/templates/Security/SAST.gitlab-ci.yml\n M lib/gitlab/ci/templates/Security/Secret-Detection.gitlab-ci.yml\n",
+    "verifier_sha256": {
+      "test_gitlab_ci_patterns.py": "2912aa372a45c42f14a1c719c02a8c77c24007c6dc576331e28d63fad331160e",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_gitlab_ci_patterns.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 600
+        }
+      }
+    ],
+    "image_id": "sha256:88ff7d856c0fc5b3cda6218d2ec3d6137524b1da656d7dfaadfad78abe4e1774"
+  },
+  {
+    "task_id": "gitops-workflow",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "e8e2b0886df339681cfce2d98d125ec4c2dc66e7a19400d8aae018a33cc7335c",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "d9f51d047dbb2e3184539ca40740f7b6f808f8d7",
+    "replayed_patch_sha": "e8e2b0886df339681cfce2d98d125ec4c2dc66e7a19400d8aae018a33cc7335c",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "?? hack/gitops-demo/apps/base/deployment.yaml\n?? hack/gitops-demo/apps/base/kustomization.yaml\n?? hack/gitops-demo/apps/base/service.yaml\n?? hack/gitops-demo/apps/overlays/dev/kustomization.yaml\n?? hack/gitops-demo/apps/overlays/dev/patch-replicas.yaml\n?? hack/gitops-demo/clusters/dev/flux-system/gotk-components.yaml\n?? hack/gitops-demo/clusters/dev/flux-system/kustomization.yaml\n?? hack/verify-gitops-demo.sh\n",
+    "verifier_sha256": {
+      "test_gitops_workflow.py": "0c17475659da5748be97cfe2a11db549f284ba6dc6b8af7a53fd46d31638f052",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L1",
+        "method": "build_check",
+        "enabled": true,
+        "params": {
+          "build_command": "go build ./...",
+          "expected_exit_code": 0,
+          "timeout": 300
+        }
+      },
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_gitops_workflow.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 120
+        }
+      }
+    ],
+    "image_id": "sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966"
+  },
+  {
+    "task_id": "grafana-dashboards",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "12d25037aae5b21ed0e7ba368f7ae3a44b8f4fa9c9fb016192bb5118a6d37f05",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "311636cc570127168117962c2f4e258a09d5eb2b",
+    "replayed_patch_sha": "465187941d4af7ef26bbd9a9b09e73733e27b4b6b6d5cdc54a60e3ecdb6913dc",
+    "patch_byte_identical": false,
+    "patch_content_verified": true,
+    "restored_status": "?? devenv/dev-dashboards/infra/service_metrics.json\n?? devenv/provisioning/dashboards/infra.yaml\n?? devenv/provisioning/datasources/prometheus.yaml\n",
+    "verifier_sha256": {
+      "test_grafana_dashboards.py": "8afaebcd46980350db575925697068f15267fc686dd8486e233d3f0affc69b03",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L1",
+        "method": "build_check",
+        "enabled": true,
+        "params": {
+          "build_command": "go build ./...",
+          "expected_exit_code": 0,
+          "timeout": 600
+        }
+      },
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_grafana_dashboards.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        }
+      }
+    ],
+    "image_id": "sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966"
+  },
+  {
+    "task_id": "implementing-agent-modes",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "bd11a17df222b9b881f814dd37b1a3dedbc0fe727c56c705cc2bf5108294a6a9",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "ded7ef313da2a3b04ff0af9e781619a30dae3517",
+    "replayed_patch_sha": "86b0f3fac785ff335fa5a5aee17cbce0c52acaa5d41d041a48db82d0ced4b6c7",
+    "patch_byte_identical": false,
+    "patch_content_verified": true,
+    "restored_status": " M posthog/api/capture.py\n M posthog/urls.py\n?? posthog/settings/batch_config.py\n?? posthog/tests/__init__.py\n?? posthog/tests/test_batch_capture.py\n",
+    "verifier_sha256": {
+      "test_implementing_agent_modes.py": "3e3251bc3fcabfaba8de3e1e4b52b40d6471e7a527375dfb57522a65c3f98a51",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_implementing_agent_modes.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        }
+      }
+    ],
+    "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+  },
+  {
+    "task_id": "implementing-jsc-classes-zig",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "abc8b1275f696a90e9b028972bb1cb22594c92a34802c949eef745a854b75ccd",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "2e610b1402f5cc17f11803b01b87cbc59f563fab",
+    "replayed_patch_sha": "abc8b1275f696a90e9b028972bb1cb22594c92a34802c949eef745a854b75ccd",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "?? src/bun.js/api/BunHash.classes.ts\n?? src/bun.js/api/BunHash.zig\n?? test/js/bun/hash/hash.test.ts\n",
+    "verifier_sha256": {
+      "test_implementing_jsc_classes_zig.py": "0cd3ed78905dd645f4cdea5cc3c1f8402c54b1a12cce82c75971f0aee695f731",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L1",
+        "method": "build_check",
+        "enabled": true,
+        "params": {
+          "build_command": "bun run build",
+          "expected_exit_code": 0,
+          "timeout": 3600
+        }
+      },
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_implementing_jsc_classes_zig.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 600
+        }
+      }
+    ],
+    "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+  },
+  {
+    "task_id": "istio-traffic-management",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "06043109f4251c1e4991b7ed1c3ac6b5d7e5448edb0c044b2af6284bc19cc4fd",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "f9e2236290e696a1ffae4c6c4e41ec3253fafb1e",
+    "replayed_patch_sha": "06043109f4251c1e4991b7ed1c3ac6b5d7e5448edb0c044b2af6284bc19cc4fd",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "?? samples/canary-demo/deployments.yaml\n?? samples/canary-demo/destination-rule.yaml\n?? samples/canary-demo/gateway.yaml\n?? samples/canary-demo/verify.sh\n?? samples/canary-demo/virtual-service.yaml\n",
+    "verifier_sha256": {
+      "test_istio_traffic_management.py": "85b9de89b818969cd6a4ccb09355e2daa970098816e390fa09d41fbbb71406ca",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_istio_traffic_management.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 120
+        }
+      }
+    ],
+    "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+  },
+  {
+    "task_id": "k8s-manifest-generator",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "c534d3394f9b16d50422036866fc41a79dff971bfdb356d78151203ca1771e3b",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "29bf16c673061f95dedeb502f5700cedc9cfe1f8",
+    "replayed_patch_sha": "c534d3394f9b16d50422036866fc41a79dff971bfdb356d78151203ca1771e3b",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "?? examples/multi-env/base/deployment.yaml\n?? examples/multi-env/base/kustomization.yaml\n?? examples/multi-env/base/service.yaml\n?? examples/multi-env/overlays/dev/kustomization.yaml\n?? examples/multi-env/overlays/production/hpa.yaml\n?? examples/multi-env/overlays/production/kustomization.yaml\n?? examples/multi-env/overlays/staging/kustomization.yaml\n",
+    "verifier_sha256": {
+      "test_k8s_manifest_generator.py": "079a4bbdb9d4bd0bc863bf6eb207fa8c16f227035a1d9d39b4d461508060a29c",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L1",
+        "method": "build_check",
+        "enabled": true,
+        "params": {
+          "build_command": "go build ./...",
+          "expected_exit_code": 0,
+          "timeout": 300
+        }
+      },
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_k8s_manifest_generator.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 60
+        }
+      }
+    ],
+    "image_id": "sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966"
+  },
+  {
+    "task_id": "langsmith-fetch",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "509d31e6362dd6a8d835cac99f9cb2797c932fe70f5775a263ec376a4998d263",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "replayed_patch_sha": "509d31e6362dd6a8d835cac99f9cb2797c932fe70f5775a263ec376a4998d263",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "?? examples/__init__.py\n?? examples/langsmith_fetch.py\n",
+    "verifier_sha256": {
+      "test_langsmith_fetch.py": "8550611c629c940fe50c788d51b15b7aa3f7964a0ab4c8d821c9b9a19d47d550",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_langsmith_fetch.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        }
+      }
+    ],
+    "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+  },
+  {
+    "task_id": "llm-evaluation",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "3556e133a37e4df8e70d88906da478e8699311205964d789ea24e4b5901d96a0",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "2fd9c305bf6bbcdcd0e86fb5069e185de29f0e41",
+    "replayed_patch_sha": "3556e133a37e4df8e70d88906da478e8699311205964d789ea24e4b5901d96a0",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "?? scripts/examples/eval_config.yaml\n?? scripts/examples/llm_eval_demo.py\n",
+    "verifier_sha256": {
+      "test_llm_evaluation.py": "8d69e303ac65695ad6cea1ae545464736fd0b2da7bd7a027ed96211fbe69c861",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_llm_evaluation.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        }
+      }
+    ],
+    "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+  },
+  {
+    "task_id": "mcp-builder",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "ec90ed2bee4f9f0c80d28f256dd6ca8ce04c861b22daacef683b61ddabd899f8",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "f4244583a6af9425633e433a3eec000d23f4e011",
+    "replayed_patch_sha": "ec90ed2bee4f9f0c80d28f256dd6ca8ce04c861b22daacef683b61ddabd899f8",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "?? src/markdown-sqlite/__tests__/index.test.ts\n?? src/markdown-sqlite/index.ts\n?? src/markdown-sqlite/package.json\n?? src/markdown-sqlite/tsconfig.json\n?? src/markdown-sqlite/vitest.config.ts\n",
+    "verifier_sha256": {
+      "test_mcp_builder.py": "0d8690aecf1610e281c5f675f5986d3a59d03d09d9ca107f6f7445fa3e8c4f0d",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L1",
+        "method": "build_check",
+        "enabled": true,
+        "params": {
+          "build_command": "cd src/markdown-sqlite && npm run build",
+          "expected_exit_code": 0,
+          "timeout": 300
+        }
+      },
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_mcp_builder.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        }
+      }
+    ],
+    "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+  },
+  {
+    "task_id": "nx-workspace-patterns",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "1f754e3ab66106197280ff4d41b74b2c0cb1278d3016c63f55675e30eef2a2e7",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "b3cb4d826144ceadce28dda7f614fd357bc61fd0",
+    "replayed_patch_sha": "1f754e3ab66106197280ff4d41b74b2c0cb1278d3016c63f55675e30eef2a2e7",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "?? examples/nx-demo/README.md\n?? examples/nx-demo/nx.json\n?? examples/nx-demo/package.json\n?? examples/nx-demo/packages/my-lib/package.json\n?? examples/nx-demo/packages/my-lib/project.json\n?? examples/nx-demo/packages/my-lib/src/index.ts\n?? examples/nx-demo/tools/generators/my-generator/generators.json\n?? examples/nx-demo/tools/generators/my-generator/index.ts\n?? examples/nx-demo/tools/generators/my-generator/package.json\n?? examples/nx-demo/tools/generators/my-generator/schema.json\n?? examples/nx-demo/tsconfig.json\n",
+    "verifier_sha256": {
+      "test_nx_workspace_patterns.py": "57a2434e5a6a06f17f97b0af0ef65a9f152dca43c805bb83456fe9231d1869dd",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L1",
+        "method": "build_check",
+        "enabled": true,
+        "params": {
+          "build_command": "pnpm install && pnpm build",
+          "expected_exit_code": 0,
+          "timeout": 600
+        }
+      },
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_nx_workspace_patterns.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 600
+        }
+      }
+    ],
+    "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+  },
+  {
+    "task_id": "prometheus-configuration",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "e0f10794958065b03285fa349d7c724c1164354e49b7e6f105f1bb19ccc28d87",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "df61021436e3aa53917a76ae8a4599d2c7fe6097",
+    "replayed_patch_sha": "e0f10794958065b03285fa349d7c724c1164354e49b7e6f105f1bb19ccc28d87",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": " M config/config_test.go\n?? config/testdata/multi_job.good.yml\n?? documentation/examples/multi-job-prometheus.yml\n",
+    "verifier_sha256": {
+      "test_prometheus_configuration.py": "cff27fad8277c607e7d570314343a58fd139310709be0fd74f069937109f21dc",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L1",
+        "method": "build_check",
+        "enabled": true,
+        "params": {
+          "build_command": "go build ./...",
+          "expected_exit_code": 0,
+          "timeout": 600
+        }
+      },
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_prometheus_configuration.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        }
+      }
+    ],
+    "image_id": "sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966"
+  },
+  {
+    "task_id": "prompt-engineering-patterns",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "90835e3a5b4e0b9ac37ce24e5fb3b224d6bba6c95c91992874cf5538543670be",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "replayed_patch_sha": "90835e3a5b4e0b9ac37ce24e5fb3b224d6bba6c95c91992874cf5538543670be",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "?? examples/prompt_templates/code_generation_prompts.json\n?? examples/prompt_templates/conversational_prompts.json\n?? examples/prompt_templates/evaluation_prompts.json\n?? examples/prompt_templates/extraction_prompts.json\n?? examples/prompt_templates/instruction_prompts.json\n?? examples/prompt_templates/schemas.json\n?? examples/prompt_templates/translation_prompts.json\n?? scripts/run_prompt_eval.py\n?? tests/test_prompt_eval.py\n",
+    "verifier_sha256": {
+      "test_prompt_engineering_patterns.py": "9f0982908a27d61f759efdb25a0e93bc6e0ba8bb8ab436239d6ccddc4f7b8317",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_prompt_engineering_patterns.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        }
+      }
+    ],
+    "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+  },
+  {
+    "task_id": "python-anti-patterns",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "3890a521ec89d95bb0ee16414dafa18ee83a43f01a4720099d4b1d46b89533ea",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "207651ee6055aabd0d9cdeac2e00140cdc208d44",
+    "replayed_patch_sha": "3890a521ec89d95bb0ee16414dafa18ee83a43f01a4720099d4b1d46b89533ea",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": " M boltons/iterutils.py\n M boltons/strutils.py\n",
+    "verifier_sha256": {
+      "test_python_anti_patterns.py": "b09a0ce0b57b6ca5642bfeb62245bbbb8b81f17d273847138635f0d805234237",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_python_anti_patterns.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        }
+      }
+    ],
+    "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+  },
+  {
+    "task_id": "python-background-jobs",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "df853a7cfce91800c669e38df65662ae8c8e41c6e4dede4b26ddd1774dbdd10d",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "c38600d429eb0d457ce57ae4ec6b52fe9e40a28d",
+    "replayed_patch_sha": "df853a7cfce91800c669e38df65662ae8c8e41c6e4dede4b26ddd1774dbdd10d",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "?? examples/transcoding/__init__.py\n?? examples/transcoding/tasks.py\n?? examples/transcoding/workflow.py\n?? t/unit/tasks/test_transcoding.py\n",
+    "verifier_sha256": {
+      "test_python_background_jobs.py": "78246fddc22a2adff0426e7f612f1326ac3a2cdab77d96aff91f1365f296656e",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_python_background_jobs.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        }
+      }
+    ],
+    "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+  },
+  {
+    "task_id": "python-configuration",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "b462e201416b57d3b66bba9666d7d1917af0e3380f271e9f3e2f1b4aafdcb1de",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "937d3075f9456dfcdfe2e1f6bc3b8b7b9a6c6cad",
+    "replayed_patch_sha": "b462e201416b57d3b66bba9666d7d1917af0e3380f271e9f3e2f1b4aafdcb1de",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "?? docs_src/settings/tutorial001.py\n?? docs_src/settings/tutorial001_test.py\n",
+    "verifier_sha256": {
+      "test_python_configuration.py": "55e2a4c9965b6a53ee7fe839512c1418ee3259edf73aa7855f7555b5ad9725e9",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_python_configuration.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        }
+      }
+    ],
+    "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+  },
+  {
+    "task_id": "python-observability",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "ccfb2d884e531aa086dceb3f1047f83458f53bacb020a6802b263eaf76a278fe",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "742593b01f47cc47a8bc8d8f3057297258357192",
+    "replayed_patch_sha": "ccfb2d884e531aa086dceb3f1047f83458f53bacb020a6802b263eaf76a278fe",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "?? docs/examples/observability_demo.py\n",
+    "verifier_sha256": {
+      "test_python_observability.py": "bf85f6f844b3937aa1d8c63cdbf1ff84a809eb20b7137f3b7f55b098ae072aa9",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_python_observability.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        }
+      }
+    ],
+    "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+  },
+  {
+    "task_id": "python-packaging",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "47d1726bb01a3132f320aaa9d72fffd05b7f468c0c2c210089561f1791b901ff",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "5d3ab595f9e1d564e7c48a2253c96ac38444ae63",
+    "replayed_patch_sha": "47d1726bb01a3132f320aaa9d72fffd05b7f468c0c2c210089561f1791b901ff",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "?? scripts/demo_packaging.py\n?? tests/test_version_edge_cases.py\n",
+    "verifier_sha256": {
+      "test_python_packaging.py": "a81feadd8ae9c7742b44298317f96d352f7d744bd70cd573752e0d36ff99fba2",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_python_packaging.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        }
+      }
+    ],
+    "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+  },
+  {
+    "task_id": "python-performance-optimization",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "e2c1c88811393f5fdb462a58a3acd3e6e6587c69bf402e0105e61ae8dfe5da6e",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "5e14e32f8d43be38cf538cd104531494f508c6d4",
+    "replayed_patch_sha": "e2c1c88811393f5fdb462a58a3acd3e6e6587c69bf402e0105e61ae8dfe5da6e",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "?? examples/profiling_targets/README.md\n?? examples/profiling_targets/cpu_bound.py\n?? examples/profiling_targets/io_bound.py\n?? scripts/analyze_profile.py\n",
+    "verifier_sha256": {
+      "test_python_performance_optimization.py": "9a3f967ed27786fce8e3a48f4f3ad2c31095a89b975dbeb0e3bb9300008eef8a",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L1",
+        "method": "build_check",
+        "enabled": true,
+        "params": {
+          "build_command": "cargo build --release",
+          "expected_exit_code": 0,
+          "timeout": 600
+        }
+      },
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_python_performance_optimization.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        }
+      }
+    ],
+    "image_id": "sha256:5f29f0a207963760087f3beccdc6cd287d79fb023eaff605c02ae12afa2f44d3"
+  },
+  {
+    "task_id": "python-resilience",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "c059c39f8738b76f938522e98f89a0839b1e48cab3515535f65ed9ed664a5ec0",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+    "replayed_patch_sha": "c059c39f8738b76f938522e98f89a0839b1e48cab3515535f65ed9ed664a5ec0",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "?? httpx/_transports/resilient.py\n",
+    "verifier_sha256": {
+      "test_python_resilience.py": "dac427fe07692d03d9d1fc92f83d9912198df9b56208207431cef0b9b8d94c13",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_python_resilience.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        }
+      }
+    ],
+    "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+  },
+  {
+    "task_id": "rag-implementation",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "54ab7562579c10baf4d7dee2dd1f2f93ae086cd8a8f0b8fb9c05e37a94e26821",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "replayed_patch_sha": "54ab7562579c10baf4d7dee2dd1f2f93ae086cd8a8f0b8fb9c05e37a94e26821",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "?? examples/00_START_HERE.md\n?? examples/FILES.md\n?? examples/README.md\n?? examples/rag_advanced.py\n?? examples/rag_config.yaml\n?? examples/rag_config_loader.py\n?? examples/rag_demo.py\n?? examples/test_rag_demo.py\n",
+    "verifier_sha256": {
+      "test_rag_implementation.py": "780d3ac554e064297cd020f8aae3ee078fc25bb5498c7f6fc5541b2a3814d726",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_rag_implementation.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        }
+      }
+    ],
+    "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+  },
+  {
+    "task_id": "risk-metrics-calculation",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "ecfe55f7bcf7d3b16c1d40baff9687f4954e6b04e18ffc48df001059dccc3140",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "4b901f6d73aa02ceb6d04b7d83502e5c6f2e81aa",
+    "replayed_patch_sha": "ecfe55f7bcf7d3b16c1d40baff9687f4954e6b04e18ffc48df001059dccc3140",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "?? examples/risk_metrics_demo.py\n?? pyfolio/tests/test_risk_metrics.py\n",
+    "verifier_sha256": {
+      "test_risk_metrics_calculation.py": "2c434204a6be521845e8c0fc322741153735332071ccc28a77ca09686d9ac4ae",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_risk_metrics_calculation.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        }
+      }
+    ],
+    "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+  },
+  {
+    "task_id": "security-review",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "7bac81d90a8fd0c6c53c5842063ea5722b2f4e7edd378355b60a933b84ab2594",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "b307200149ae92d0d95dfde82e320d5401148dcf",
+    "replayed_patch_sha": "7bac81d90a8fd0c6c53c5842063ea5722b2f4e7edd378355b60a933b84ab2594",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": " M api/serializers.py\n M api/tests.py\n M api/urls.py\n M api/views.py\n",
+    "verifier_sha256": {
+      "test_security_review.py": "68a5706aabebb14c56c6c94723038ce87e3e19075f2da1061e85179daf8a56e2",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_security_review.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 600
+        }
+      }
+    ],
+    "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+  },
+  {
+    "task_id": "service-mesh-observability",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "7cd756ee478a873fb7d6a1f46be5b478b50d58174b7b2f28798cf37ea5223190",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "00344cfe03011638f2ad7b2012ccc0969a1f0486",
+    "replayed_patch_sha": "7cd756ee478a873fb7d6a1f46be5b478b50d58174b7b2f28798cf37ea5223190",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "?? viz/metrics-api/examples/README.md\n?? viz/metrics-api/examples/tcp_metrics_demo.go\n?? viz/metrics-api/tcp_metrics_test.go\n",
+    "verifier_sha256": {
+      "test_service_mesh_observability.py": "63998905d9a88b1caab016686eed471b5d3526253bad2f88076d125e73576d1a",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L1",
+        "method": "build_check",
+        "enabled": true,
+        "params": {
+          "build_command": "go build ./viz/...",
+          "expected_exit_code": 0,
+          "timeout": 300
+        }
+      },
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_service_mesh_observability.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        }
+      }
+    ],
+    "image_id": "sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966"
+  },
+  {
+    "task_id": "similarity-search-patterns",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "5bf6b80d903c4386a92f6c3a1bc6d51a5e24986b8ac93f352c71602e0781514d",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "4bec0269ee2a32c8df31d4c7d97cde4971e5ba14",
+    "replayed_patch_sha": "5bf6b80d903c4386a92f6c3a1bc6d51a5e24986b8ac93f352c71602e0781514d",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "?? examples/requirements.txt\n?? examples/similarity_search_demo.py\n?? examples/test_vectors.json\n",
+    "verifier_sha256": {
+      "test_similarity_search_patterns.py": "0815536cc001813401d52e3e6b6c06ff2885c227afdbfd430a51582aa3ccd2e1",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L1",
+        "method": "build_check",
+        "enabled": true,
+        "params": {
+          "build_command": "make milvus",
+          "expected_exit_code": 0,
+          "timeout": 1200
+        }
+      },
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_similarity_search_patterns.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        }
+      }
+    ],
+    "image_id": "sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966"
+  },
+  {
+    "task_id": "slo-implementation",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "98dd2f33d857f90dab05ee328665c2cc31b4fa68f486a2c305cd6184362a81a2",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "771848d6b7eeccfebb939042f5aa27463ee5d426",
+    "replayed_patch_sha": "98dd2f33d857f90dab05ee328665c2cc31b4fa68f486a2c305cd6184362a81a2",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "?? slo_generator/backends/prometheus_availability.py\n?? slo_generator/utils/__init__.py\n?? slo_generator/utils/slo_config_validator.py\n?? tests/test_slo_implementation.py\n",
+    "verifier_sha256": {
+      "test_slo_implementation.py": "9aae00f2e15afa2fb88006231576bd8fd0ef5cf554a02b2ac7df7ec6d20815c1",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_slo_implementation.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        }
+      }
+    ],
+    "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+  },
+  {
+    "task_id": "spark-optimization",
+    "status": "READY",
+    "execution_complete": false,
+    "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "932f9f70d2e6b5495c80a6cc53397aa1343d342b",
+    "replayed_patch_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "",
+    "verifier_sha256": {
+      "test_spark_optimization.py": "7dfd7240a6da3f3c58a9f7e1439c429d68c9efdde6ecd94a7bb218fb83c60943",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L1",
+        "method": "build_check",
+        "enabled": true,
+        "params": {
+          "build_command": "./build/mvn -DskipTests package",
+          "expected_exit_code": 0,
+          "timeout": 3600
+        }
+      },
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_spark_optimization.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 600
+        }
+      }
+    ],
+    "image_id": "sha256:ff50205d6692184b5e0516e6e74637a94d590311f861b22dddab9c2cf7bb8355"
+  },
+  {
+    "task_id": "springboot-tdd",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "08de7d7f0da0ced1d55fba92af071863c1b03d987adf35594c32400079162f14",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "edf4db28affcc4741c79850a3d95bc3f177b5ff9",
+    "replayed_patch_sha": "08de7d7f0da0ced1d55fba92af071863c1b03d987adf35594c32400079162f14",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": " M src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java\n M src/main/resources/db/h2/schema.sql\n?? src/main/java/org/springframework/samples/petclinic/owner/WeightRecord.java\n?? src/main/java/org/springframework/samples/petclinic/owner/WeightRecordDto.java\n?? src/main/java/org/springframework/samples/petclinic/owner/WeightRecordRepository.java\n",
+    "verifier_sha256": {
+      "test_springboot_tdd.py": "50018c9884db59111b8d789bee2d9eb40ab59da9c2836da0798f3088d8430a5b",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L1",
+        "method": "build_check",
+        "enabled": true,
+        "params": {
+          "build_command": "./mvnw compile -DskipTests",
+          "expected_exit_code": 0,
+          "timeout": 600
+        }
+      },
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_springboot_tdd.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 600
+        }
+      }
+    ],
+    "image_id": "sha256:ff50205d6692184b5e0516e6e74637a94d590311f861b22dddab9c2cf7bb8355"
+  },
+  {
+    "task_id": "tdd-workflow",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "cdc9d8920ec6b11426edb089c2fafcc98a0d8ceb85decae494065ae8b124a184",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "a1a2d04ae69bd50aba9dac2783737dfda8f048c9",
+    "replayed_patch_sha": "cdc9d8920ec6b11426edb089c2fafcc98a0d8ceb85decae494065ae8b124a184",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "?? src/calculator.py\n",
+    "verifier_sha256": {
+      "test_tdd_workflow.py": "c5fc09cedf1d3cc6f1a4077cc6ea4ac30bac3db9a6ac18495991b6c0228adbf7",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_tdd_workflow.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        }
+      }
+    ],
+    "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+  },
+  {
+    "task_id": "turborepo",
+    "status": "READY",
+    "execution_complete": false,
+    "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "2e2f8c37bb705163831718aac69bc4c7ae1f7372",
+    "replayed_patch_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "",
+    "verifier_sha256": {
+      "test_turborepo.py": "e97d09d454fd1e85aca6be0767594881985426f9518e949df2145d793e6b9bc3",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L1",
+        "method": "build_check",
+        "enabled": true,
+        "params": {
+          "build_command": "cd examples/cache-demo && npm install && npm run build",
+          "expected_exit_code": 0,
+          "timeout": 600
+        }
+      },
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_turborepo.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        }
+      }
+    ],
+    "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+  },
+  {
+    "task_id": "v3-performance-optimization",
+    "status": "READY",
+    "execution_complete": false,
+    "patch_sha256": "8bfab0a5d7c82c4b4dd990a00c0207632908c30c4e4358e17668afde4b7469b6",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "abd9943b66704f650ea1485a17126cd3817d1b1d",
+    "replayed_patch_sha": "8bfab0a5d7c82c4b4dd990a00c0207632908c30c4e4358e17668afde4b7469b6",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "?? benchmarks/README_BENCHMARK.md\n?? benchmarks/benchmark_attention.py\n?? benchmarks/configs/benchmark_config.yaml\n?? examples/README_OPTIMIZATION.md\n?? examples/optimization_demo.py\n",
+    "verifier_sha256": {
+      "test_v3_performance_optimization.py": "ea6a9f50b34eead7b404d1e4d693dd0efdcc8978f9d245d44bcaf39bfab0ef1e",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L1",
+        "method": "build_check",
+        "enabled": true,
+        "params": {
+          "build_command": "pip install -e . && python -c 'import flash_attn'",
+          "expected_exit_code": 0,
+          "timeout": 1800
+        }
+      },
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_v3_performance_optimization.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 600
+        }
+      }
+    ],
+    "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+  },
+  {
+    "task_id": "vector-index-tuning",
+    "status": "READY",
+    "execution_complete": false,
+    "patch_sha256": "b1e060d7f7e0777147da97d97276c422bd4f226f13db45d1bcc041a4817e4af8",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "0759009bd7ddf290170c930c70a722badd05aa7d",
+    "replayed_patch_sha": "b1e060d7f7e0777147da97d97276c422bd4f226f13db45d1bcc041a4817e4af8",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "?? benchs/index_tuning_demo.py\n?? benchs/test_index_tuning_demo.py\n?? examples/index_tuning/QUICKSTART.md\n?? examples/index_tuning/README.md\n?? examples/index_tuning/STRUCTURE.md\n?? examples/index_tuning/__init__.py\n?? examples/index_tuning/custom_benchmark.py\n?? examples/index_tuning/example_flat_vs_ivf.py\n?? examples/index_tuning/example_hnsw_tuning.py\n?? examples/index_tuning/example_pq_compression.py\n",
+    "verifier_sha256": {
+      "test_vector_index_tuning.py": "edaec5b3ca1808fce712b9612d922255057f2d9612737701c9f7b031db4157b5",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L1",
+        "method": "build_check",
+        "enabled": true,
+        "params": {
+          "build_command": "cmake -B build && cmake --build build",
+          "expected_exit_code": 0,
+          "timeout": 1200
+        }
+      },
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_vector_index_tuning.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        }
+      }
+    ],
+    "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+  },
+  {
+    "task_id": "xlsx",
+    "status": "READY",
+    "execution_complete": false,
+    "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "c55988e4904d4337ce4c35ab8b7dc305bca9de23",
+    "replayed_patch_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "",
+    "verifier_sha256": {
+      "test_xlsx.py": "15087158dd8bc8791c1b6de8134a4b8c8c45ebc27953edab2c6a89c41310934b",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_xlsx.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        }
+      }
+    ],
+    "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+  }
+]

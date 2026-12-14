@@ -1,0 +1,12 @@
+{
+  "residual_units": [
+    {
+      "type": "execution_guidance",
+      "content": "In the POST/PUT body schema inside src/metabase/api/alert.clj, write `[:card_id ms/PositiveInt]` (no {:optional true}) to enforce the required positive-integer constraint, exactly as done for :id route params at src/metabase/notification/api/notification.clj line 235.",
+      "source_ids": [
+        "G1_KT2_EG1"
+      ],
+      "residual_id": "R1"
+    }
+  ]
+}

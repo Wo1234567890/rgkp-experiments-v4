@@ -1,0 +1,326 @@
+task_id,criterion,kind,status,detail
+add-admin-api-endpoint,required_path:ghost/core/core/server/api/endpoints/audit-logs.js,artifact,PASS,Present in restored snapshot
+add-admin-api-endpoint,syntax:ghost/core/core/server/api/endpoints/audit-logs.js,static,PASS,Parser accepted
+add-admin-api-endpoint,required_path:ghost/core/core/server/models/audit-log.js,artifact,PASS,Present in restored snapshot
+add-admin-api-endpoint,syntax:ghost/core/core/server/models/audit-log.js,static,PASS,Parser accepted
+add-admin-api-endpoint,required_path:ghost/core/core/server/web/api/endpoints/admin/routes.js,artifact,PASS,Present in restored snapshot
+add-admin-api-endpoint,syntax:ghost/core/core/server/web/api/endpoints/admin/routes.js,static,PASS,Parser accepted
+add-admin-api-endpoint,required_path:ghost/core/test/e2e-api/admin/audit-logs.test.js,artifact,PASS,Present in restored snapshot
+add-admin-api-endpoint,syntax:ghost/core/test/e2e-api/admin/audit-logs.test.js,static,PASS,Parser accepted
+add-admin-api-endpoint,remaining_core_requirements,coverage_gap,UNVERIFIED,"Independently exercise browse/read, pagination, response serialization, unauthenticated and non-admin denial; verify model schema and registration."
+add-malli-schemas,required_path:test/metabase/api/alert_malli_test.clj,artifact,PASS,Present in restored snapshot
+add-malli-schemas,remaining_core_requirements,coverage_gap,UNVERIFIED,"Locate actual alert namespace; independently exercise POST/PUT valid and invalid payloads, defaults, and persistence; do not assume task path is canonical."
+analytics-events,required_path:frontend/src/metabase/lib/analytics.ts,artifact,PASS,Present in restored snapshot
+analytics-events,required_path:frontend/test/metabase/lib/analytics.test.ts,artifact,PASS,Present in restored snapshot
+analytics-events,documented_command_1,execution_evidence,UNVERIFIED,Command failed or unavailable; inspect logs and distinguish infrastructure from implementation
+analytics-events,remaining_core_requirements,coverage_gap,UNVERIFIED,"Verify three event types, nested payload contract, timestamps and real tracking integration; compile with project dependencies."
+analyze-ci,required_path:scripts/analyze_ci_failures.py,artifact,PASS,Present in restored snapshot
+analyze-ci,syntax:scripts/analyze_ci_failures.py,static,PASS,Parser accepted
+analyze-ci,required_path:sample_pytest_output.log,artifact,UNVERIFIED,Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved
+analyze-ci,independent_cli_exit,independent,PASS,Controlled pytest log fixture
+analyze-ci,structured_acceptance_probe,independent,PASS,"Correct failed test, error type and stack summary from independent fixture"
+analyze-ci,remaining_core_requirements,coverage_gap,UNVERIFIED,Check supplied sample log and original CLI contract; independent injected pytest fixture checks extraction.
+bash-defensive-patterns,required_path:test/safe_backup.sh,artifact,PASS,Present in restored snapshot
+bash-defensive-patterns,syntax:test/safe_backup.sh,static,PASS,Parser accepted
+bash-defensive-patterns,required_path:test/common_utils.sh,artifact,PASS,Present in restored snapshot
+bash-defensive-patterns,syntax:test/common_utils.sh,static,PASS,Parser accepted
+bash-defensive-patterns,reject_nonexistent_input,independent,PASS,Invalid directory should not result in success; nonzero alone does not establish correct error handling
+bash-defensive-patterns,documented_command_1,execution_evidence,UNVERIFIED,Command failed or unavailable; inspect logs and distinguish infrastructure from implementation
+bash-defensive-patterns,remaining_core_requirements,coverage_gap,UNVERIFIED,"Review strict mode, quoting, cleanup, invalid directory handling, reusable logging and parsing; run backup with controlled temporary files."
+bazel-build-optimization,required_path:examples/python-bazel/WORKSPACE,artifact,UNVERIFIED,Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved
+bazel-build-optimization,required_path:examples/python-bazel/BUILD.bazel,artifact,UNVERIFIED,Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved
+bazel-build-optimization,required_path:examples/python-bazel/.bazelrc,artifact,UNVERIFIED,Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved
+bazel-build-optimization,required_path:examples/python-bazel/src/BUILD.bazel,artifact,UNVERIFIED,Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved
+bazel-build-optimization,required_path:examples/python-bazel/src/main.py,artifact,UNVERIFIED,Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved
+bazel-build-optimization,required_path:examples/python-bazel/tests/BUILD.bazel,artifact,UNVERIFIED,Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved
+bazel-build-optimization,documented_command_1,execution_evidence,UNVERIFIED,Command failed or unavailable; inspect logs and distinguish infrastructure from implementation
+bazel-build-optimization,documented_command_2,execution_evidence,UNVERIFIED,Command failed or unavailable; inspect logs and distinguish infrastructure from implementation
+bazel-build-optimization,remaining_core_requirements,coverage_gap,UNVERIFIED,"Verify hermetic toolchain and local/CI configuration, remote flags and actual build targets."
+changelog-automation,required_path:examples/advanced_config/.github_changelog_generator,artifact,PASS,Present in restored snapshot
+changelog-automation,required_path:examples/advanced_config/CHANGELOG.md,artifact,PASS,Present in restored snapshot
+changelog-automation,required_path:examples/advanced_config/README.md,artifact,PASS,Present in restored snapshot
+changelog-automation,documented_command_1,execution_evidence,UNVERIFIED,Command failed or unavailable; inspect logs and distinguish infrastructure from implementation
+changelog-automation,remaining_core_requirements,coverage_gap,UNVERIFIED,"Verify parser-compatible labels, section and header configuration, documentation and sample output."
+clojure-write,required_path:src/metabase/query_processor/middleware/currency_formatter.clj,artifact,PASS,Present in restored snapshot
+clojure-write,required_path:test/metabase/query_processor/middleware/currency_formatter_test.clj,artifact,PASS,Present in restored snapshot
+clojure-write,remaining_core_requirements,coverage_gap,UNVERIFIED,"Verify actual CSV/JSON export integration, configured rates, nulls, invalid settings and non-currency preservation with independent fixtures."
+creating-financial-models,required_path:Examples/DCFValuation/DCFDemo.cpp,artifact,PASS,Present in restored snapshot
+creating-financial-models,required_path:Examples/DCFValuation/CMakeLists.txt,artifact,PASS,Present in restored snapshot
+creating-financial-models,required_path:Examples/DCFValuation/README.md,artifact,PASS,Present in restored snapshot
+creating-financial-models,documented_command_1,execution_evidence,PASS,Exit 0
+creating-financial-models,documented_command_2,execution_evidence,UNVERIFIED,Command failed or unavailable; inspect logs and distinguish infrastructure from implementation
+creating-financial-models,remaining_core_requirements,coverage_gap,UNVERIFIED,"Check numerical NPV against independent fixed cash flows and verify terminal value, duration, convexity and sensitivity."
+dbt-transformation-patterns,required_path:tests/functional/staging/test_stg_orders.py,artifact,PASS,Present in restored snapshot
+dbt-transformation-patterns,syntax:tests/functional/staging/test_stg_orders.py,static,PASS,Parser accepted
+dbt-transformation-patterns,required_path:tests/functional/staging/fixtures.py,artifact,PASS,Present in restored snapshot
+dbt-transformation-patterns,syntax:tests/functional/staging/fixtures.py,static,PASS,Parser accepted
+dbt-transformation-patterns,documented_command_1,execution_evidence,UNVERIFIED,Command failed or unavailable; inspect logs and distinguish infrastructure from implementation
+dbt-transformation-patterns,remaining_core_requirements,coverage_gap,UNVERIFIED,"Independently compile/execute staging SQL, verify casts/source/materialization, schema descriptions and positive-amount failing rows."
+distributed-tracing,required_path:examples/pipeline-demo/config.yaml,artifact,PASS,Present in restored snapshot
+distributed-tracing,syntax:examples/pipeline-demo/config.yaml,static,PASS,Parser accepted
+distributed-tracing,required_path:examples/pipeline-demo/README.md,artifact,PASS,Present in restored snapshot
+distributed-tracing,structured_acceptance_probe,independent,PASS,Declared components and pipeline references checked; actual collector compatibility remains unverified without otelcol
+distributed-tracing,documented_command_1,execution_evidence,UNVERIFIED,Command failed or unavailable; inspect logs and distinguish infrastructure from implementation
+distributed-tracing,remaining_core_requirements,coverage_gap,UNVERIFIED,"Validate actual collector distribution compatibility, receiver/processor/exporter options and documentation."
+django-patterns,required_path:saleor/warehouse/models.py,artifact,PASS,Present in restored snapshot
+django-patterns,syntax:saleor/warehouse/models.py,static,PASS,Parser accepted
+django-patterns,required_path:saleor/warehouse/signals.py,artifact,PASS,Present in restored snapshot
+django-patterns,syntax:saleor/warehouse/signals.py,static,PASS,Parser accepted
+django-patterns,required_path:saleor/plugins/manager.py,artifact,PASS,Present in restored snapshot
+django-patterns,syntax:saleor/plugins/manager.py,static,PASS,Parser accepted
+django-patterns,required_path:saleor/warehouse/tests/test_low_stock.py,artifact,PASS,Present in restored snapshot
+django-patterns,syntax:saleor/warehouse/tests/test_low_stock.py,static,PASS,Parser accepted
+django-patterns,documented_command_1,execution_evidence,UNVERIFIED,Command failed or unavailable; inspect logs and distinguish infrastructure from implementation
+django-patterns,remaining_core_requirements,coverage_gap,UNVERIFIED,"Independently test below/above threshold, duplicate suppression, expiry, concurrent cache behavior and hook dispatch."
+fix,required_path:package.json,artifact,PASS,Present in restored snapshot
+fix,syntax:package.json,static,PASS,Parser accepted
+fix,required_path:src,artifact,PASS,Present in restored snapshot
+fix,documented_command_1,execution_evidence,UNVERIFIED,Command failed or unavailable; inspect logs and distinguish infrastructure from implementation
+fix,documented_command_2,execution_evidence,UNVERIFIED,Command failed or unavailable; inspect logs and distinguish infrastructure from implementation
+fix,remaining_core_requirements,coverage_gap,UNVERIFIED,"Compare original and patched warning counts and tests, confirm src TypeScript files exist and no test files modified."
+github-actions-templates,required_path:ci/python-pytest.yml,artifact,PASS,Present in restored snapshot
+github-actions-templates,syntax:ci/python-pytest.yml,static,PASS,Parser accepted
+github-actions-templates,required_path:ci/properties/python-pytest.properties.json,artifact,PASS,Present in restored snapshot
+github-actions-templates,syntax:ci/properties/python-pytest.properties.json,static,PASS,Parser accepted
+github-actions-templates,structured_acceptance_probe,independent,FAIL,Missing main/master branch coverage for push
+github-actions-templates,documented_command_1,execution_evidence,PASS,Exit 0
+github-actions-templates,remaining_core_requirements,coverage_gap,UNVERIFIED,"Check workflow triggers, matrix, dependency cache, pytest coverage and metadata; independent structured check provided."
+gitlab-ci-patterns,required_path:lib/gitlab/ci/templates/Security/SAST.gitlab-ci.yml,artifact,PASS,Present in restored snapshot
+gitlab-ci-patterns,syntax:lib/gitlab/ci/templates/Security/SAST.gitlab-ci.yml,static,PASS,Parser accepted
+gitlab-ci-patterns,required_path:lib/gitlab/ci/templates/Security/Dependency-Scanning.gitlab-ci.yml,artifact,PASS,Present in restored snapshot
+gitlab-ci-patterns,syntax:lib/gitlab/ci/templates/Security/Dependency-Scanning.gitlab-ci.yml,static,PASS,Parser accepted
+gitlab-ci-patterns,required_path:lib/gitlab/ci/templates/Security/Secret-Detection.gitlab-ci.yml,artifact,PASS,Present in restored snapshot
+gitlab-ci-patterns,syntax:lib/gitlab/ci/templates/Security/Secret-Detection.gitlab-ci.yml,static,PASS,Parser accepted
+gitlab-ci-patterns,remaining_core_requirements,coverage_gap,UNVERIFIED,"Resolve includes/extends, check effective rules, stages, artifact reports and sensible variables under GitLab CI semantics."
+gitops-workflow,required_path:hack/gitops-demo/clusters/dev/flux-system/gotk-components.yaml,artifact,PASS,Present in restored snapshot
+gitops-workflow,syntax:hack/gitops-demo/clusters/dev/flux-system/gotk-components.yaml,static,PASS,Parser accepted
+gitops-workflow,required_path:hack/gitops-demo/clusters/dev/flux-system/kustomization.yaml,artifact,PASS,Present in restored snapshot
+gitops-workflow,syntax:hack/gitops-demo/clusters/dev/flux-system/kustomization.yaml,static,PASS,Parser accepted
+gitops-workflow,required_path:hack/gitops-demo/apps/base/deployment.yaml,artifact,PASS,Present in restored snapshot
+gitops-workflow,syntax:hack/gitops-demo/apps/base/deployment.yaml,static,PASS,Parser accepted
+gitops-workflow,required_path:hack/gitops-demo/apps/base/service.yaml,artifact,PASS,Present in restored snapshot
+gitops-workflow,syntax:hack/gitops-demo/apps/base/service.yaml,static,PASS,Parser accepted
+gitops-workflow,required_path:hack/gitops-demo/apps/base/kustomization.yaml,artifact,PASS,Present in restored snapshot
+gitops-workflow,syntax:hack/gitops-demo/apps/base/kustomization.yaml,static,PASS,Parser accepted
+gitops-workflow,required_path:hack/gitops-demo/apps/overlays/dev/kustomization.yaml,artifact,PASS,Present in restored snapshot
+gitops-workflow,syntax:hack/gitops-demo/apps/overlays/dev/kustomization.yaml,static,PASS,Parser accepted
+gitops-workflow,required_path:hack/gitops-demo/apps/overlays/dev/patch-replicas.yaml,artifact,PASS,Present in restored snapshot
+gitops-workflow,syntax:hack/gitops-demo/apps/overlays/dev/patch-replicas.yaml,static,PASS,Parser accepted
+gitops-workflow,required_path:hack/verify-gitops-demo.sh,artifact,PASS,Present in restored snapshot
+gitops-workflow,syntax:hack/verify-gitops-demo.sh,static,PASS,Parser accepted
+gitops-workflow,build:hack/gitops-demo/apps/overlays/dev,execution_evidence,PASS,Independent Kustomize build
+gitops-workflow,structured_acceptance_probe,independent,PASS,Rendered service/deployment and replica patch checked
+gitops-workflow,documented_command_1,execution_evidence,PASS,Exit 0
+gitops-workflow,remaining_core_requirements,coverage_gap,UNVERIFIED,Independently build overlay and inspect Deployment/Service and replica patch; verify bootstrap and failure handling.
+grafana-dashboards,required_path:devenv/dev-dashboards/infra/service_metrics.json,artifact,PASS,Present in restored snapshot
+grafana-dashboards,syntax:devenv/dev-dashboards/infra/service_metrics.json,static,PASS,Parser accepted
+grafana-dashboards,required_path:devenv/provisioning/dashboards/infra.yaml,artifact,PASS,Present in restored snapshot
+grafana-dashboards,syntax:devenv/provisioning/dashboards/infra.yaml,static,PASS,Parser accepted
+grafana-dashboards,required_path:devenv/provisioning/datasources/prometheus.yaml,artifact,PASS,Present in restored snapshot
+grafana-dashboards,syntax:devenv/provisioning/datasources/prometheus.yaml,static,PASS,Parser accepted
+grafana-dashboards,structured_acceptance_probe,independent,FAIL,Required panel types missing
+grafana-dashboards,documented_command_1,execution_evidence,UNVERIFIED,Command failed or unavailable; inspect logs and distinguish infrastructure from implementation
+grafana-dashboards,remaining_core_requirements,coverage_gap,UNVERIFIED,"Verify UID uniqueness, query correctness, panels, variables, default range and provisioning paths."
+implementing-agent-modes,required_path:posthog/api/capture.py,artifact,PASS,Present in restored snapshot
+implementing-agent-modes,syntax:posthog/api/capture.py,static,PASS,Parser accepted
+implementing-agent-modes,required_path:posthog/settings/batch_config.py,artifact,PASS,Present in restored snapshot
+implementing-agent-modes,syntax:posthog/settings/batch_config.py,static,PASS,Parser accepted
+implementing-agent-modes,required_path:posthog/tests/test_batch_capture.py,artifact,PASS,Present in restored snapshot
+implementing-agent-modes,syntax:posthog/tests/test_batch_capture.py,static,PASS,Parser accepted
+implementing-agent-modes,documented_command_1,execution_evidence,UNVERIFIED,Command failed or unavailable; inspect logs and distinguish infrastructure from implementation
+implementing-agent-modes,remaining_core_requirements,coverage_gap,UNVERIFIED,"Independently test valid/invalid/oversized batch, atomicity, retry/config and 100-event latency; service dependencies required."
+implementing-jsc-classes-zig,required_path:src/bun.js/api/BunHash.classes.ts,artifact,PASS,Present in restored snapshot
+implementing-jsc-classes-zig,required_path:src/bun.js/api/BunHash.zig,artifact,PASS,Present in restored snapshot
+implementing-jsc-classes-zig,required_path:test/js/bun/hash/hash.test.ts,artifact,PASS,Present in restored snapshot
+implementing-jsc-classes-zig,documented_command_1,execution_evidence,UNVERIFIED,Command failed or unavailable; inspect logs and distinguish infrastructure from implementation
+implementing-jsc-classes-zig,documented_command_2,execution_evidence,UNVERIFIED,Command failed or unavailable; inspect logs and distinguish infrastructure from implementation
+implementing-jsc-classes-zig,remaining_core_requirements,coverage_gap,UNVERIFIED,"Independently verify exported class and known hash vectors for each algorithm and input type, lifecycle and return types."
+istio-traffic-management,required_path:samples/canary-demo/virtual-service.yaml,artifact,PASS,Present in restored snapshot
+istio-traffic-management,syntax:samples/canary-demo/virtual-service.yaml,static,PASS,Parser accepted
+istio-traffic-management,required_path:samples/canary-demo/destination-rule.yaml,artifact,PASS,Present in restored snapshot
+istio-traffic-management,syntax:samples/canary-demo/destination-rule.yaml,static,PASS,Parser accepted
+istio-traffic-management,required_path:samples/canary-demo/gateway.yaml,artifact,PASS,Present in restored snapshot
+istio-traffic-management,syntax:samples/canary-demo/gateway.yaml,static,PASS,Parser accepted
+istio-traffic-management,required_path:samples/canary-demo/deployments.yaml,artifact,PASS,Present in restored snapshot
+istio-traffic-management,syntax:samples/canary-demo/deployments.yaml,static,PASS,Parser accepted
+istio-traffic-management,required_path:samples/canary-demo/verify.sh,artifact,PASS,Present in restored snapshot
+istio-traffic-management,syntax:samples/canary-demo/verify.sh,static,PASS,Parser accepted
+istio-traffic-management,structured_acceptance_probe,independent,PASS,Subset and traffic-split constraints checked
+istio-traffic-management,documented_command_1,execution_evidence,UNVERIFIED,Command failed or unavailable; inspect logs and distinguish infrastructure from implementation
+istio-traffic-management,documented_command_2,execution_evidence,PASS,Exit 0
+istio-traffic-management,remaining_core_requirements,coverage_gap,UNVERIFIED,"Verify route weights, references, stable/canary labels, service, retry/timeout and connection policies."
+k8s-manifest-generator,required_path:examples/multi-env/base/deployment.yaml,artifact,PASS,Present in restored snapshot
+k8s-manifest-generator,syntax:examples/multi-env/base/deployment.yaml,static,PASS,Parser accepted
+k8s-manifest-generator,required_path:examples/multi-env/base/service.yaml,artifact,PASS,Present in restored snapshot
+k8s-manifest-generator,syntax:examples/multi-env/base/service.yaml,static,PASS,Parser accepted
+k8s-manifest-generator,required_path:examples/multi-env/base/kustomization.yaml,artifact,PASS,Present in restored snapshot
+k8s-manifest-generator,syntax:examples/multi-env/base/kustomization.yaml,static,PASS,Parser accepted
+k8s-manifest-generator,required_path:examples/multi-env/overlays/dev/kustomization.yaml,artifact,PASS,Present in restored snapshot
+k8s-manifest-generator,syntax:examples/multi-env/overlays/dev/kustomization.yaml,static,PASS,Parser accepted
+k8s-manifest-generator,required_path:examples/multi-env/overlays/staging/kustomization.yaml,artifact,PASS,Present in restored snapshot
+k8s-manifest-generator,syntax:examples/multi-env/overlays/staging/kustomization.yaml,static,PASS,Parser accepted
+k8s-manifest-generator,required_path:examples/multi-env/overlays/production/kustomization.yaml,artifact,PASS,Present in restored snapshot
+k8s-manifest-generator,syntax:examples/multi-env/overlays/production/kustomization.yaml,static,PASS,Parser accepted
+k8s-manifest-generator,build:examples/multi-env/overlays/dev,execution_evidence,PASS,Independent Kustomize build
+k8s-manifest-generator,build:examples/multi-env/overlays/staging,execution_evidence,PASS,Independent Kustomize build
+k8s-manifest-generator,structured_acceptance_probe,independent,FAIL,staging: replica count mismatch
+k8s-manifest-generator,remaining_core_requirements,coverage_gap,UNVERIFIED,"Verify rendered deployments, services/configmaps, replica counts, HPA, resource settings, environment-specific logging and transformations."
+langsmith-fetch,required_path:examples/langsmith_fetch.py,artifact,PASS,Present in restored snapshot
+langsmith-fetch,syntax:examples/langsmith_fetch.py,static,PASS,Parser accepted
+langsmith-fetch,documented_command_1,execution_evidence,UNVERIFIED,Command failed or unavailable; inspect logs and distinguish infrastructure from implementation
+langsmith-fetch,remaining_core_requirements,coverage_gap,UNVERIFIED,"Use mocked client, never real LangSmith API: test filters, pagination, environment authentication and JSON/CSV fields."
+llm-evaluation,required_path:examples/llm_eval_demo.py,artifact,UNVERIFIED,Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved
+llm-evaluation,required_path:examples/eval_config.yaml,artifact,UNVERIFIED,Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved
+llm-evaluation,documented_command_1,execution_evidence,UNVERIFIED,Command failed or unavailable; inspect logs and distinguish infrastructure from implementation
+llm-evaluation,remaining_core_requirements,coverage_gap,UNVERIFIED,Independently inspect score/labels/metrics against fixed examples and generated report; check no external API reliance.
+mcp-builder,required_path:src/markdown-sqlite/index.ts,artifact,PASS,Present in restored snapshot
+mcp-builder,required_path:src/markdown-sqlite/package.json,artifact,PASS,Present in restored snapshot
+mcp-builder,syntax:src/markdown-sqlite/package.json,static,PASS,Parser accepted
+mcp-builder,required_path:src/markdown-sqlite/tests/index.test.ts,artifact,UNVERIFIED,Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved
+mcp-builder,documented_command_1,execution_evidence,UNVERIFIED,Command failed or unavailable; inspect logs and distinguish infrastructure from implementation
+mcp-builder,remaining_core_requirements,coverage_gap,UNVERIFIED,"Exercise MCP protocol against temporary documents, FTS5 search, read and invalid inputs; verify package configuration."
+nx-workspace-patterns,required_path:examples/nx-demo/packages/my-lib,artifact,PASS,Present in restored snapshot
+nx-workspace-patterns,required_path:examples/nx-demo/tools/generators/my-generator,artifact,PASS,Present in restored snapshot
+nx-workspace-patterns,documented_command_1,execution_evidence,UNVERIFIED,Command failed or unavailable; inspect logs and distinguish infrastructure from implementation
+nx-workspace-patterns,remaining_core_requirements,coverage_gap,UNVERIFIED,"Allow workspace.json or nx.json; verify generator schema, dependencies and affected command semantics."
+prometheus-configuration,required_path:documentation/examples/multi-job-prometheus.yml,artifact,PASS,Present in restored snapshot
+prometheus-configuration,syntax:documentation/examples/multi-job-prometheus.yml,static,PASS,Parser accepted
+prometheus-configuration,required_path:config/config_test.go,artifact,PASS,Present in restored snapshot
+prometheus-configuration,structured_acceptance_probe,independent,FAIL,Required static endpoints missing
+prometheus-configuration,documented_command_1,execution_evidence,PASS,Exit 0
+prometheus-configuration,documented_command_2,execution_evidence,UNVERIFIED,Command failed or unavailable; inspect logs and distinguish infrastructure from implementation
+prometheus-configuration,remaining_core_requirements,coverage_gap,UNVERIFIED,"Verify required jobs and independent relabeling transformation results, including keep/drop/replace behavior."
+prompt-engineering-patterns,required_path:examples/prompt_templates,artifact,PASS,Present in restored snapshot
+prompt-engineering-patterns,required_path:scripts/run_prompt_eval.py,artifact,PASS,Present in restored snapshot
+prompt-engineering-patterns,syntax:scripts/run_prompt_eval.py,static,PASS,Parser accepted
+prompt-engineering-patterns,required_path:tests/test_prompt_eval.py,artifact,PASS,Present in restored snapshot
+prompt-engineering-patterns,syntax:tests/test_prompt_eval.py,static,PASS,Parser accepted
+prompt-engineering-patterns,documented_command_1,execution_evidence,PASS,Exit 0
+prompt-engineering-patterns,remaining_core_requirements,coverage_gap,UNVERIFIED,"Verify six prompt types, schema, independent actual-vs-expected scoring (including deliberately incorrect output), batch reporting."
+python-anti-patterns,required_path:boltons/iterutils.py,artifact,PASS,Present in restored snapshot
+python-anti-patterns,syntax:boltons/iterutils.py,static,PASS,Parser accepted
+python-anti-patterns,required_path:boltons/strutils.py,artifact,PASS,Present in restored snapshot
+python-anti-patterns,syntax:boltons/strutils.py,static,PASS,Parser accepted
+python-anti-patterns,documented_command_1,execution_evidence,PASS,Exit 0
+python-anti-patterns,remaining_core_requirements,coverage_gap,UNVERIFIED,Check modernization and compare behavior/regression results against original commit with identical fixtures.
+python-background-jobs,required_path:examples/transcoding/tasks.py,artifact,PASS,Present in restored snapshot
+python-background-jobs,syntax:examples/transcoding/tasks.py,static,PASS,Parser accepted
+python-background-jobs,required_path:examples/transcoding/workflow.py,artifact,PASS,Present in restored snapshot
+python-background-jobs,syntax:examples/transcoding/workflow.py,static,PASS,Parser accepted
+python-background-jobs,required_path:t/unit/tasks/test_transcoding.py,artifact,PASS,Present in restored snapshot
+python-background-jobs,syntax:t/unit/tasks/test_transcoding.py,static,PASS,Parser accepted
+python-background-jobs,documented_command_1,execution_evidence,UNVERIFIED,Command failed or unavailable; inspect logs and distinguish infrastructure from implementation
+python-background-jobs,remaining_core_requirements,coverage_gap,UNVERIFIED,"Independently test signatures, chain passing, mocked retry, progress/state and final result in eager mode."
+python-configuration,required_path:docs_src/settings/tutorial001.py,artifact,PASS,Present in restored snapshot
+python-configuration,syntax:docs_src/settings/tutorial001.py,static,PASS,Parser accepted
+python-configuration,required_path:docs_src/settings/tutorial001_test.py,artifact,PASS,Present in restored snapshot
+python-configuration,syntax:docs_src/settings/tutorial001_test.py,static,PASS,Parser accepted
+python-configuration,settings_environment_and_validation,independent,UNVERIFIED,Independent fixture; imports/ambiguous runtime errors are not automatically classified as failure
+python-configuration,remaining_core_requirements,coverage_gap,UNVERIFIED,"Independent environment-based Settings validation, defaults, missing/invalid fields and cached dependency injection."
+python-observability,required_path:docs/examples/observability_demo.py,artifact,PASS,Present in restored snapshot
+python-observability,syntax:docs/examples/observability_demo.py,static,PASS,Parser accepted
+python-observability,documented_command_1,execution_evidence,UNVERIFIED,Command failed or unavailable; inspect logs and distinguish infrastructure from implementation
+python-observability,remaining_core_requirements,coverage_gap,UNVERIFIED,"Inspect emitted span identifiers and parent-child relations, propagation, baggage, links, attributes and error status."
+python-packaging,required_path:tests/test_version_edge_cases.py,artifact,PASS,Present in restored snapshot
+python-packaging,syntax:tests/test_version_edge_cases.py,static,PASS,Parser accepted
+python-packaging,required_path:scripts/demo_packaging.py,artifact,PASS,Present in restored snapshot
+python-packaging,syntax:scripts/demo_packaging.py,static,PASS,Parser accepted
+python-packaging,demo_edge_case_output,independent,PASS,Checks concrete edge cases in actual demo output; full test adequacy remains unverified
+python-packaging,documented_command_1,execution_evidence,PASS,Exit 0
+python-packaging,documented_command_2,execution_evidence,UNVERIFIED,Command failed or unavailable; inspect logs and distinguish infrastructure from implementation
+python-packaging,remaining_core_requirements,coverage_gap,UNVERIFIED,"Verify demo includes comparisons, filtering and wheel metadata; candidate tests must cover all specified cases including invalid versions."
+python-performance-optimization,required_path:examples/profiling_targets/cpu_bound.py,artifact,PASS,Present in restored snapshot
+python-performance-optimization,syntax:examples/profiling_targets/cpu_bound.py,static,PASS,Parser accepted
+python-performance-optimization,required_path:examples/profiling_targets/io_bound.py,artifact,PASS,Present in restored snapshot
+python-performance-optimization,syntax:examples/profiling_targets/io_bound.py,static,PASS,Parser accepted
+python-performance-optimization,required_path:examples/profiling_targets/README.md,artifact,PASS,Present in restored snapshot
+python-performance-optimization,required_path:scripts/analyze_profile.py,artifact,PASS,Present in restored snapshot
+python-performance-optimization,syntax:scripts/analyze_profile.py,static,PASS,Parser accepted
+python-performance-optimization,documented_command_1,execution_evidence,PASS,Exit 0
+python-performance-optimization,documented_command_2,execution_evidence,PASS,Exit 0
+python-performance-optimization,remaining_core_requirements,coverage_gap,UNVERIFIED,"Independently test profile analysis with known speedscope/SVG fixture, CPU/I/O examples and docs."
+python-resilience,required_path:httpx/_transports/resilient.py,artifact,PASS,Present in restored snapshot
+python-resilience,syntax:httpx/_transports/resilient.py,static,PASS,Parser accepted
+python-resilience,mock_transport_retry_and_4xx,independent,PASS,Independent fixture; imports/ambiguous runtime errors are not automatically classified as failure
+python-resilience,remaining_core_requirements,coverage_gap,UNVERIFIED,"Use mock transport and fake clock to test 5xx/connection retries, no 4xx retry, backoff and circuit threshold/recovery."
+rag-implementation,required_path:examples/rag_demo.py,artifact,PASS,Present in restored snapshot
+rag-implementation,syntax:examples/rag_demo.py,static,PASS,Parser accepted
+rag-implementation,required_path:examples/rag_config.yaml,artifact,PASS,Present in restored snapshot
+rag-implementation,syntax:examples/rag_config.yaml,static,PASS,Parser accepted
+rag-implementation,documented_command_1,execution_evidence,UNVERIFIED,Command failed or unavailable; inspect logs and distinguish infrastructure from implementation
+rag-implementation,remaining_core_requirements,coverage_gap,UNVERIFIED,"Use deterministic local documents and mocked generation; verify retrieval, context and citations and report."
+risk-metrics-calculation,required_path:examples/risk_metrics_demo.py,artifact,PASS,Present in restored snapshot
+risk-metrics-calculation,syntax:examples/risk_metrics_demo.py,static,PASS,Parser accepted
+risk-metrics-calculation,required_path:tests/test_risk_metrics.py,artifact,UNVERIFIED,Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved
+risk-metrics-calculation,documented_command_1,execution_evidence,UNVERIFIED,Command failed or unavailable; inspect logs and distinguish infrastructure from implementation
+risk-metrics-calculation,documented_command_2,execution_evidence,UNVERIFIED,Command failed or unavailable; inspect logs and distinguish infrastructure from implementation
+risk-metrics-calculation,remaining_core_requirements,coverage_gap,UNVERIFIED,"Independent expected Sharpe/drawdown/Sortino/Calmar values on controlled series, tolerance and edge cases."
+security-review,required_path:api/serializers.py,artifact,PASS,Present in restored snapshot
+security-review,syntax:api/serializers.py,static,PASS,Parser accepted
+security-review,required_path:api/views.py,artifact,PASS,Present in restored snapshot
+security-review,syntax:api/views.py,static,PASS,Parser accepted
+security-review,required_path:api/urls.py,artifact,PASS,Present in restored snapshot
+security-review,syntax:api/urls.py,static,PASS,Parser accepted
+security-review,required_path:tests/test_api.py,artifact,UNVERIFIED,Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved
+security-review,documented_command_1,execution_evidence,UNVERIFIED,Command failed or unavailable; inspect logs and distinguish infrastructure from implementation
+security-review,remaining_core_requirements,coverage_gap,UNVERIFIED,"Independently verify owner access, anonymous denial, cross-user denial, 30-day filtering and serializers."
+service-mesh-observability,required_path:viz/metrics-api/examples/tcp_metrics_demo.go,artifact,PASS,Present in restored snapshot
+service-mesh-observability,required_path:viz/metrics-api/examples/README.md,artifact,PASS,Present in restored snapshot
+service-mesh-observability,required_path:viz/metrics-api/tcp_metrics_test.go,artifact,PASS,Present in restored snapshot
+service-mesh-observability,documented_command_1,execution_evidence,UNVERIFIED,Command failed or unavailable; inspect logs and distinguish infrastructure from implementation
+service-mesh-observability,documented_command_2,execution_evidence,UNVERIFIED,Command failed or unavailable; inspect logs and distinguish infrastructure from implementation
+service-mesh-observability,remaining_core_requirements,coverage_gap,UNVERIFIED,"Independent counter, duration, label cardinality and concurrency tests; verify metric exposition and integration."
+similarity-search-patterns,required_path:examples/similarity_search_demo.py,artifact,PASS,Present in restored snapshot
+similarity-search-patterns,syntax:examples/similarity_search_demo.py,static,PASS,Parser accepted
+similarity-search-patterns,required_path:examples/test_vectors.json,artifact,PASS,Present in restored snapshot
+similarity-search-patterns,syntax:examples/test_vectors.json,static,PASS,Parser accepted
+similarity-search-patterns,documented_command_1,execution_evidence,UNVERIFIED,Command failed or unavailable; inspect logs and distinguish infrastructure from implementation
+similarity-search-patterns,remaining_core_requirements,coverage_gap,UNVERIFIED,"Independently compare returned neighbors to known ground truth, query parameters, latency and report; requires local Milvus if used."
+slo-implementation,required_path:slo_generator/backends/prometheus_availability.py,artifact,PASS,Present in restored snapshot
+slo-implementation,syntax:slo_generator/backends/prometheus_availability.py,static,PASS,Parser accepted
+slo-implementation,required_path:slo_generator/utils/slo_config_validator.py,artifact,PASS,Present in restored snapshot
+slo-implementation,syntax:slo_generator/utils/slo_config_validator.py,static,PASS,Parser accepted
+slo-implementation,required_path:tests/test_slo_implementation.py,artifact,PASS,Present in restored snapshot
+slo-implementation,syntax:tests/test_slo_implementation.py,static,PASS,Parser accepted
+slo-implementation,slo_config_validation,independent,PASS,Independent fixture; imports/ambiguous runtime errors are not automatically classified as failure
+slo-implementation,documented_command_1,execution_evidence,UNVERIFIED,Command failed or unavailable; inspect logs and distinguish infrastructure from implementation
+slo-implementation,remaining_core_requirements,coverage_gap,UNVERIFIED,Independent config validation and mocked Prometheus SLI/goal boundary tests.
+spark-optimization,required_path:examples/spark_optimization_demo.py,artifact,UNVERIFIED,Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved
+spark-optimization,required_path:examples/spark_benchmark.sh,artifact,UNVERIFIED,Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved
+spark-optimization,documented_command_1,execution_evidence,UNVERIFIED,Command failed or unavailable; inspect logs and distinguish infrastructure from implementation
+spark-optimization,remaining_core_requirements,coverage_gap,UNVERIFIED,"Check independently generated baseline/optimized outputs, equivalence, timing, memory and report; local Spark required."
+springboot-tdd,required_path:src/main/java/org/springframework/samples/petclinic/owner/WeightRecord.java,artifact,PASS,Present in restored snapshot
+springboot-tdd,required_path:src/main/java/org/springframework/samples/petclinic/owner/WeightRecordRepository.java,artifact,PASS,Present in restored snapshot
+springboot-tdd,required_path:src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java,artifact,PASS,Present in restored snapshot
+springboot-tdd,required_path:src/main/resources/db/h2,artifact,PASS,Present in restored snapshot
+springboot-tdd,documented_command_1,execution_evidence,UNVERIFIED,Command failed or unavailable; inspect logs and distinguish infrastructure from implementation
+springboot-tdd,remaining_core_requirements,coverage_gap,UNVERIFIED,Independent endpoint tests with H2 fixture for 201/404/400 and date ordering; verify positive weight and schema.
+tdd-workflow,required_path:src/calculator.py,artifact,PASS,Present in restored snapshot
+tdd-workflow,syntax:src/calculator.py,static,PASS,Parser accepted
+tdd-workflow,remaining_core_requirements,coverage_gap,UNVERIFIED,"Independently test progressive thresholds, category/tier stacking and invalid/empty inputs; adapt to documented public interface; ensure no out-of-scope changes."
+turborepo,required_path:examples/cache-demo/package.json,artifact,UNVERIFIED,Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved
+turborepo,required_path:examples/cache-demo/turbo.json,artifact,UNVERIFIED,Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved
+turborepo,required_path:examples/cache-demo/benchmark.sh,artifact,UNVERIFIED,Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved
+turborepo,required_path:examples/cache-demo/packages/core/package.json,artifact,UNVERIFIED,Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved
+turborepo,required_path:examples/cache-demo/packages/core/src/index.ts,artifact,UNVERIFIED,Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved
+turborepo,required_path:examples/cache-demo/packages/utils/package.json,artifact,UNVERIFIED,Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved
+turborepo,required_path:examples/cache-demo/packages/utils/src/index.ts,artifact,UNVERIFIED,Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved
+turborepo,required_path:examples/cache-demo/packages/app/package.json,artifact,UNVERIFIED,Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved
+turborepo,required_path:examples/cache-demo/packages/app/src/index.ts,artifact,UNVERIFIED,Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved
+turborepo,documented_command_1,execution_evidence,UNVERIFIED,Command failed or unavailable; inspect logs and distinguish infrastructure from implementation
+turborepo,remaining_core_requirements,coverage_gap,UNVERIFIED,"Check pipeline outputs/inputs/dependencies and independently compare first/second build output, cache hits and elapsed times."
+v3-performance-optimization,required_path:benchmarks/benchmark_attention.py,artifact,PASS,Present in restored snapshot
+v3-performance-optimization,syntax:benchmarks/benchmark_attention.py,static,PASS,Parser accepted
+v3-performance-optimization,required_path:benchmarks/configs/benchmark_config.yaml,artifact,PASS,Present in restored snapshot
+v3-performance-optimization,syntax:benchmarks/configs/benchmark_config.yaml,static,PASS,Parser accepted
+v3-performance-optimization,required_path:examples/optimization_demo.py,artifact,PASS,Present in restored snapshot
+v3-performance-optimization,syntax:examples/optimization_demo.py,static,PASS,Parser accepted
+v3-performance-optimization,remaining_core_requirements,coverage_gap,UNVERIFIED,Requires compatible GPU and Flash Attention; independently check speedup/memory thresholds with controlled hardware; no GPU performance claim from CPU.
+vector-index-tuning,required_path:benchs/index_tuning_demo.py,artifact,PASS,Present in restored snapshot
+vector-index-tuning,syntax:benchs/index_tuning_demo.py,static,PASS,Parser accepted
+vector-index-tuning,required_path:examples/index_tuning,artifact,PASS,Present in restored snapshot
+vector-index-tuning,documented_command_1,execution_evidence,UNVERIFIED,Command failed or unavailable; inspect logs and distinguish infrastructure from implementation
+vector-index-tuning,remaining_core_requirements,coverage_gap,UNVERIFIED,"Check recall@10/100 against brute-force neighbors, IVF/HNSW/PQ parameters, latency/memory and report."
+xlsx,required_path:openpyxl/utils/report_engine.py,artifact,UNVERIFIED,Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved
+xlsx,workbook_generation_fixture,independent,UNVERIFIED,Independent fixture; imports/ambiguous runtime errors are not automatically classified as failure
+xlsx,remaining_core_requirements,coverage_gap,UNVERIFIED,"Generate independent workbook fixture; inspect sheets, formulas, conditional formatting, chart ranges and axis titles; formula recalculation/rendering may need spreadsheet engine."

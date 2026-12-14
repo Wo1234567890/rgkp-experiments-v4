@@ -1,0 +1,62 @@
+{
+  "task_id": "xlsx",
+  "status": "not_evaluated",
+  "execution_complete": false,
+  "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+  "commit": "c55988e4904d4337ce4c35ab8b7dc305bca9de23",
+  "replayed_patch_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "patch_byte_identical": true,
+  "patch_content_verified": true,
+  "restored_status": "",
+  "verifier_sha256": {
+    "test_xlsx.py": "15087158dd8bc8791c1b6de8134a4b8c8c45ebc27953edab2c6a89c41310934b",
+    "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+  },
+  "evaluation_config": [
+    {
+      "level": "L2",
+      "method": "unit_test",
+      "enabled": true,
+      "params": {
+        "test_command": "python -m pytest /workspace/tests/test_xlsx.py -v --tb=short",
+        "min_pass_rate": 1.0,
+        "timeout": 300
+      }
+    }
+  ],
+  "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+  "evaluation": {
+    "instance_id": "batch1/xlsx",
+    "status": "fail",
+    "passed": false,
+    "checks": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_xlsx.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        },
+        "command": "python -m pytest /workspace/tests/test_xlsx.py -v --tb=short --junitxml=/tmp/rgkp-ec1eb3ce371d4ffca018aa0ac420bf67.xml",
+        "exit_code": 1,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace\nplugins: anyio-4.12.1\ncollecting ... collected 11 items\n\n../tests/test_xlsx.py::TestXlsx::test_report_engine_exists FAILED        [  9%]\n../tests/test_xlsx.py::TestXlsx::test_report_engine_compiles FAILED      [ 18%]\n../tests/test_xlsx.py::TestXlsx::test_generate_sales_report_function_exists FAILED [ 27%]\n../tests/test_xlsx.py::TestXlsx::test_generate_report_runs FAILED        [ 36%]\n../tests/test_xlsx.py::TestXlsx::test_generated_file_is_valid_xlsx SKIPPED [ 45%]\n../tests/test_xlsx.py::TestXlsx::test_report_has_three_sheets SKIPPED    [ 54%]\n../tests/test_xlsx.py::TestXlsx::test_sheet1_has_summary_formulas SKIPPED [ 63%]\n../tests/test_xlsx.py::TestXlsx::test_sheet2_has_conditional_formatting SKIPPED [ 72%]\n../tests/test_xlsx.py::TestXlsx::test_sheet3_has_chart SKIPPED (Repo...) [ 81%]\n../tests/test_xlsx.py::TestXlsx::test_chart_is_line_chart SKIPPED (R...) [ 90%]\n../tests/test_xlsx.py::TestXlsx::test_sheet1_contains_data_rows SKIPPED  [100%]\n\n=================================== FAILURES ===================================\n______________________ TestXlsx.test_report_engine_exists ______________________\n../tests/test_xlsx.py:33: in test_report_engine_exists\n    assert os.path.isfile(fpath), \"report_engine.py not found\"\nE   AssertionError: report_engine.py not found\nE   assert False\nE    +  where False = <function isfile at 0x7fffff1d0220>('/workspace/openpyxl/openpyxl/utils/report_engine.py')\nE    +    where <function isfile at 0x7fffff1d0220> = <module 'posixpath' (frozen)>.isfile\nE    +      where <module 'posixpath' (frozen)> = os.path\n_____________________ TestXlsx.test_report_engine_compiles _____________________\n../tests/test_xlsx.py:44: in test_report_engine_compiles\n    assert result.returncode == 0, f\"Syntax error:\\n{result.stderr}\"\nE   AssertionError: Syntax error:\nE     [Errno 2] No such file or directory: 'openpyxl/utils/report_engine.py'\nE   assert 1 == 0\nE    +  where 1 = CompletedProcess(args=['python', '-m', 'py_compile', 'openpyxl/utils/report_engine.py'], returncode=1, stdout='', stderr=\"[Errno 2] No such file or directory: 'openpyxl/utils/report_engine.py'\").returncode\n_____________ TestXlsx.test_generate_sales_report_function_exists ______________\n../tests/test_xlsx.py:53: in test_generate_sales_report_function_exists\n    with open(fpath, \"r\", encoding=\"utf-8\") as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/openpyxl/openpyxl/utils/report_engine.py'\n______________________ TestXlsx.test_generate_report_runs ______________________\n../tests/test_xlsx.py:102: in test_generate_report_runs\n    assert result.returncode == 0, f\"Report generation failed:\\n{result.stderr}\"\nE   AssertionError: Report generation failed:\nE     /workspace/openpyxl/openpyxl/worksheet/worksheet.py:201: SyntaxWarning: invalid escape sequence '\\d'\nE       sheet_title_regex=re.compile(\"(?P<title>%s)(?P<count>\\d?),?\" % value)\nE     /workspace/openpyxl/openpyxl/cell/cell.py:64: SyntaxWarning: invalid escape sequence '\\d'\nE       COORD_RE = re.compile('^[$]?([A-Z]+)[$]?(\\d+)$')\nE     /workspace/openpyxl/openpyxl/cell/cell.py:65: SyntaxWarning: invalid escape sequence '\\d'\nE       ABSOLUTE_RE = re.compile('^[$]?([A-Z]+)[$]?(\\d+)(:[$]?([A-Z]+)[$]?(\\d+))?$')\nE     /workspace/openpyxl/openpyxl/date_time.py:51: SyntaxWarning: invalid escape sequence '\\d'\nE       W3CDTF_REGEX = re.compile('(\\d{4})-(\\d{2})-(\\d{2})T(\\d{2}):(\\d{2}):(\\d{2})(.(\\d{2}))?Z?')\nE     Traceback (most recent call last):\nE       File \"<string>\", line 4, in <module>\nE       File \"/workspace/openpyxl/openpyxl/__init__.py\", line 39, in <module>\nE         from openpyxl.workbook import Workbook\nE       File \"/workspace/openpyxl/openpyxl/workbook/__init__.py\", line 25, in <module>\nE         from .workbook import *\nE       File \"/workspace/openpyxl/openpyxl/workbook/workbook.py\", line 34, in <module>\nE         from openpyxl.worksheet import Worksheet\nE       File \"/workspace/openpyxl/openpyxl/worksheet/__init__.py\", line 25, in <module>\nE         from .worksheet import *\nE       File \"/workspace/openpyxl/openpyxl/worksheet/worksheet.py\", line 32, in <module>\nE         import openpyxl.cell\nE       File \"/workspace/openpyxl/openpyxl/cell/__init__.py\", line 25, in <module>\nE         from .cell import *\nE       File \"/workspace/openpyxl/openpyxl/cell/cell.py\", line 47, in <module>\nE         from openpyxl.date_time import (\nE       File \"/workspace/openpyxl/openpyxl/date_time.py\", line 34, in <module>\nE         from jdcal import (\nE     ModuleNotFoundError: No module named 'jdcal'\nE     \nE   assert 1 == 0\nE    +  where 1 = CompletedProcess(args=['python', '-c', '\\nimport sys\\nsys.path.insert(0, \\'/workspace/openpyxl\\')\\nfrom openpyxl.utils.report_engine import generate_sales_report\\n\\ndata = [\\n    {\"month\": \"Jan\", \"product\": \"Widget\", \"amount\": 1200},\\n    {\"month\": \"Feb\", \"product\": \"Widget\", \"amount\": 1100},\\n    {\"month\": \"Mar\", \"product\": \"Widget\", \"amount\": 1300},\\n    {\"month\": \"Apr\", \"product\": \"Widget\", \"amount\": 900},\\n    {\"month\": \"May\", \"product\": \"Gadget\", \"amount\": 1500},\\n    {\"month\": \"Jun\", \"product\": \"Gadget\", \"amount\": 1400},\\n]\\noutput = \\'/tmp/tmpr8cy0s6x.xlsx\\'\\ngenerate_sales_report(data, output)\\nprint(\"DONE\")\\n'], returncode=1, stdout='', stderr='/workspace/openpyxl/openpyxl/worksheet/worksheet.py:201: SyntaxWarning: invalid escape sequence \\'\\\\d\\'\\n  sheet_title_regex=re.compile(\"(?P<title>%s)(?P<count>\\\\d?),?\" % value)\\n/workspace/openpyxl/openpyxl/cell/cell.py:64: SyntaxWarning: invalid escape sequence \\'\\\\d\\'\\n  COORD_RE = re.compile(\\'^[$]?([A-Z]+)[$]?(\\\\d+)$\\')\\n/workspace/openpyxl/openpyxl/cell/cell.py:65: SyntaxWarning: invalid escape sequence \\'\\\\d\\'\\n  ABSOLUTE_RE = re.compile(\\'^[$]?([A-Z]+)[$]?(\\\\d+)(:[$]?([A-Z]+)[$]?(\\\\d+))?$\\')\\n/workspace/openpyxl/openpyxl/date_time.py:51: SyntaxWarning: invalid escape sequence \\'\\\\d\\'\\n  W3CDTF_REGEX = re.compile(\\'(\\\\d{4})-(\\\\d{2})-(\\\\d{2})T(\\\\d{2}):(\\\\d{2}):(\\\\d{2})(.(\\\\d{2}))?Z?\\')\\nTraceback (most recent call last):\\n  File \"<string>\", line 4, in <module>\\n  File \"/workspace/openpyxl/openpyxl/__init__.py\", line 39, in <module>\\n    from openpyxl.workbook import Workbook\\n  File \"/workspace/openpyxl/openpyxl/workbook/__init__.py\", line 25, in <module>\\n    from .workbook import *\\n  File \"/workspace/openpyxl/openpyxl/workbook/workbook.py\", line 34, in <module>\\n    from openpyxl.worksheet import Worksheet\\n  File \"/workspace/openpyxl/openpyxl/worksheet/__init__.py\", line 25, in <module>\\n    from .worksheet import *\\n  File \"/workspace/openpyxl/openpyxl/worksheet/worksheet.py\", line 32, in <module>\\n    import openpyxl.cell\\n  File \"/workspace/openpyxl/openpyxl/cell/__init__.py\", line 25, in <module>\\n    from .cell import *\\n  File \"/workspace/openpyxl/openpyxl/cell/cell.py\", line 47, in <module>\\n    from openpyxl.date_time import (\\n  File \"/workspace/openpyxl/openpyxl/date_time.py\", line 34, in <module>\\n    from jdcal import (\\nModuleNotFoundError: No module named \\'jdcal\\'\\n').returncode\n------ generated xml file: /tmp/rgkp-ec1eb3ce371d4ffca018aa0ac420bf67.xml ------\n=========================== short test summary info ============================\nFAILED ../tests/test_xlsx.py::TestXlsx::test_report_engine_exists - Assertion...\nFAILED ../tests/test_xlsx.py::TestXlsx::test_report_engine_compiles - Asserti...\nFAILED ../tests/test_xlsx.py::TestXlsx::test_generate_sales_report_function_exists\nFAILED ../tests/test_xlsx.py::TestXlsx::test_generate_report_runs - Assertion...\n========================= 4 failed, 7 skipped in 1.53s =========================\n",
+        "stderr": "",
+        "status": "fail",
+        "passed": 0,
+        "failed": 4,
+        "errors": 0,
+        "skipped": 7,
+        "pass_rate": 0.0,
+        "min_pass_rate": 1.0
+      }
+    ],
+    "verifier_sha256": {
+      "test_xlsx.py": "15087158dd8bc8791c1b6de8134a4b8c8c45ebc27953edab2c6a89c41310934b",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    }
+  },
+  "offline_dependency_suspected": true,
+  "diagnostic_status": "fail"
+}

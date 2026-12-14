@@ -1,0 +1,122 @@
+{
+  "task_id": "changelog-automation",
+  "condition": "rgkp",
+  "commit": "5a0cbdb6860ffc449e838541faf3f24e10d75722",
+  "image": "zhangyiiiiii/swe-skills-bench-ruby",
+  "image_info": {
+    "id": "sha256:88ff7d856c0fc5b3cda6218d2ec3d6137524b1da656d7dfaadfad78abe4e1774",
+    "repo_digests": [
+      "zhangyiiiiii/swe-skills-bench-ruby@sha256:88ff7d856c0fc5b3cda6218d2ec3d6137524b1da656d7dfaadfad78abe4e1774"
+    ],
+    "architecture": "amd64"
+  },
+  "workspace": "/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/restored_v2/rgkp/changelog-automation",
+  "execution_complete": true,
+  "screening_verdict": "UNVERIFIED",
+  "final_verdict": "NOT_ADJUDICATED",
+  "checks": [
+    {
+      "criterion": "required_path:examples/advanced_config/.github_changelog_generator",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "required_path:examples/advanced_config/CHANGELOG.md",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "required_path:examples/advanced_config/README.md",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "documented_command_1",
+      "status": "UNVERIFIED",
+      "detail": "Command failed or unavailable; inspect logs and distinguish infrastructure from implementation",
+      "kind": "execution_evidence",
+      "command": {
+        "argv": [
+          "github_changelog_generator",
+          "--config",
+          "examples/advanced_config/.github_changelog_generator",
+          "--help"
+        ],
+        "cwd": "/work",
+        "exit_code": null,
+        "stderr": "Executable unavailable",
+        "stdout": ""
+      }
+    },
+    {
+      "criterion": "remaining_core_requirements",
+      "status": "UNVERIFIED",
+      "detail": "Verify parser-compatible labels, section and header configuration, documentation and sample output.",
+      "kind": "coverage_gap"
+    }
+  ],
+  "evidence": {
+    "tracked_diff_bytes": 0,
+    "untracked_files": 3,
+    "omitted_untracked": [],
+    "truncated": false,
+    "binary_diff_present": false,
+    "ignored_files_not_collected": true,
+    "benchmark_verifier_executed": false,
+    "judge_api_executed": false
+  },
+  "patch_sha256": "0c448d2821102ae9bf37516950d5d84f686872e568ff33044a3af40749ccb44d",
+  "no_diff": false,
+  "source_patch_hash_verified": true,
+  "replayed_patch_sha": "0c448d2821102ae9bf37516950d5d84f686872e568ff33044a3af40749ccb44d",
+  "patch_byte_identical": true,
+  "patch_content_verified": true,
+  "restored_status": "?? examples/advanced_config/.github_changelog_generator\n?? examples/advanced_config/CHANGELOG.md\n?? examples/advanced_config/README.md\n",
+  "status": "SCREENED",
+  "docker_command": [
+    "docker",
+    "run",
+    "--rm",
+    "--name",
+    "rgkp-offline-62f35f49b4af4ef3",
+    "--pull=never",
+    "--platform",
+    "linux/amd64",
+    "--network",
+    "none",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--read-only",
+    "--pids-limit",
+    "256",
+    "--memory",
+    "4g",
+    "--cpus",
+    "2",
+    "--init",
+    "--user",
+    "502:20",
+    "--tmpfs",
+    "/tmp:rw,exec,nosuid,nodev,size=1g",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/validation_runs/changelog-automation-ms3pl1hh/work,dst=/work",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation_v1,dst=/validator,readonly",
+    "--workdir",
+    "/work",
+    "--entrypoint",
+    "/bin/sh",
+    "sha256:88ff7d856c0fc5b3cda6218d2ec3d6137524b1da656d7dfaadfad78abe4e1774",
+    "-c",
+    "exec env -i PATH=\"$PATH\" HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 python3 -I -B /validator/worker.py \"$1\"",
+    "offline-validation",
+    "changelog-automation"
+  ],
+  "container_exit_code": 0,
+  "container_stderr": ""
+}

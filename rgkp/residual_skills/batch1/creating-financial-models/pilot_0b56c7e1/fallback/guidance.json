@@ -1,0 +1,8 @@
+{
+  "guidance": [
+    {
+      "content": "Use the following original task as the checklist. Verify each explicit requirement against the repository; preserve existing restrictions and report blocked checks.\n\n# Task: Create QuantLib Usage Examples with DCF Valuation\n\n## Background\n   Add practical examples to the\n   QuantLib repository demonstrating discounted cash flow (DCF) valuation\n   using QuantLib's existing API.\n\n## Files to Create/Modify\n   - Examples/DCFValuation/DCFDemo.cpp (main example)\n   - Examples/DCFValuation/CMakeLists.txt (build config)\n   - Examples/DCFValuation/README.md (documentation)\n\n## Requirements\n   \n   DCF Valuation Demo (DCFDemo.cpp):\n   - Using QuantLib's YieldTermStructure for discount rates\n   - Creating cash flow schedules with QuantLib::Schedule\n   - Present value calculation using QuantLib::CashFlows::npv\n   - Terminal value modeling\n   \n   Components to Demonstrate:\n   - FlatForward term structure setup\n   - FixedRateCoupon for regular cash flows\n   - Simple bond-like cash flow structure\n   - Sensitivity analysis (parallel shift in rates)\n   \n   Example Output:\n   - NPV of cash flow stream\n   - Individual discounted cash flows\n   - Duration and convexity metrics\n\n4. Build Integration:\n   - CMakeLists.txt links against QuantLib\n   - Can be built standalone after QuantLib is installed\n   - Cross-platform (Windows, Linux, macOS)\n\n## Acceptance Criteria\n   - Example compiles and links against installed QuantLib\n   - Output shows correct NPV calculations\n   - README explains financial concepts and code structure",
+      "evidence_ids": []
+    }
+  ]
+}

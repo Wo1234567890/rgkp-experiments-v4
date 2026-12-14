@@ -1,0 +1,27 @@
+```json
+{
+  "guidance": [
+    {
+      "subject": "File creation",
+      "decision_scope": "Create all three required files without waiting for clarification",
+      "requirement_line_ids": [9, 10, 11],
+      "content": "Create `src/metabase/query_processor/middleware/currency_formatter.clj`, `test/metabase/query_processor/middleware/currency_formatter_test.clj`, and modify the existing export endpoint file at `src/metabase/query_processor/api.clj` (the actual dataset API file found in the repo).",
+      "evidence_ids": []
+    },
+    {
+      "subject": "Middleware implementation approach",
+      "decision_scope": "Use existing repo patterns for column type detection and null handling",
+      "requirement_line_ids": [17, 18, 19, 29, 30],
+      "content": "Detect currency columns via `(isa? (:semantic_type col) :type/Currency)`. Skip nil values. Leave non-`:type/Currency` columns unchanged. Use hardcoded exchange rates for common pairs (USD, EUR, CNY) since no exchange-rate provider exists in the repo.",
+      "evidence_ids": []
+    },
+    {
+      "subject": "Integration into export paths",
+      "decision_scope": "Hook middleware into CSV and JSON export within the existing defendpoint for `/:export-format`",
+      "requirement_line_ids": [23, 24],
+      "content": "The CSV and JSON export paths share one `defendpoint` at `/:export-format` in `src/metabase/query_processor/api.clj`. Apply the currency formatter middleware there, guarded by `(#{:csv :json} export-format)`, falling back to identity on invalid configuration.",
+      "evidence_ids": []
+    }
+  ]
+}
+```

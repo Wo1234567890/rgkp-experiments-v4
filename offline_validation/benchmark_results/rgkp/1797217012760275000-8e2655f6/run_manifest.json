@@ -1,0 +1,23 @@
+{
+  "condition": "rgkp",
+  "tasks": [
+    "python-packaging"
+  ],
+  "full_cohort": false,
+  "network": "none",
+  "additional_llm_api_calls": 0,
+  "images": {
+    "zhangyiiiiii/swe-skills-bench-python": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+  },
+  "evaluator_sha256": "b0eba1a88edec8a4c8fde8b3f2c690fc56dcbf81f68f7ad2a5523fe2b434425e",
+  "config_sha256": "c9c8aa204f0d4c02b69f32a2e8705f9ee558e8c9abfba3342617ba97c99ce298",
+  "runner_sha256": "554048aaa524151baf65c3f9e7150d136d64587cfc915e93fcfaed5b28674031",
+  "in_memory_missing_imports": [],
+  "infra_revision": "legacy",
+  "original_execution_image_ids_not_proven": true,
+  "resources": {
+    "memory": "4g",
+    "cpus": "2",
+    "workers": 1
+  }
+}

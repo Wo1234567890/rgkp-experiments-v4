@@ -1,0 +1,31 @@
+{
+  "instance_id": "batch1/add-malli-schemas",
+  "status": "fail",
+  "passed": false,
+  "checks": [
+    {
+      "level": "L2",
+      "method": "unit_test",
+      "params": {
+        "test_command": "python -m pytest /workspace/tests/test_add_malli_schemas.py -v --tb=short",
+        "min_pass_rate": 1.0,
+        "timeout": 600
+      },
+      "command": "python -m pytest /workspace/tests/test_add_malli_schemas.py -v --tb=short --junitxml=/tmp/rgkp-3f87c71b7eee454884a63d2fe732430f.xml",
+      "exit_code": 1,
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace\nplugins: anyio-4.12.1\ncollecting ... collected 10 items\n\n../tests/test_add_malli_schemas.py::TestAddMalliSchemas::test_schema_file_exists PASSED [ 10%]\n../tests/test_add_malli_schemas.py::TestAddMalliSchemas::test_test_file_exists PASSED [ 20%]\n../tests/test_add_malli_schemas.py::TestAddMalliSchemas::test_malli_dependency_used PASSED [ 30%]\n../tests/test_add_malli_schemas.py::TestAddMalliSchemas::test_schema_has_map_definition PASSED [ 40%]\n../tests/test_add_malli_schemas.py::TestAddMalliSchemas::test_schema_has_required_fields PASSED [ 50%]\n../tests/test_add_malli_schemas.py::TestAddMalliSchemas::test_schema_uses_malli_core PASSED [ 60%]\n../tests/test_add_malli_schemas.py::TestAddMalliSchemas::test_validation_function_exists PASSED [ 70%]\n../tests/test_add_malli_schemas.py::TestAddMalliSchemas::test_error_handling PASSED [ 80%]\n../tests/test_add_malli_schemas.py::TestAddMalliSchemas::test_clojure_syntax_check FAILED [ 90%]\n../tests/test_add_malli_schemas.py::TestAddMalliSchemas::test_api_endpoint_integration PASSED [100%]\n\n=================================== FAILURES ===================================\n________________ TestAddMalliSchemas.test_clojure_syntax_check _________________\n../tests/test_add_malli_schemas.py:156: in test_clojure_syntax_check\n    assert (\nE   AssertionError: /workspace/metabase/modules/drivers/bigquery-cloud-sdk/src/metabase/driver/bigquery_cloud_sdk.clj has 7 bracket imbalance (opens=1629, closes=1622)\nE   assert 7 <= 5\n------ generated xml file: /tmp/rgkp-3f87c71b7eee454884a63d2fe732430f.xml ------\n=========================== short test summary info ============================\nFAILED ../tests/test_add_malli_schemas.py::TestAddMalliSchemas::test_clojure_syntax_check\n========================= 1 failed, 9 passed in 0.63s ==========================\n",
+      "stderr": "",
+      "status": "fail",
+      "passed": 9,
+      "failed": 1,
+      "errors": 0,
+      "skipped": 0,
+      "pass_rate": 0.9,
+      "min_pass_rate": 1.0
+    }
+  ],
+  "verifier_sha256": {
+    "test_add_malli_schemas.py": "e10c4215d545d5964b970e766723705289e7748e67c998e75111110ce4bbe200",
+    "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+  }
+}

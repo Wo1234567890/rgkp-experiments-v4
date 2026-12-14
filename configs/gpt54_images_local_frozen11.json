@@ -1,0 +1,54 @@
+{
+  "codex_version": "0.172.0",
+  "images": {
+    "zhangyiiiiii/swe-skills-bench-python": {
+      "base_image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+      "image": "rgkp-codex-python:0.172.0",
+      "image_id": "sha256:881fa4ce50e3807f902165c32e8dd9fc923064fb8b23783e0774c5b689e500e8",
+      "codex_version": "codex-cli 0.172.0",
+      "platform": "linux/amd64"
+    },
+    "zhangyiiiiii/swe-skills-bench-clojure": {
+      "base_image_id": "sha256:d53c9aedbaaf7e360622af38d4ec2a348466ed9aa35886340960d71424d09ebc",
+      "image": "rgkp-codex-clojure:0.172.0",
+      "image_id": "sha256:32d1119885f985d203aa48e8a22259fc299a594948ed8e8af1946db318fcf071",
+      "codex_version": "codex-cli 0.172.0",
+      "platform": "linux/amd64"
+    },
+    "zhangyiiiiii/swe-skills-bench-bazel": {
+      "base_image_id": "sha256:a6983304d5133af69d0e4d0735b5db4d29c49d333adbf0a7d6e1a197678957bd",
+      "image": "rgkp-codex-bazel:0.172.0",
+      "image_id": "sha256:ce5c3ed468da714a2951fc8fa49d62fdb6d1cee3abe8c70f1781521b512e6eab",
+      "codex_version": "codex-cli 0.172.0",
+      "platform": "linux/amd64"
+    },
+    "zhangyiiiiii/swe-skills-bench-ruby": {
+      "base_image_id": "sha256:88ff7d856c0fc5b3cda6218d2ec3d6137524b1da656d7dfaadfad78abe4e1774",
+      "image": "rgkp-codex-ruby:0.172.0",
+      "image_id": "sha256:f7419f3b442da3230a4de939cdfa2a381eb03c6aa14ac4f2aab760ef4436713a",
+      "codex_version": "codex-cli 0.172.0",
+      "platform": "linux/amd64"
+    },
+    "zhangyiiiiii/swe-skills-bench-golang": {
+      "base_image_id": "sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966",
+      "image": "rgkp-codex-golang:0.172.0",
+      "image_id": "sha256:5784ba8fb37bb6d438017bd7ac1521c6fadb35b598ee77b89dfffafb0921fff0",
+      "codex_version": "codex-cli 0.172.0",
+      "platform": "linux/amd64"
+    },
+    "zhangyiiiiii/swe-skills-bench-rust": {
+      "base_image_id": "sha256:5f29f0a207963760087f3beccdc6cd287d79fb023eaff605c02ae12afa2f44d3",
+      "image": "rgkp-codex-rust:0.172.0",
+      "image_id": "sha256:f7596f9b608d42e784fb6c87754c3d6636a5cde43d3ae9a6d64dc2180a6106d3",
+      "codex_version": "codex-cli 0.172.0",
+      "platform": "linux/amd64"
+    },
+    "zhangyiiiiii/swe-skills-bench-jvm": {
+      "base_image_id": "sha256:ff50205d6692184b5e0516e6e74637a94d590311f861b22dddab9c2cf7bb8355",
+      "image": "rgkp-codex-jvm:0.172.0",
+      "image_id": "sha256:4e81b009aff9e2305f7e0bc9a2c347e2996cd29a62553eeff6dbddb99ab3a3ae",
+      "codex_version": "codex-cli 0.172.0",
+      "platform": "linux/amd64"
+    }
+  }
+}

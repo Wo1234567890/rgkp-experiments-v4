@@ -1,0 +1,92 @@
+{
+  "task_id": "add-malli-schemas",
+  "condition": "rgkp",
+  "commit": "d8bb291939a60c44d8ba6eb7bb132a5e0f271cf1",
+  "image": "zhangyiiiiii/swe-skills-bench-clojure",
+  "image_info": {
+    "id": "sha256:d53c9aedbaaf7e360622af38d4ec2a348466ed9aa35886340960d71424d09ebc",
+    "repo_digests": [
+      "zhangyiiiiii/swe-skills-bench-clojure@sha256:d53c9aedbaaf7e360622af38d4ec2a348466ed9aa35886340960d71424d09ebc"
+    ],
+    "architecture": "amd64"
+  },
+  "workspace": "/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/restored_v2/rgkp/add-malli-schemas",
+  "execution_complete": true,
+  "screening_verdict": "UNVERIFIED",
+  "final_verdict": "NOT_ADJUDICATED",
+  "checks": [
+    {
+      "criterion": "required_path:test/metabase/api/alert_malli_test.clj",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "remaining_core_requirements",
+      "status": "UNVERIFIED",
+      "detail": "Locate actual alert namespace; independently exercise POST/PUT valid and invalid payloads, defaults, and persistence; do not assume task path is canonical.",
+      "kind": "coverage_gap"
+    }
+  ],
+  "evidence": {
+    "tracked_diff_bytes": 2261,
+    "untracked_files": 1,
+    "omitted_untracked": [],
+    "truncated": false,
+    "binary_diff_present": false,
+    "ignored_files_not_collected": true,
+    "benchmark_verifier_executed": false,
+    "judge_api_executed": false
+  },
+  "patch_sha256": "7c15e5fd5d4e7e59f036e266d66f79ef6cbb5cb50afedf010d475fb678994820",
+  "no_diff": false,
+  "source_patch_hash_verified": true,
+  "replayed_patch_sha": "e8f7365b25e03648e6c26786af51756cd0b8a3cd7db0a809038bdc972ef56db8",
+  "patch_byte_identical": false,
+  "patch_content_verified": true,
+  "restored_status": " M src/metabase/pulse/api/alert.clj\n?? test/metabase/api/alert_malli_test.clj\n",
+  "status": "SCREENED",
+  "docker_command": [
+    "docker",
+    "run",
+    "--rm",
+    "--name",
+    "rgkp-offline-aa56610480e1470a",
+    "--pull=never",
+    "--platform",
+    "linux/amd64",
+    "--network",
+    "none",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--read-only",
+    "--pids-limit",
+    "256",
+    "--memory",
+    "4g",
+    "--cpus",
+    "2",
+    "--init",
+    "--user",
+    "502:20",
+    "--tmpfs",
+    "/tmp:rw,exec,nosuid,nodev,size=1g",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/validation_runs/add-malli-schemas-6125ise3/work,dst=/work",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation_v1,dst=/validator,readonly",
+    "--workdir",
+    "/work",
+    "--entrypoint",
+    "/bin/sh",
+    "sha256:d53c9aedbaaf7e360622af38d4ec2a348466ed9aa35886340960d71424d09ebc",
+    "-c",
+    "exec env -i PATH=\"$PATH\" HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 python3 -I -B /validator/worker.py \"$1\"",
+    "offline-validation",
+    "add-malli-schemas"
+  ],
+  "container_exit_code": 0,
+  "container_stderr": ""
+}

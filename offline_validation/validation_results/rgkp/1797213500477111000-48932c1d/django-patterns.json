@@ -1,0 +1,151 @@
+{
+  "task_id": "django-patterns",
+  "condition": "rgkp",
+  "commit": "b6051eb07680de7b1f5609f4bee706b6ceb6de92",
+  "image": "zhangyiiiiii/swe-skills-bench-python",
+  "image_info": {
+    "id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+    "repo_digests": [
+      "zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+    ],
+    "architecture": "amd64"
+  },
+  "workspace": "/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/restored_v2/rgkp/django-patterns",
+  "execution_complete": true,
+  "screening_verdict": "UNVERIFIED",
+  "final_verdict": "NOT_ADJUDICATED",
+  "checks": [
+    {
+      "criterion": "required_path:saleor/warehouse/models.py",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "syntax:saleor/warehouse/models.py",
+      "status": "PASS",
+      "detail": "Parser accepted",
+      "kind": "static"
+    },
+    {
+      "criterion": "required_path:saleor/warehouse/signals.py",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "syntax:saleor/warehouse/signals.py",
+      "status": "PASS",
+      "detail": "Parser accepted",
+      "kind": "static"
+    },
+    {
+      "criterion": "required_path:saleor/plugins/manager.py",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "syntax:saleor/plugins/manager.py",
+      "status": "PASS",
+      "detail": "Parser accepted",
+      "kind": "static"
+    },
+    {
+      "criterion": "required_path:saleor/warehouse/tests/test_low_stock.py",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "syntax:saleor/warehouse/tests/test_low_stock.py",
+      "status": "PASS",
+      "detail": "Parser accepted",
+      "kind": "static"
+    },
+    {
+      "criterion": "documented_command_1",
+      "status": "UNVERIFIED",
+      "detail": "Command failed or unavailable; inspect logs and distinguish infrastructure from implementation",
+      "kind": "execution_evidence",
+      "command": {
+        "argv": [
+          "python3",
+          "manage.py",
+          "check"
+        ],
+        "cwd": "/work",
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "\nTraceback (most recent call last):\n  File \"/work/manage.py\", line 8, in <module>\n    from django.core.management import execute_from_command_line\nModuleNotFoundError: No module named 'django'\n"
+      }
+    },
+    {
+      "criterion": "remaining_core_requirements",
+      "status": "UNVERIFIED",
+      "detail": "Independently test below/above threshold, duplicate suppression, expiry, concurrent cache behavior and hook dispatch.",
+      "kind": "coverage_gap"
+    }
+  ],
+  "evidence": {
+    "tracked_diff_bytes": 1129,
+    "untracked_files": 4,
+    "omitted_untracked": [],
+    "truncated": false,
+    "binary_diff_present": false,
+    "ignored_files_not_collected": true,
+    "benchmark_verifier_executed": false,
+    "judge_api_executed": false
+  },
+  "patch_sha256": "de28a5ea3fb16e6012b34a5bb710f8f05acc3ee0d1d691cd5a9d3fe5d4fec596",
+  "no_diff": false,
+  "source_patch_hash_verified": true,
+  "replayed_patch_sha": "de28a5ea3fb16e6012b34a5bb710f8f05acc3ee0d1d691cd5a9d3fe5d4fec596",
+  "patch_byte_identical": true,
+  "patch_content_verified": true,
+  "restored_status": " M saleor/plugins/manager.py\n M saleor/warehouse/models.py\n?? saleor/warehouse/apps.py\n?? saleor/warehouse/migrations/0036_stock_low_stock_threshold.py\n?? saleor/warehouse/signals.py\n?? saleor/warehouse/tests/test_low_stock.py\n",
+  "status": "SCREENED",
+  "docker_command": [
+    "docker",
+    "run",
+    "--rm",
+    "--name",
+    "rgkp-offline-2c12ec0597264034",
+    "--pull=never",
+    "--platform",
+    "linux/amd64",
+    "--network",
+    "none",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--read-only",
+    "--pids-limit",
+    "256",
+    "--memory",
+    "4g",
+    "--cpus",
+    "2",
+    "--init",
+    "--user",
+    "502:20",
+    "--tmpfs",
+    "/tmp:rw,exec,nosuid,nodev,size=1g",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/validation_runs/django-patterns-b1vr8rwk/work,dst=/work",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation_v1,dst=/validator,readonly",
+    "--workdir",
+    "/work",
+    "--entrypoint",
+    "/bin/sh",
+    "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+    "-c",
+    "exec env -i PATH=\"$PATH\" HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 python3 -I -B /validator/worker.py \"$1\"",
+    "offline-validation",
+    "django-patterns"
+  ],
+  "container_exit_code": 0,
+  "container_stderr": ""
+}

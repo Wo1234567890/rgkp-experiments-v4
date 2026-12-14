@@ -1,0 +1,55 @@
+```json
+{
+  "execution_gaps": [
+    {
+      "gap_id": "G1",
+      "local_state": "Agent explored the codebase and found no pre-existing site-currency setting or exchange-rate provider, then stopped without creating any files.",
+      "agent_action": "Agent concluded that implementation was blocked and produced no output files, explicitly stating 'No files were changed.'",
+      "observed_problem": "The task explicitly requires creating `src/metabase/query_processor/middleware/currency_formatter.clj`, `test/metabase/query_processor/middleware/currency_formatter_test.clj`, and modifying `src/metabase/api/dataset.clj`. None of these were created or modified.",
+      "gap_status": "confirmed",
+      "gap_type": "unmet_requirement",
+      "necessity": "required",
+      "necessity_reason": "Task lines 9, 10, and 11 explicitly name three files to create/modify. The agent did not create or modify any of them, so this mandatory requirement is completely unmet.",
+      "requirement_line_ids": [9, 10, 11],
+      "final_state_checks": {
+        "mandatory_requirement_violated": true,
+        "unresolved_at_end": true,
+        "not_environment_only": true,
+        "not_valid_alternative": true
+      },
+      "trajectory_evidence": [
+        {
+          "line": 40,
+          "description": "Agent explicitly states 'No files were changed' and asks for clarification instead of implementing anything."
+        },
+        {
+          "line": 41,
+          "description": "Session ends with no file creation actions recorded; agent turned ended after requesting user input."
+        }
+      ],
+      "retrieval_cues": {
+        "file_paths": [
+          "src/metabase/query_processor/middleware/currency_formatter.clj",
+          "src/metabase/api/dataset.clj",
+          "test/metabase/query_processor/middleware/currency_formatter_test.clj"
+        ],
+        "file_names": [
+          "currency_formatter.clj",
+          "currency_formatter_test.clj",
+          "dataset.clj"
+        ],
+        "functions_or_classes": [],
+        "modules_or_packages": [
+          "metabase.query-processor.middleware.currency-formatter"
+        ],
+        "commands": [],
+        "error_messages": [],
+        "tests": [],
+        "configuration_terms": ["site-currency", "currency conversion"],
+        "other_keywords": ["exchange rate", "POST /api/dataset/csv", "POST /api/dataset/json"]
+      }
+    }
+  ],
+  "environment_blockers": []
+}
+```

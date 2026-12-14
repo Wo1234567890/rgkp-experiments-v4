@@ -1,0 +1,18 @@
+```json
+{
+  "guidance": [
+    {
+      "content": "Add `POST /` and `PUT /:id` defendpoints to `src/metabase/pulse/api/alert.clj`. For POST, validate body with `[:map [:alert_condition models.pulse/AlertConditions] [:alert_first_only {:default false} :boolean] [:card_id ms/PositiveInt] [:channels [:+ [:map [:channel_type ms/NonBlankString]]]]]`, then delegate to `notification.api/create-notification!`. For PUT, validate route param `[:id ms/PositiveInt]` and the same optional body fields, delegate to `notification.api/update-notification!`.",
+      "evidence_ids": ["G1_E3", "G1_E6", "G1_E8", "G1_E4"]
+    },
+    {
+      "content": "Use `AlertConditions` (defined in `metabase.pulse.models.pulse` as `[:enum \"rows\" \"goal\"]`) for `alert_condition`. Use `ms/PositiveInt` for `card_id` and route `:id`. Use `[:+ [:map [:channel_type ms/NonBlankString]]]` to enforce non-empty channels with a `channel_type` string per item. Mark `alert_first_only` with `{:default false}` and `:boolean`.",
+      "evidence_ids": ["G1_E6", "G1_E4", "G1_E7"]
+    },
+    {
+      "content": "Create `test/metabase/api/alert_malli_test.clj`. Test: (1) valid body → 200, (2) missing `card_id` → 400 with `:specific-errors`, (3) `channels []` → 400, (4) `alert_condition \"invalid\"` → 400. Use `mt/user-http-request` and assert `{:specific-errors ...}` in the 400 responses, following patterns in `test/metabase/notification/api/notification_test.clj` lines 205 and 413.",
+      "evidence_ids": ["G1_E3", "G1_E7"]
+    }
+  ]
+}
+```

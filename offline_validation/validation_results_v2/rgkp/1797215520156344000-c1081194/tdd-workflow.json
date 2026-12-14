@@ -1,0 +1,128 @@
+{
+  "task_id": "tdd-workflow",
+  "condition": "rgkp",
+  "commit": "a1a2d04ae69bd50aba9dac2783737dfda8f048c9",
+  "image": "zhangyiiiiii/swe-skills-bench-python",
+  "image_info": {
+    "id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+    "repo_digests": [
+      "zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+    ],
+    "architecture": "amd64"
+  },
+  "workspace": "/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/restored_v2/rgkp/tdd-workflow",
+  "execution_complete": true,
+  "screening_verdict": "FAIL_CANDIDATE",
+  "final_verdict": "NOT_ADJUDICATED",
+  "checks": [
+    {
+      "criterion": "coupon_threshold_and_stacking",
+      "status": "FAIL",
+      "detail": "Independent fixture; imports/ambiguous runtime errors are not automatically classified as failure",
+      "kind": "independent",
+      "command": {
+        "argv": [
+          "python3",
+          "-I",
+          "-c",
+          "import sys, os, traceback\nsys.path.insert(0, \"/work\")\nsys.path.insert(0, \"/work/src\")\ntry:\n    from calculator import SmartCouponCalculator as C\n    from math import isclose\n    def calc(price,tier='regular',promo=False,category='books'):\n        return C(user_tier=tier,promo_categories=['books'] if promo else []).calculate([{'price':price,'quantity':1,'category':category}])\n    for amount,expected in [(99,99),(100,90),(199,189),(200,175)]:\n        got=calc(amount)\n        assert isclose(got,expected,abs_tol=1e-8), f'Amount {amount}: {got} vs {expected}'\n    assert isclose(calc(50,promo=True),45)\n    assert isclose(calc(50,tier='VIP'),47.5)\n    assert isclose(calc(50,tier='SVIP'),45)\n    # Progressive eligibility is based on order total; category discount is on item value;\n    # maximising savings must not lose an eligible fixed discount.\n    for amount,expected in [(100,80),(200,155)]:\n        got=calc(amount,promo=True)\n        assert isclose(got,expected,abs_tol=1e-8), f'Optimal stacking {amount}: got {got}, expected {expected}'\n    assert isclose(calc(200,tier='SVIP',promo=True),139.5,abs_tol=1e-8)\nexcept AssertionError as e:\n    print(\"INDEPENDENT_ASSERTION_FAILED:\", str(e), file=sys.stderr); sys.exit(42)\nexcept Exception:\n    traceback.print_exc(); sys.exit(43)\nelse:\n    print(\"INDEPENDENT_PROBE_COMPLETE\")\n"
+        ],
+        "cwd": "/work",
+        "exit_code": 42,
+        "stdout": "",
+        "stderr": "\nINDEPENDENT_ASSERTION_FAILED: Optimal stacking 100: got 90.0, expected 80\n"
+      }
+    },
+    {
+      "criterion": "coupon_empty_and_missing_category",
+      "status": "PASS",
+      "detail": "Independent fixture; imports/ambiguous runtime errors are not automatically classified as failure",
+      "kind": "independent",
+      "command": {
+        "argv": [
+          "python3",
+          "-I",
+          "-c",
+          "import sys, os, traceback\nsys.path.insert(0, \"/work\")\nsys.path.insert(0, \"/work/src\")\ntry:\n    from calculator import SmartCouponCalculator as C\n    assert C().calculate([])==0\n    assert C().calculate([{'price':0,'quantity':1}])==0\n    assert C(promo_categories=['books']).calculate([{'price':20,'quantity':2}])==40\nexcept AssertionError as e:\n    print(\"INDEPENDENT_ASSERTION_FAILED:\", str(e), file=sys.stderr); sys.exit(42)\nexcept Exception:\n    traceback.print_exc(); sys.exit(43)\nelse:\n    print(\"INDEPENDENT_PROBE_COMPLETE\")\n"
+        ],
+        "cwd": "/work",
+        "exit_code": 0,
+        "stdout": "INDEPENDENT_PROBE_COMPLETE\n",
+        "stderr": "\n"
+      }
+    },
+    {
+      "criterion": "coupon_invalid_inputs",
+      "status": "UNVERIFIED",
+      "detail": "Task says gracefully handle negative amounts and invalid tier without errors but does not define return values or exception policy. Requires explicit interpretation.",
+      "kind": "coverage_gap"
+    },
+    {
+      "criterion": "remaining_core_requirements",
+      "status": "UNVERIFIED",
+      "detail": "Independently test progressive thresholds, category/tier stacking and invalid/empty inputs; adapt to documented public interface; ensure no out-of-scope changes.",
+      "kind": "coverage_gap"
+    }
+  ],
+  "evidence": {
+    "tracked_diff_bytes": 0,
+    "untracked_files": 1,
+    "omitted_untracked": [],
+    "truncated": false,
+    "binary_diff_present": false,
+    "ignored_files_not_collected": true,
+    "benchmark_verifier_executed": false,
+    "judge_api_executed": false
+  },
+  "patch_sha256": "cdc9d8920ec6b11426edb089c2fafcc98a0d8ceb85decae494065ae8b124a184",
+  "no_diff": false,
+  "source_patch_hash_verified": true,
+  "replayed_patch_sha": "cdc9d8920ec6b11426edb089c2fafcc98a0d8ceb85decae494065ae8b124a184",
+  "patch_byte_identical": true,
+  "patch_content_verified": true,
+  "restored_status": "?? src/calculator.py\n",
+  "status": "SCREENED",
+  "docker_command": [
+    "docker",
+    "run",
+    "--rm",
+    "--name",
+    "rgkp-offline-726039902e294d25",
+    "--pull=never",
+    "--platform",
+    "linux/amd64",
+    "--network",
+    "none",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--read-only",
+    "--pids-limit",
+    "256",
+    "--memory",
+    "4g",
+    "--cpus",
+    "2",
+    "--init",
+    "--user",
+    "502:20",
+    "--tmpfs",
+    "/tmp:rw,exec,nosuid,nodev,size=1g",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/validation_runs/tdd-workflow-_r9d8wxw/work,dst=/work",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation_v2,dst=/validator,readonly",
+    "--workdir",
+    "/work",
+    "--entrypoint",
+    "/bin/sh",
+    "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+    "-c",
+    "exec env -i PATH=\"$PATH\" HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 python3 -I -B /validator/worker.py \"$1\"",
+    "offline-validation",
+    "tdd-workflow"
+  ],
+  "container_exit_code": 0,
+  "container_stderr": ""
+}

@@ -1,0 +1,45 @@
+{
+  "instance_id": "batch1/gitops-workflow",
+  "status": "fail",
+  "passed": false,
+  "checks": [
+    {
+      "level": "L1",
+      "method": "build_check",
+      "params": {
+        "build_command": "go build ./...",
+        "expected_exit_code": 0,
+        "timeout": 300
+      },
+      "command": "go build ./...",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "go: downloading go1.26.0 (linux/amd64)\ngo: download go1.26.0: golang.org/toolchain@v0.0.1-go1.26.0.linux-amd64: Get \"https://proxy.golang.org/golang.org/toolchain/@v/v0.0.1-go1.26.0.linux-amd64.zip\": dial tcp: lookup proxy.golang.org on 192.168.65.7:53: dial udp 192.168.65.7:53: connect: network is unreachable\n",
+      "status": "fail"
+    },
+    {
+      "level": "L2",
+      "method": "unit_test",
+      "params": {
+        "test_command": "python -m pytest /workspace/tests/test_gitops_workflow.py -v --tb=short",
+        "min_pass_rate": 1.0,
+        "timeout": 120
+      },
+      "command": "python -m pytest /workspace/tests/test_gitops_workflow.py -v --tb=short --junitxml=/tmp/rgkp-e01eddb281eb486dbff4ee3d9e382691.xml",
+      "exit_code": 0,
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace\nplugins: anyio-4.12.1\ncollecting ... collected 13 items\n\n../tests/test_gitops_workflow.py::TestGitopsWorkflow::test_base_deployment_exists PASSED [  7%]\n../tests/test_gitops_workflow.py::TestGitopsWorkflow::test_base_service_exists PASSED [ 15%]\n../tests/test_gitops_workflow.py::TestGitopsWorkflow::test_base_kustomization_exists PASSED [ 23%]\n../tests/test_gitops_workflow.py::TestGitopsWorkflow::test_dev_overlay_exists PASSED [ 30%]\n../tests/test_gitops_workflow.py::TestGitopsWorkflow::test_dev_patch_exists PASSED [ 38%]\n../tests/test_gitops_workflow.py::TestGitopsWorkflow::test_verify_script_exists PASSED [ 46%]\n../tests/test_gitops_workflow.py::TestGitopsWorkflow::test_deployment_has_required_fields PASSED [ 53%]\n../tests/test_gitops_workflow.py::TestGitopsWorkflow::test_service_has_required_fields PASSED [ 61%]\n../tests/test_gitops_workflow.py::TestGitopsWorkflow::test_base_kustomization_references_files PASSED [ 69%]\n../tests/test_gitops_workflow.py::TestGitopsWorkflow::test_kustomize_build_succeeds PASSED [ 76%]\n../tests/test_gitops_workflow.py::TestGitopsWorkflow::test_kustomize_output_has_deployment PASSED [ 84%]\n../tests/test_gitops_workflow.py::TestGitopsWorkflow::test_kustomize_output_has_service PASSED [ 92%]\n../tests/test_gitops_workflow.py::TestGitopsWorkflow::test_verify_script_runs PASSED [100%]\n\n------ generated xml file: /tmp/rgkp-e01eddb281eb486dbff4ee3d9e382691.xml ------\n============================== 13 passed in 0.69s ==============================\n",
+      "stderr": "",
+      "status": "pass",
+      "passed": 13,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "pass_rate": 1.0,
+      "min_pass_rate": 1.0
+    }
+  ],
+  "verifier_sha256": {
+    "test_gitops_workflow.py": "0c17475659da5748be97cfe2a11db549f284ba6dc6b8af7a53fd46d31638f052",
+    "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+  }
+}

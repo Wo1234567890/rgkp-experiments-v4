@@ -1,0 +1,27 @@
+```json
+{
+  "guidance": [
+    {
+      "subject": "File creation scope",
+      "decision_scope": "Which files to create and their responsibilities",
+      "requirement_line_ids": [9, 10, 11, 12],
+      "content": "Create exactly four files: the endpoint implementation at audit-logs.js, the model at audit-log.js, register routes in the existing admin routes.js, and add test cases at audit-logs.test.js. Do not create additional files beyond these four.",
+      "evidence_ids": []
+    },
+    {
+      "subject": "Model schema and endpoint contract",
+      "decision_scope": "Fields required on the model and HTTP routes to expose",
+      "requirement_line_ids": [18, 19, 20, 21, 22, 26, 27, 31, 32, 33],
+      "content": "Model must have id (ObjectId PK), userId (ObjectId), action (String), context (JSON), createdAt (DateTime). Expose GET audit_logs/ (browse, limit/page pagination) and GET audit_logs/:id (read by id). Both routes require admin-only permission; unauthenticated requests must return 401.",
+      "evidence_ids": []
+    },
+    {
+      "subject": "Response structure and acceptance verification",
+      "decision_scope": "Expected response body shape and status codes to verify manually",
+      "requirement_line_ids": [37, 38, 43, 44, 45, 46],
+      "content": "Verify manually (Node engine blocker prevents automated tests): authenticated admin browse returns 200 with top-level audit_logs array; unauthenticated returns 401; pagination via limit/page query params alters returned slice. Response body key must be audit_logs.",
+      "evidence_ids": []
+    }
+  ]
+}
+```

@@ -1,0 +1,31 @@
+{
+  "instance_id": "batch1/github-actions-templates",
+  "status": "fail",
+  "passed": false,
+  "checks": [
+    {
+      "level": "L2",
+      "method": "unit_test",
+      "params": {
+        "test_command": "python -m pytest /workspace/tests/test_github_actions_templates.py -v --tb=short",
+        "min_pass_rate": 1.0,
+        "timeout": 60
+      },
+      "command": "python -m pytest /workspace/tests/test_github_actions_templates.py -v --tb=short --junitxml=/tmp/rgkp-9cc6dd8faf04476b8c7e8a46a04c0d3b.xml",
+      "exit_code": 1,
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace\nplugins: anyio-4.12.1\ncollecting ... collected 5 items\n\n../tests/test_github_actions_templates.py::test_required_files_exist PASSED [ 20%]\n../tests/test_github_actions_templates.py::test_properties_exact_required_fields FAILED [ 40%]\n../tests/test_github_actions_templates.py::test_required_triggers_and_matrix PASSED [ 60%]\n../tests/test_github_actions_templates.py::test_required_ci_steps FAILED [ 80%]\n../tests/test_github_actions_templates.py::test_actionlint_acceptance PASSED [100%]\n\n=================================== FAILURES ===================================\n____________________ test_properties_exact_required_fields _____________________\n../tests/test_github_actions_templates.py:44: in test_properties_exact_required_fields\n    assert \"CI\" in categories\nE   AssertionError: assert 'CI' in ['Continuous integration', 'Python']\n____________________________ test_required_ci_steps ____________________________\n../tests/test_github_actions_templates.py:79: in test_required_ci_steps\n    assert (\nE   AssertionError: pip dependency caching missing\nE   assert ('cache: pip' in '# This workflow will install Python dependencies, run tests with pytest and report coverage across multiple Python versions\\n# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-python\\n\\nname: Python pytest\\n\\non:\\n  push:\\n    branches: [ $default-branch ]\\n  pull_request:\\n    branches: [ $default-branch ]\\n\\npermissions:\\n  contents: read\\n\\njobs:\\n  build:\\n\\n    runs-on: ubuntu-latest\\n    strategy:\\n      fail-fast: false\\n      matrix:\\n        python-version: [\"3.9\", \"3.10\", \"3.11\", \"3.12\"]\\n\\n    steps:\\n    - uses: actions/checkout@v4\\n    - name: Set up Python ${{ matrix.python-version }}\\n      uses: actions/setup-python@v4\\n      with:\\n        python-version: ${{ matrix.python-version }}\\n        cache: \\'pip\\'\\n    - name: Install dependencies\\n      run: |\\n        python -m pip install --upgrade pip\\n        pip install pytest pytest-cov\\n        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi\\n    - name: Test with pytest\\n      run: |\\n        pytest --cov\\n' or 'actions/cache' in '# This workflow will install Python dependencies, run tests with pytest and report coverage across multiple Python versions\\n# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-python\\n\\nname: Python pytest\\n\\non:\\n  push:\\n    branches: [ $default-branch ]\\n  pull_request:\\n    branches: [ $default-branch ]\\n\\npermissions:\\n  contents: read\\n\\njobs:\\n  build:\\n\\n    runs-on: ubuntu-latest\\n    strategy:\\n      fail-fast: false\\n      matrix:\\n        python-version: [\"3.9\", \"3.10\", \"3.11\", \"3.12\"]\\n\\n    steps:\\n    - uses: actions/checkout@v4\\n    - name: Set up Python ${{ matrix.python-version }}\\n      uses: actions/setup-python@v4\\n      with:\\n        python-version: ${{ matrix.python-version }}\\n        cache: \\'pip\\'\\n    - name: Install dependencies\\n      run: |\\n        python -m pip install --upgrade pip\\n        pip install pytest pytest-cov\\n        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi\\n    - name: Test with pytest\\n      run: |\\n        pytest --cov\\n')\n------ generated xml file: /tmp/rgkp-9cc6dd8faf04476b8c7e8a46a04c0d3b.xml ------\n=========================== short test summary info ============================\nFAILED ../tests/test_github_actions_templates.py::test_properties_exact_required_fields\nFAILED ../tests/test_github_actions_templates.py::test_required_ci_steps - As...\n========================= 2 failed, 3 passed in 0.17s ==========================\n",
+      "stderr": "",
+      "status": "fail",
+      "passed": 3,
+      "failed": 2,
+      "errors": 0,
+      "skipped": 0,
+      "pass_rate": 0.6,
+      "min_pass_rate": 1.0
+    }
+  ],
+  "verifier_sha256": {
+    "test_github_actions_templates.py": "1403dca1ee2215426999eb1cef6f216be740587f3cf7c266cb17f48a2121d704",
+    "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+  }
+}

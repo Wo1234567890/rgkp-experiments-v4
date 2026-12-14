@@ -1,0 +1,156 @@
+{
+  "task_id": "turborepo",
+  "condition": "rgkp",
+  "commit": "2e2f8c37bb705163831718aac69bc4c7ae1f7372",
+  "image": "zhangyiiiiii/swe-skills-bench-python",
+  "image_info": {
+    "id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+    "repo_digests": [
+      "zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+    ],
+    "architecture": "amd64"
+  },
+  "workspace": "/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/restored_v2/rgkp/turborepo",
+  "execution_complete": false,
+  "screening_verdict": "UNVERIFIED",
+  "final_verdict": "NOT_ADJUDICATED",
+  "checks": [
+    {
+      "criterion": "required_path:examples/cache-demo/package.json",
+      "status": "UNVERIFIED",
+      "detail": "Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "required_path:examples/cache-demo/turbo.json",
+      "status": "UNVERIFIED",
+      "detail": "Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "required_path:examples/cache-demo/benchmark.sh",
+      "status": "UNVERIFIED",
+      "detail": "Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "required_path:examples/cache-demo/packages/core/package.json",
+      "status": "UNVERIFIED",
+      "detail": "Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "required_path:examples/cache-demo/packages/core/src/index.ts",
+      "status": "UNVERIFIED",
+      "detail": "Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "required_path:examples/cache-demo/packages/utils/package.json",
+      "status": "UNVERIFIED",
+      "detail": "Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "required_path:examples/cache-demo/packages/utils/src/index.ts",
+      "status": "UNVERIFIED",
+      "detail": "Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "required_path:examples/cache-demo/packages/app/package.json",
+      "status": "UNVERIFIED",
+      "detail": "Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "required_path:examples/cache-demo/packages/app/src/index.ts",
+      "status": "UNVERIFIED",
+      "detail": "Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "documented_command_1",
+      "status": "UNVERIFIED",
+      "detail": "Command failed or unavailable; inspect logs and distinguish infrastructure from implementation",
+      "kind": "execution_evidence",
+      "command": {
+        "argv": [
+          "bash",
+          "benchmark.sh"
+        ],
+        "cwd": "/work/examples/cache-demo",
+        "exit_code": null,
+        "stderr": "Working directory missing",
+        "stdout": ""
+      }
+    },
+    {
+      "criterion": "remaining_core_requirements",
+      "status": "UNVERIFIED",
+      "detail": "Check pipeline outputs/inputs/dependencies and independently compare first/second build output, cache hits and elapsed times.",
+      "kind": "coverage_gap"
+    }
+  ],
+  "evidence": {
+    "tracked_diff_bytes": 0,
+    "untracked_files": 0,
+    "omitted_untracked": [],
+    "truncated": false,
+    "binary_diff_present": false,
+    "ignored_files_not_collected": true,
+    "benchmark_verifier_executed": false,
+    "judge_api_executed": false
+  },
+  "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "no_diff": true,
+  "source_patch_hash_verified": false,
+  "replayed_patch_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "patch_byte_identical": true,
+  "patch_content_verified": true,
+  "restored_status": "",
+  "status": "SCREENED",
+  "docker_command": [
+    "docker",
+    "run",
+    "--rm",
+    "--name",
+    "rgkp-offline-5f17c5e9f3a14ca6",
+    "--pull=never",
+    "--platform",
+    "linux/amd64",
+    "--network",
+    "none",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--read-only",
+    "--pids-limit",
+    "256",
+    "--memory",
+    "4g",
+    "--cpus",
+    "2",
+    "--init",
+    "--user",
+    "502:20",
+    "--tmpfs",
+    "/tmp:rw,exec,nosuid,nodev,size=1g",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/validation_runs/turborepo-howe6pyb/work,dst=/work",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation_v1,dst=/validator,readonly",
+    "--workdir",
+    "/work",
+    "--entrypoint",
+    "/bin/sh",
+    "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+    "-c",
+    "exec env -i PATH=\"$PATH\" HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 python3 -I -B /validator/worker.py \"$1\"",
+    "offline-validation",
+    "turborepo"
+  ],
+  "container_exit_code": 0,
+  "container_stderr": ""
+}

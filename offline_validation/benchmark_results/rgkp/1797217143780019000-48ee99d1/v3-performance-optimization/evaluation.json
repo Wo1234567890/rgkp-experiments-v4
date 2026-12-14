@@ -1,0 +1,45 @@
+{
+  "instance_id": "batch1/v3-performance-optimization",
+  "status": "fail",
+  "passed": false,
+  "checks": [
+    {
+      "level": "L1",
+      "method": "build_check",
+      "params": {
+        "build_command": "pip install -e . && python -c 'import flash_attn'",
+        "expected_exit_code": 0,
+        "timeout": 1800
+      },
+      "command": "pip install -e . && python -c 'import flash_attn'",
+      "exit_code": 1,
+      "stdout": "Defaulting to user installation because normal site-packages is not writeable\nObtaining file:///workspace/flash-attention\n  Preparing metadata (setup.py): started\n  Preparing metadata (setup.py): finished with status 'error'\n",
+      "stderr": "  error: subprocess-exited-with-error\n  \n  × python setup.py egg_info did not run successfully.\n  │ exit code: 1\n  ╰─> [6 lines of output]\n      Traceback (most recent call last):\n        File \"<string>\", line 2, in <module>\n        File \"<pip-setuptools-caller>\", line 34, in <module>\n        File \"/workspace/flash-attention/setup.py\", line 23, in <module>\n          import torch\n      ModuleNotFoundError: No module named 'torch'\n      [end of output]\n  \n  note: This error originates from a subprocess, and is likely not a problem with pip.\nerror: metadata-generation-failed\n\n× Encountered error while generating package metadata.\n╰─> See above for output.\n\nnote: This is an issue with the package mentioned above, not pip.\nhint: See above for details.\n",
+      "status": "fail"
+    },
+    {
+      "level": "L2",
+      "method": "unit_test",
+      "params": {
+        "test_command": "python -m pytest /workspace/tests/test_v3_performance_optimization.py -v --tb=short",
+        "min_pass_rate": 1.0,
+        "timeout": 600
+      },
+      "command": "python -m pytest /workspace/tests/test_v3_performance_optimization.py -v --tb=short --junitxml=/tmp/rgkp-4d1878256ba244c0acf6fd651e773d33.xml",
+      "exit_code": 0,
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace\nplugins: anyio-4.12.1\ncollecting ... collected 10 items\n\n../tests/test_v3_performance_optimization.py::TestV3PerformanceOptimization::test_benchmark_file_exists PASSED [ 10%]\n../tests/test_v3_performance_optimization.py::TestV3PerformanceOptimization::test_config_or_readme_exists PASSED [ 20%]\n../tests/test_v3_performance_optimization.py::TestV3PerformanceOptimization::test_flash_attention_import PASSED [ 30%]\n../tests/test_v3_performance_optimization.py::TestV3PerformanceOptimization::test_timing_measurement PASSED [ 40%]\n../tests/test_v3_performance_optimization.py::TestV3PerformanceOptimization::test_memory_profiling PASSED [ 50%]\n../tests/test_v3_performance_optimization.py::TestV3PerformanceOptimization::test_batch_size_variation PASSED [ 60%]\n../tests/test_v3_performance_optimization.py::TestV3PerformanceOptimization::test_comparison_baseline PASSED [ 70%]\n../tests/test_v3_performance_optimization.py::TestV3PerformanceOptimization::test_cuda_or_torch PASSED [ 80%]\n../tests/test_v3_performance_optimization.py::TestV3PerformanceOptimization::test_results_output PASSED [ 90%]\n../tests/test_v3_performance_optimization.py::TestV3PerformanceOptimization::test_python_scripts_compile PASSED [100%]\n\n------ generated xml file: /tmp/rgkp-4d1878256ba244c0acf6fd651e773d33.xml ------\n============================= 10 passed in 23.70s ==============================\n",
+      "stderr": "",
+      "status": "pass",
+      "passed": 10,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "pass_rate": 1.0,
+      "min_pass_rate": 1.0
+    }
+  ],
+  "verifier_sha256": {
+    "test_v3_performance_optimization.py": "ea6a9f50b34eead7b404d1e4d693dd0efdcc8978f9d245d44bcaf39bfab0ef1e",
+    "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+  }
+}

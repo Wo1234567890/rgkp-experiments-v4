@@ -1,0 +1,25 @@
+{
+  "method": "targeted_rgkp_v3",
+  "source": "/Users/ttal0464/Desktop/rgkp-experiments-v2",
+  "files": [
+    "configs/prompts/knowledge_target.txt",
+    "configs/prompts/diagnostic_question.txt",
+    "configs/prompts/candidate_generation.txt",
+    "configs/prompts/application_check.txt",
+    "configs/prompts/gap_discovery.txt",
+    "configs/prompts/fallback_skill.txt",
+    "configs/experiment.yaml",
+    "rgkp/knowledge_target.py",
+    "rgkp/application_check.py",
+    "rgkp/external_skill.py",
+    "rgkp/candidate_generation.py",
+    "rgkp/consistency_check.py",
+    "configs/prompts/consistency_check.txt",
+    "rgkp/intervention.py",
+    "rgkp/fallback_skill.py",
+    "rgkp/residual_construction.py",
+    "runner/run_pipeline.py",
+    "runner/run_batch.py",
+    "rgkp/diagnostic_question.py"
+  ]
+}

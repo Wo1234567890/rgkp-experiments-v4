@@ -1,0 +1,116 @@
+{
+  "task_id": "nx-workspace-patterns",
+  "condition": "rgkp",
+  "commit": "b3cb4d826144ceadce28dda7f614fd357bc61fd0",
+  "image": "zhangyiiiiii/swe-skills-bench-python",
+  "image_info": {
+    "id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+    "repo_digests": [
+      "zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+    ],
+    "architecture": "amd64"
+  },
+  "workspace": "/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/restored_v2/rgkp/nx-workspace-patterns",
+  "execution_complete": true,
+  "screening_verdict": "UNVERIFIED",
+  "final_verdict": "NOT_ADJUDICATED",
+  "checks": [
+    {
+      "criterion": "required_path:examples/nx-demo/packages/my-lib",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "required_path:examples/nx-demo/tools/generators/my-generator",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "documented_command_1",
+      "status": "UNVERIFIED",
+      "detail": "Command failed or unavailable; inspect logs and distinguish infrastructure from implementation",
+      "kind": "execution_evidence",
+      "command": {
+        "argv": [
+          "npx",
+          "--no-install",
+          "nx",
+          "affected:list"
+        ],
+        "cwd": "/work/examples/nx-demo",
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "\nnpm error code ENOTCACHED\nnpm error request to https://registry.npmjs.org/nx failed: cache mode is 'only-if-cached' but no cached response is available.\nnpm error A complete log of this run can be found in: /tmp/.npm/_logs/2026-12-14T02_00_51_328Z-debug-0.log\n"
+      }
+    },
+    {
+      "criterion": "remaining_core_requirements",
+      "status": "UNVERIFIED",
+      "detail": "Allow workspace.json or nx.json; verify generator schema, dependencies and affected command semantics.",
+      "kind": "coverage_gap"
+    }
+  ],
+  "evidence": {
+    "tracked_diff_bytes": 0,
+    "untracked_files": 11,
+    "omitted_untracked": [],
+    "truncated": false,
+    "binary_diff_present": false,
+    "ignored_files_not_collected": true,
+    "benchmark_verifier_executed": false,
+    "judge_api_executed": false
+  },
+  "patch_sha256": "1f754e3ab66106197280ff4d41b74b2c0cb1278d3016c63f55675e30eef2a2e7",
+  "no_diff": false,
+  "source_patch_hash_verified": true,
+  "replayed_patch_sha": "1f754e3ab66106197280ff4d41b74b2c0cb1278d3016c63f55675e30eef2a2e7",
+  "patch_byte_identical": true,
+  "patch_content_verified": true,
+  "restored_status": "?? examples/nx-demo/README.md\n?? examples/nx-demo/nx.json\n?? examples/nx-demo/package.json\n?? examples/nx-demo/packages/my-lib/package.json\n?? examples/nx-demo/packages/my-lib/project.json\n?? examples/nx-demo/packages/my-lib/src/index.ts\n?? examples/nx-demo/tools/generators/my-generator/generators.json\n?? examples/nx-demo/tools/generators/my-generator/index.ts\n?? examples/nx-demo/tools/generators/my-generator/package.json\n?? examples/nx-demo/tools/generators/my-generator/schema.json\n?? examples/nx-demo/tsconfig.json\n",
+  "status": "SCREENED",
+  "docker_command": [
+    "docker",
+    "run",
+    "--rm",
+    "--name",
+    "rgkp-offline-df92a1e3bada4c4d",
+    "--pull=never",
+    "--platform",
+    "linux/amd64",
+    "--network",
+    "none",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--read-only",
+    "--pids-limit",
+    "256",
+    "--memory",
+    "4g",
+    "--cpus",
+    "2",
+    "--init",
+    "--user",
+    "502:20",
+    "--tmpfs",
+    "/tmp:rw,exec,nosuid,nodev,size=1g",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/validation_runs/nx-workspace-patterns-yuibo8wb/work,dst=/work",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation_v1,dst=/validator,readonly",
+    "--workdir",
+    "/work",
+    "--entrypoint",
+    "/bin/sh",
+    "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+    "-c",
+    "exec env -i PATH=\"$PATH\" HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 python3 -I -B /validator/worker.py \"$1\"",
+    "offline-validation",
+    "nx-workspace-patterns"
+  ],
+  "container_exit_code": 0,
+  "container_stderr": ""
+}

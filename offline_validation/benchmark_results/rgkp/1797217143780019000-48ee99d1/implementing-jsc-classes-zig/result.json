@@ -1,0 +1,85 @@
+{
+  "task_id": "implementing-jsc-classes-zig",
+  "status": "evaluation_error",
+  "execution_complete": true,
+  "patch_sha256": "abc8b1275f696a90e9b028972bb1cb22594c92a34802c949eef745a854b75ccd",
+  "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+  "commit": "2e610b1402f5cc17f11803b01b87cbc59f563fab",
+  "replayed_patch_sha": "abc8b1275f696a90e9b028972bb1cb22594c92a34802c949eef745a854b75ccd",
+  "patch_byte_identical": true,
+  "patch_content_verified": true,
+  "restored_status": "?? src/bun.js/api/BunHash.classes.ts\n?? src/bun.js/api/BunHash.zig\n?? test/js/bun/hash/hash.test.ts\n",
+  "verifier_sha256": {
+    "test_implementing_jsc_classes_zig.py": "0cd3ed78905dd645f4cdea5cc3c1f8402c54b1a12cce82c75971f0aee695f731",
+    "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+  },
+  "evaluation_config": [
+    {
+      "level": "L1",
+      "method": "build_check",
+      "enabled": true,
+      "params": {
+        "build_command": "bun run build",
+        "expected_exit_code": 0,
+        "timeout": 3600
+      }
+    },
+    {
+      "level": "L2",
+      "method": "unit_test",
+      "enabled": true,
+      "params": {
+        "test_command": "python -m pytest /workspace/tests/test_implementing_jsc_classes_zig.py -v --tb=short",
+        "min_pass_rate": 1.0,
+        "timeout": 600
+      }
+    }
+  ],
+  "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+  "evaluation": {
+    "instance_id": "batch1/implementing-jsc-classes-zig",
+    "status": "evaluation_error",
+    "passed": null,
+    "checks": [
+      {
+        "level": "L1",
+        "method": "build_check",
+        "params": {
+          "build_command": "bun run build",
+          "expected_exit_code": 0,
+          "timeout": 3600
+        },
+        "command": "bun run build",
+        "exit_code": 127,
+        "stdout": "",
+        "stderr": "/bin/sh: 1: bun: not found\n",
+        "status": "evaluation_error"
+      },
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_implementing_jsc_classes_zig.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 600
+        },
+        "command": "python -m pytest /workspace/tests/test_implementing_jsc_classes_zig.py -v --tb=short --junitxml=/tmp/rgkp-bdabb9a4ea764e5eba552e8ae074fd1c.xml",
+        "exit_code": 1,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace\nplugins: anyio-4.12.1\ncollecting ... collected 10 items\n\n../tests/test_implementing_jsc_classes_zig.py::TestImplementingJscClassesZig::test_zig_source_exists PASSED [ 10%]\n../tests/test_implementing_jsc_classes_zig.py::TestImplementingJscClassesZig::test_test_file_exists PASSED [ 20%]\n../tests/test_implementing_jsc_classes_zig.py::TestImplementingJscClassesZig::test_struct_definition PASSED [ 30%]\n../tests/test_implementing_jsc_classes_zig.py::TestImplementingJscClassesZig::test_jsc_class_interface PASSED [ 40%]\n../tests/test_implementing_jsc_classes_zig.py::TestImplementingJscClassesZig::test_memory_management PASSED [ 50%]\n../tests/test_implementing_jsc_classes_zig.py::TestImplementingJscClassesZig::test_error_handling PASSED [ 60%]\n../tests/test_implementing_jsc_classes_zig.py::TestImplementingJscClassesZig::test_js_value_conversions PASSED [ 70%]\n../tests/test_implementing_jsc_classes_zig.py::TestImplementingJscClassesZig::test_export_to_js PASSED [ 80%]\n../tests/test_implementing_jsc_classes_zig.py::TestImplementingJscClassesZig::test_zig_build_check FAILED [ 90%]\n../tests/test_implementing_jsc_classes_zig.py::TestImplementingJscClassesZig::test_at_least_3_methods PASSED [100%]\n\n=================================== FAILURES ===================================\n______________ TestImplementingJscClassesZig.test_zig_build_check ______________\n../tests/test_implementing_jsc_classes_zig.py:176: in test_zig_build_check\n    assert diff <= 2, f\"{fpath} has bracket imbalance: {diff}\"\nE   AssertionError: /workspace/bun/src/js_printer.zig has bracket imbalance: 4\nE   assert 4 <= 2\n------ generated xml file: /tmp/rgkp-bdabb9a4ea764e5eba552e8ae074fd1c.xml ------\n=========================== short test summary info ============================\nFAILED ../tests/test_implementing_jsc_classes_zig.py::TestImplementingJscClassesZig::test_zig_build_check\n========================= 1 failed, 9 passed in 0.86s ==========================\n",
+        "stderr": "",
+        "status": "fail",
+        "passed": 9,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0,
+        "pass_rate": 0.9,
+        "min_pass_rate": 1.0
+      }
+    ],
+    "verifier_sha256": {
+      "test_implementing_jsc_classes_zig.py": "0cd3ed78905dd645f4cdea5cc3c1f8402c54b1a12cce82c75971f0aee695f731",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    }
+  },
+  "offline_dependency_suspected": false
+}

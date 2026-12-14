@@ -1,0 +1,12 @@
+[
+  "service-mesh-observability",
+  "langsmith-fetch",
+  "mcp-builder",
+  "spark-optimization",
+  "prometheus-configuration",
+  "nx-workspace-patterns",
+  "springboot-tdd",
+  "linkerd-patterns",
+  "vector-index-tuning",
+  "rag-implementation"
+]

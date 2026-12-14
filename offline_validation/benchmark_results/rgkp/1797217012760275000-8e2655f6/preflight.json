@@ -1,0 +1,31 @@
+[
+  {
+    "task_id": "python-packaging",
+    "status": "READY",
+    "execution_complete": true,
+    "patch_sha256": "47d1726bb01a3132f320aaa9d72fffd05b7f468c0c2c210089561f1791b901ff",
+    "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+    "commit": "5d3ab595f9e1d564e7c48a2253c96ac38444ae63",
+    "replayed_patch_sha": "47d1726bb01a3132f320aaa9d72fffd05b7f468c0c2c210089561f1791b901ff",
+    "patch_byte_identical": true,
+    "patch_content_verified": true,
+    "restored_status": "?? scripts/demo_packaging.py\n?? tests/test_version_edge_cases.py\n",
+    "verifier_sha256": {
+      "test_python_packaging.py": "a81feadd8ae9c7742b44298317f96d352f7d744bd70cd573752e0d36ff99fba2",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    },
+    "evaluation_config": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "enabled": true,
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_python_packaging.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        }
+      }
+    ],
+    "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+  }
+]

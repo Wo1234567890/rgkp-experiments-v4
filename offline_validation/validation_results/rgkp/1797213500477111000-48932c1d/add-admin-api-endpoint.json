@@ -1,0 +1,178 @@
+{
+  "task_id": "add-admin-api-endpoint",
+  "condition": "rgkp",
+  "commit": "56a3ec2fb2474025da9541c924b207db98737322",
+  "image": "zhangyiiiiii/swe-skills-bench-python",
+  "image_info": {
+    "id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+    "repo_digests": [
+      "zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+    ],
+    "architecture": "amd64"
+  },
+  "workspace": "/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/restored_v2/rgkp/add-admin-api-endpoint",
+  "execution_complete": true,
+  "screening_verdict": "UNVERIFIED",
+  "final_verdict": "NOT_ADJUDICATED",
+  "checks": [
+    {
+      "criterion": "required_path:ghost/core/core/server/api/endpoints/audit-logs.js",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "syntax:ghost/core/core/server/api/endpoints/audit-logs.js",
+      "status": "PASS",
+      "detail": "Parser accepted",
+      "kind": "static",
+      "command": {
+        "argv": [
+          "node",
+          "--check",
+          "ghost/core/core/server/api/endpoints/audit-logs.js"
+        ],
+        "cwd": "/work",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "\n"
+      }
+    },
+    {
+      "criterion": "required_path:ghost/core/core/server/models/audit-log.js",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "syntax:ghost/core/core/server/models/audit-log.js",
+      "status": "PASS",
+      "detail": "Parser accepted",
+      "kind": "static",
+      "command": {
+        "argv": [
+          "node",
+          "--check",
+          "ghost/core/core/server/models/audit-log.js"
+        ],
+        "cwd": "/work",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "\n"
+      }
+    },
+    {
+      "criterion": "required_path:ghost/core/core/server/web/api/endpoints/admin/routes.js",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "syntax:ghost/core/core/server/web/api/endpoints/admin/routes.js",
+      "status": "PASS",
+      "detail": "Parser accepted",
+      "kind": "static",
+      "command": {
+        "argv": [
+          "node",
+          "--check",
+          "ghost/core/core/server/web/api/endpoints/admin/routes.js"
+        ],
+        "cwd": "/work",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "\n"
+      }
+    },
+    {
+      "criterion": "required_path:ghost/core/test/e2e-api/admin/audit-logs.test.js",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "syntax:ghost/core/test/e2e-api/admin/audit-logs.test.js",
+      "status": "PASS",
+      "detail": "Parser accepted",
+      "kind": "static",
+      "command": {
+        "argv": [
+          "node",
+          "--check",
+          "ghost/core/test/e2e-api/admin/audit-logs.test.js"
+        ],
+        "cwd": "/work",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "\n"
+      }
+    },
+    {
+      "criterion": "remaining_core_requirements",
+      "status": "UNVERIFIED",
+      "detail": "Independently exercise browse/read, pagination, response serialization, unauthenticated and non-admin denial; verify model schema and registration.",
+      "kind": "coverage_gap"
+    }
+  ],
+  "evidence": {
+    "tracked_diff_bytes": 1421,
+    "untracked_files": 4,
+    "omitted_untracked": [],
+    "truncated": false,
+    "binary_diff_present": false,
+    "ignored_files_not_collected": true,
+    "benchmark_verifier_executed": false,
+    "judge_api_executed": false
+  },
+  "patch_sha256": "abc174e8acb8070e2ecf98ea21952db72cf46a72b696160e7dd26f5784f218d0",
+  "no_diff": false,
+  "source_patch_hash_verified": true,
+  "replayed_patch_sha": "abc174e8acb8070e2ecf98ea21952db72cf46a72b696160e7dd26f5784f218d0",
+  "patch_byte_identical": true,
+  "patch_content_verified": true,
+  "restored_status": " M ghost/core/core/server/api/endpoints/index.js\n M ghost/core/core/server/web/api/endpoints/admin/routes.js\n?? ghost/core/core/server/api/endpoints/audit-logs.js\n?? ghost/core/core/server/data/migrations/versions/6.8/2025-12-13-01-00-00-add-audit-logs-table.js\n?? ghost/core/core/server/models/audit-log.js\n?? ghost/core/test/e2e-api/admin/audit-logs.test.js\n",
+  "status": "SCREENED",
+  "docker_command": [
+    "docker",
+    "run",
+    "--rm",
+    "--name",
+    "rgkp-offline-05e52594478845bf",
+    "--pull=never",
+    "--platform",
+    "linux/amd64",
+    "--network",
+    "none",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--read-only",
+    "--pids-limit",
+    "256",
+    "--memory",
+    "4g",
+    "--cpus",
+    "2",
+    "--init",
+    "--user",
+    "502:20",
+    "--tmpfs",
+    "/tmp:rw,exec,nosuid,nodev,size=1g",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/validation_runs/add-admin-api-endpoint-hoejbpmv/work,dst=/work",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation_v1,dst=/validator,readonly",
+    "--workdir",
+    "/work",
+    "--entrypoint",
+    "/bin/sh",
+    "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+    "-c",
+    "exec env -i PATH=\"$PATH\" HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 python3 -I -B /validator/worker.py \"$1\"",
+    "offline-validation",
+    "add-admin-api-endpoint"
+  ],
+  "container_exit_code": 0,
+  "container_stderr": ""
+}

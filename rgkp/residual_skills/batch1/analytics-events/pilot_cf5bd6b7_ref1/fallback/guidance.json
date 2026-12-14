@@ -1,0 +1,22 @@
+{
+  "guidance": [
+    {
+      "source_id": "F1",
+      "subject": "AnalyticsEvent interface and payload types",
+      "decision_scope": "frontend/src/metabase/lib/analytics.ts",
+      "requirement_line_ids": [
+        28,
+        29,
+        30,
+        31,
+        32,
+        37,
+        38,
+        50
+      ],
+      "content": "Export the `AnalyticsEvent` interface with fields `event_name: string`, `payload: Record<string, unknown>`, and `timestamp: number`. Define a named TypeScript type for each event's payload (e.g. `DashboardViewedPayload`, `QuestionSavedPayload`, `FilterAppliedPayload`) using `snake_case` field names exactly as specified.",
+      "evidence_ids": [],
+      "task_requirement": "interface AnalyticsEvent {\n  event_name: string;\n  payload: Record<string, unknown>;\n  timestamp: number;\n}\n- Use `snake_case` for event names and payload field names\n- Include TypeScript type definitions for each event payload\n- Event definitions have proper TypeScript types"
+    }
+  ]
+}

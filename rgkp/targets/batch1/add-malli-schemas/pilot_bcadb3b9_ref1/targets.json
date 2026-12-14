@@ -1,0 +1,192 @@
+{
+  "gap_results": [
+    {
+      "gap_id": "G1",
+      "assessment": "grounded",
+      "assessment_reason": "The repository provides concrete examples of how defendpoint schemas are structured in the existing alert and notification API files, including ms/PositiveInt, BooleanValue, and map-based schema definitions that directly inform how the new POST/PUT endpoints should be implemented.",
+      "evidence_classification": [
+        {
+          "evidence_id": "G1_E1",
+          "type": "descriptive",
+          "reason": "Shows the existing pulse/api/alert.clj namespace structure and its deprecated status, relevant for understanding where the new api/alert.clj file fits."
+        },
+        {
+          "evidence_id": "G1_E2",
+          "type": "descriptive",
+          "reason": "Demonstrates how alert fields (alert_condition, alert_first_only, card_id) map to notification model fields, showing the data transformations needed."
+        },
+        {
+          "evidence_id": "G1_E3",
+          "type": "descriptive",
+          "reason": "Shows a concrete example of api.macros/defendpoint with Malli schema using ms/BooleanValue, ms/PositiveInt, and :map with :default and :optional annotations, directly demonstrating the pattern to follow."
+        },
+        {
+          "evidence_id": "G1_E4",
+          "type": "descriptive",
+          "reason": "Shows a PUT endpoint using api.macros/defendpoint with ms/PositiveInt for route params and a body schema, demonstrating the update-notification! call pattern."
+        },
+        {
+          "evidence_id": "G1_E5",
+          "type": "descriptive",
+          "reason": "Shows the notification API namespace requires structure, relevant for understanding what dependencies the new alert.clj would need."
+        },
+        {
+          "evidence_id": "G1_E6",
+          "type": "descriptive",
+          "reason": "Shows the create-notification! function signature with Malli schema annotation, demonstrating how to call creation logic from an endpoint."
+        },
+        {
+          "evidence_id": "G1_E7",
+          "type": "descriptive",
+          "reason": "Shows alert_condition, alert_first_only fields in model context, confirming field names used in the Pulse model."
+        },
+        {
+          "evidence_id": "G1_E8",
+          "type": "descriptive",
+          "reason": "Shows an update-notification! function with a Malli :map schema including channels, alert_condition, alert_first_only, and alert_above_goal fields with optional annotations."
+        }
+      ],
+      "knowledge_targets": [
+        {
+          "knowledge_target": "api.macros/defendpoint uses an inline Malli :map schema as the second binding's :- annotation for query/body parameter validation.",
+          "target_descriptor": "How to attach Malli schema validation to a defendpoint body or query parameter binding",
+          "evidence_ids": [
+            "G1_E3",
+            "G1_E4"
+          ],
+          "rationale": "G1_E3 shows the exact syntax [:map [:field {:default x} schema]] used in an existing defendpoint, and G1_E4 shows a body :- schema binding, which the agent must replicate for POST/PUT alert endpoints.",
+          "subject": "defendpoint-schema-binding",
+          "decision_scope": "Whether Malli schema is attached inline as :- on the binding vector rather than as a separate def",
+          "requirement_line_ids": [
+            24,
+            25
+          ],
+          "evidence_refs": [
+            {
+              "evidence_id": "G1_E3",
+              "line_ids": [
+                90,
+                91,
+                92
+              ]
+            },
+            {
+              "evidence_id": "G1_E4",
+              "line_ids": [
+                235,
+                236,
+                237
+              ]
+            }
+          ],
+          "target_id": "G1_KT1",
+          "task_requirement": "   - Use metabase.util.malli.schema existing base types\n   - Proper constraint definitions",
+          "evidence_quotes": [
+            {
+              "evidence_id": "G1_E3",
+              "quote": "90:    {:keys [archived user_id]} :- [:map\n91:                                   [:archived {:default false} [:maybe ms/BooleanValue]]\n92:                                   [:user_id  {:optional true} [:maybe ms/PositiveInt]]]]"
+            },
+            {
+              "evidence_id": "G1_E4",
+              "quote": "235:   [{:keys [id]} :- [:map [:id ms/PositiveInt]]\n236:    _query\n237:    body :- ::NotificationApiInput]"
+            }
+          ]
+        },
+        {
+          "knowledge_target": "ms/PositiveInt from metabase.util.malli.schema is the base type used for positive integer fields like card_id and route :id params.",
+          "target_descriptor": "Which existing ms/ base type to use for required positive integer schema fields",
+          "evidence_ids": [
+            "G1_E3",
+            "G1_E4",
+            "G1_E8"
+          ],
+          "rationale": "G1_E3 uses ms/PositiveInt for user_id, G1_E4 uses it for the route :id, and G1_E8 uses it for collection_position, confirming this is the correct type for card_id.",
+          "subject": "ms/PositiveInt",
+          "decision_scope": "Which schema type from metabase.util.malli.schema represents a required positive integer",
+          "requirement_line_ids": [
+            18,
+            24
+          ],
+          "evidence_refs": [
+            {
+              "evidence_id": "G1_E3",
+              "line_ids": [
+                92
+              ]
+            },
+            {
+              "evidence_id": "G1_E4",
+              "line_ids": [
+                235
+              ]
+            },
+            {
+              "evidence_id": "G1_E8",
+              "line_ids": [
+                589
+              ]
+            }
+          ],
+          "target_id": "G1_KT2",
+          "task_requirement": "   - card_id: Positive integer, required\n   - Use metabase.util.malli.schema existing base types",
+          "evidence_quotes": [
+            {
+              "evidence_id": "G1_E3",
+              "quote": "92:                                   [:user_id  {:optional true} [:maybe ms/PositiveInt]]]]"
+            },
+            {
+              "evidence_id": "G1_E4",
+              "quote": "235:   [{:keys [id]} :- [:map [:id ms/PositiveInt]]"
+            },
+            {
+              "evidence_id": "G1_E8",
+              "quote": "589:                     [:collection_position {:optional true} [:maybe ms/PositiveInt]]"
+            }
+          ]
+        },
+        {
+          "knowledge_target": "alert_condition values map to notification send_condition: \"rows\" corresponds to :has_result and \"goal\" corresponds to :goal_above in the pulse model.",
+          "target_descriptor": "How alert_condition string enum values relate to the underlying notification model send_condition keyword values",
+          "evidence_ids": [
+            "G1_E2",
+            "G1_E8"
+          ],
+          "rationale": "G1_E2 shows the mapping from send_condition to alert_condition strings (\"rows\"/\"goal\"), needed to implement the enum schema and the conversion logic in POST/PUT handlers.",
+          "subject": "alert_condition-mapping",
+          "decision_scope": "What the two valid alert_condition string values are and how they map to model fields",
+          "requirement_line_ids": [
+            20
+          ],
+          "evidence_refs": [
+            {
+              "evidence_id": "G1_E2",
+              "line_ids": [
+                30,
+                31
+              ]
+            },
+            {
+              "evidence_id": "G1_E8",
+              "line_ids": [
+                597
+              ]
+            }
+          ],
+          "target_id": "G1_KT3",
+          "task_requirement": "   - alert_condition: Enum (\"rows\" or \"goal\"), required",
+          "evidence_quotes": [
+            {
+              "evidence_id": "G1_E2",
+              "quote": "30:       :alert_condition     (if (-> notification-card :send_condition (= :has_result)) \"rows\" \"goal\")\n31:       :alert_above_goal    (if (-> notification-card :send_condition (= :goal_above)) true nil)"
+            },
+            {
+              "evidence_id": "G1_E8",
+              "quote": "597:                                   :non-nil [:name :alert_condition :alert_above_goal :alert_first_only :skip_if_empty :parameters]))"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "repository_commit": "d8bb291939a60c44d8ba6eb7bb132a5e0f271cf1"
+}

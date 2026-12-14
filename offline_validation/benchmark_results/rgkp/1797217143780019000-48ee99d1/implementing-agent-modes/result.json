@@ -1,0 +1,61 @@
+{
+  "task_id": "implementing-agent-modes",
+  "status": "pass",
+  "execution_complete": true,
+  "patch_sha256": "bd11a17df222b9b881f814dd37b1a3dedbc0fe727c56c705cc2bf5108294a6a9",
+  "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+  "commit": "ded7ef313da2a3b04ff0af9e781619a30dae3517",
+  "replayed_patch_sha": "86b0f3fac785ff335fa5a5aee17cbce0c52acaa5d41d041a48db82d0ced4b6c7",
+  "patch_byte_identical": false,
+  "patch_content_verified": true,
+  "restored_status": " M posthog/api/capture.py\n M posthog/urls.py\n?? posthog/settings/batch_config.py\n?? posthog/tests/__init__.py\n?? posthog/tests/test_batch_capture.py\n",
+  "verifier_sha256": {
+    "test_implementing_agent_modes.py": "3e3251bc3fcabfaba8de3e1e4b52b40d6471e7a527375dfb57522a65c3f98a51",
+    "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+  },
+  "evaluation_config": [
+    {
+      "level": "L2",
+      "method": "unit_test",
+      "enabled": true,
+      "params": {
+        "test_command": "python -m pytest /workspace/tests/test_implementing_agent_modes.py -v --tb=short",
+        "min_pass_rate": 1.0,
+        "timeout": 300
+      }
+    }
+  ],
+  "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+  "evaluation": {
+    "instance_id": "batch1/implementing-agent-modes",
+    "status": "pass",
+    "passed": true,
+    "checks": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_implementing_agent_modes.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        },
+        "command": "python -m pytest /workspace/tests/test_implementing_agent_modes.py -v --tb=short --junitxml=/tmp/rgkp-52267c0b151c4db9a6f7c86de7d1c985.xml",
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace\nplugins: anyio-4.12.1\ncollecting ... collected 10 items\n\n../tests/test_implementing_agent_modes.py::TestImplementingAgentModes::test_agent_mode_file_exists PASSED [ 10%]\n../tests/test_implementing_agent_modes.py::TestImplementingAgentModes::test_test_file_exists PASSED [ 20%]\n../tests/test_implementing_agent_modes.py::TestImplementingAgentModes::test_mode_enum_or_constants PASSED [ 30%]\n../tests/test_implementing_agent_modes.py::TestImplementingAgentModes::test_state_management PASSED [ 40%]\n../tests/test_implementing_agent_modes.py::TestImplementingAgentModes::test_mode_transitions PASSED [ 50%]\n../tests/test_implementing_agent_modes.py::TestImplementingAgentModes::test_mode_configuration PASSED [ 60%]\n../tests/test_implementing_agent_modes.py::TestImplementingAgentModes::test_at_least_3_modes PASSED [ 70%]\n../tests/test_implementing_agent_modes.py::TestImplementingAgentModes::test_error_handling_in_transitions PASSED [ 80%]\n../tests/test_implementing_agent_modes.py::TestImplementingAgentModes::test_python_files_compile PASSED [ 90%]\n../tests/test_implementing_agent_modes.py::TestImplementingAgentModes::test_api_or_interface PASSED [100%]\n\n------ generated xml file: /tmp/rgkp-52267c0b151c4db9a6f7c86de7d1c985.xml ------\n============================= 10 passed in 19.05s ==============================\n",
+        "stderr": "",
+        "status": "pass",
+        "passed": 10,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "pass_rate": 1.0,
+        "min_pass_rate": 1.0
+      }
+    ],
+    "verifier_sha256": {
+      "test_implementing_agent_modes.py": "3e3251bc3fcabfaba8de3e1e4b52b40d6471e7a527375dfb57522a65c3f98a51",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    }
+  },
+  "offline_dependency_suspected": false
+}

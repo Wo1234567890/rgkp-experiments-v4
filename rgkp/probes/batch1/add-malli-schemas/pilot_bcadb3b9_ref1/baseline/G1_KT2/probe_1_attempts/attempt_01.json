@@ -1,0 +1,36 @@
+{
+  "input": {
+    "question": "When defining a Malli schema for a required positive integer field (such as a card ID or route parameter ID) in a Metabase `api.macros/defendpoint` handler, which schema type from `metabase.util.malli.schema` is used?",
+    "options": {
+      "A": "ms/IntGreaterThanOrEqualToOne",
+      "B": "ms/IntGreaterThanZero",
+      "C": "ms/PositiveInt",
+      "D": "ms/NonNegativeInt"
+    }
+  },
+  "model": "gpt-6.1-terra",
+  "provider": "openai",
+  "reasoning_effort": "medium",
+  "raw_response": "B",
+  "answer": "B",
+  "valid": true,
+  "stop_reason": "end_turn",
+  "response_status": "completed",
+  "wall_time_sec": 5.081690958002582,
+  "usage": {
+    "input_tokens": 149,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 318,
+    "output_tokens_details": {
+      "reasoning_tokens": 311
+    },
+    "total_tokens": 467
+  }
+}

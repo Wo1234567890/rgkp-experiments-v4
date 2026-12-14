@@ -1,0 +1,61 @@
+{
+  "task_id": "clojure-write",
+  "status": "fail",
+  "execution_complete": true,
+  "patch_sha256": "e6e8e9d13d56e23ed5f3558be9a348e4368ba49a9dcc1b299e4402d47c2d2607",
+  "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+  "commit": "d8bb291939a60c44d8ba6eb7bb132a5e0f271cf1",
+  "replayed_patch_sha": "a4549319bd9a30a2ac2c9fa4262b54b3e96d7727c94e12afd9b9854746a7d1a5",
+  "patch_byte_identical": false,
+  "patch_content_verified": true,
+  "restored_status": " M src/metabase/query_processor/api.clj\n M src/metabase/query_processor/postprocess.clj\n M src/metabase/server/settings.clj\n?? src/metabase/query_processor/middleware/currency_formatter.clj\n?? test/metabase/query_processor/middleware/currency_formatter_test.clj\n",
+  "verifier_sha256": {
+    "test_clojure_write.py": "063a98d20cf30eb20c885354d18bb510a99e8e1bb9cc8437781fadd315ae9872",
+    "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+  },
+  "evaluation_config": [
+    {
+      "level": "L2",
+      "method": "unit_test",
+      "enabled": true,
+      "params": {
+        "test_command": "python -m pytest /workspace/tests/test_clojure_write.py -v --tb=short",
+        "min_pass_rate": 1.0,
+        "timeout": 600
+      }
+    }
+  ],
+  "image_id": "sha256:d53c9aedbaaf7e360622af38d4ec2a348466ed9aa35886340960d71424d09ebc",
+  "evaluation": {
+    "instance_id": "batch1/clojure-write",
+    "status": "fail",
+    "passed": false,
+    "checks": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_clojure_write.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 600
+        },
+        "command": "python -m pytest /workspace/tests/test_clojure_write.py -v --tb=short --junitxml=/tmp/rgkp-42eb9a5674f34353a921d075049fd2cb.xml",
+        "exit_code": 1,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace\nplugins: anyio-4.12.1\ncollecting ... collected 11 items\n\n../tests/test_clojure_write.py::TestClojureWrite::test_formatter_file_exists PASSED [  9%]\n../tests/test_clojure_write.py::TestClojureWrite::test_test_file_exists PASSED [ 18%]\n../tests/test_clojure_write.py::TestClojureWrite::test_has_namespace_declaration PASSED [ 27%]\n../tests/test_clojure_write.py::TestClojureWrite::test_format_currency_function FAILED [ 36%]\n../tests/test_clojure_write.py::TestClojureWrite::test_supports_multiple_currencies PASSED [ 45%]\n../tests/test_clojure_write.py::TestClojureWrite::test_locale_handling FAILED [ 54%]\n../tests/test_clojure_write.py::TestClojureWrite::test_currency_symbol_handling PASSED [ 63%]\n../tests/test_clojure_write.py::TestClojureWrite::test_decimal_precision FAILED [ 72%]\n../tests/test_clojure_write.py::TestClojureWrite::test_bracket_balance PASSED [ 81%]\n../tests/test_clojure_write.py::TestClojureWrite::test_test_file_has_assertions PASSED [ 90%]\n../tests/test_clojure_write.py::TestClojureWrite::test_edge_cases_in_tests PASSED [100%]\n\n=================================== FAILURES ===================================\n________________ TestClojureWrite.test_format_currency_function ________________\n../tests/test_clojure_write.py:71: in test_format_currency_function\n    assert found, \"No format-currency function found\"\nE   AssertionError: No format-currency function found\nE   assert False\n____________________ TestClojureWrite.test_locale_handling _____________________\n../tests/test_clojure_write.py:97: in test_locale_handling\n    assert found, \"No locale handling found\"\nE   AssertionError: No locale handling found\nE   assert False\n___________________ TestClojureWrite.test_decimal_precision ____________________\n../tests/test_clojure_write.py:134: in test_decimal_precision\n    assert found, \"No decimal precision handling found\"\nE   AssertionError: No decimal precision handling found\nE   assert False\n------ generated xml file: /tmp/rgkp-42eb9a5674f34353a921d075049fd2cb.xml ------\n=========================== short test summary info ============================\nFAILED ../tests/test_clojure_write.py::TestClojureWrite::test_format_currency_function\nFAILED ../tests/test_clojure_write.py::TestClojureWrite::test_locale_handling\nFAILED ../tests/test_clojure_write.py::TestClojureWrite::test_decimal_precision\n========================= 3 failed, 8 passed in 0.06s ==========================\n",
+        "stderr": "",
+        "status": "fail",
+        "passed": 8,
+        "failed": 3,
+        "errors": 0,
+        "skipped": 0,
+        "pass_rate": 0.7272727272727273,
+        "min_pass_rate": 1.0
+      }
+    ],
+    "verifier_sha256": {
+      "test_clojure_write.py": "063a98d20cf30eb20c885354d18bb510a99e8e1bb9cc8437781fadd315ae9872",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    }
+  },
+  "offline_dependency_suspected": false
+}

@@ -1,0 +1,31 @@
+{
+  "instance_id": "batch1/python-observability",
+  "status": "fail",
+  "passed": false,
+  "checks": [
+    {
+      "level": "L2",
+      "method": "unit_test",
+      "params": {
+        "test_command": "python -m pytest /workspace/tests/test_python_observability.py -v --tb=short",
+        "min_pass_rate": 1.0,
+        "timeout": 300
+      },
+      "command": "python -m pytest /workspace/tests/test_python_observability.py -v --tb=short --junitxml=/tmp/rgkp-59279c53f2de4c01aa1955cb1bd80cbb.xml",
+      "exit_code": 1,
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace\nplugins: anyio-4.12.1\ncollecting ... collected 11 items\n\n../tests/test_python_observability.py::TestPythonObservability::test_demo_script_exists PASSED [  9%]\n../tests/test_python_observability.py::TestPythonObservability::test_demo_script_compiles PASSED [ 18%]\n../tests/test_python_observability.py::TestPythonObservability::test_tracer_provider_configured PASSED [ 27%]\n../tests/test_python_observability.py::TestPythonObservability::test_console_exporter_used PASSED [ 36%]\n../tests/test_python_observability.py::TestPythonObservability::test_span_creation PASSED [ 45%]\n../tests/test_python_observability.py::TestPythonObservability::test_context_propagation PASSED [ 54%]\n../tests/test_python_observability.py::TestPythonObservability::test_span_attributes_or_events PASSED [ 63%]\n../tests/test_python_observability.py::TestPythonObservability::test_exception_recording PASSED [ 72%]\n../tests/test_python_observability.py::TestPythonObservability::test_demo_runs_successfully FAILED [ 81%]\n../tests/test_python_observability.py::TestPythonObservability::test_output_contains_trace_id SKIPPED [ 90%]\n../tests/test_python_observability.py::TestPythonObservability::test_output_shows_nested_spans SKIPPED [100%]\n\n=================================== FAILURES ===================================\n_____________ TestPythonObservability.test_demo_runs_successfully ______________\n../tests/test_python_observability.py:106: in test_demo_runs_successfully\n    assert (\nE   AssertionError: Demo failed (rc=1):\nE     Traceback (most recent call last):\nE       File \"/workspace/opentelemetry-python/docs/examples/observability_demo.py\", line 31, in <module>\nE         from opentelemetry import baggage, trace\nE     ModuleNotFoundError: No module named 'opentelemetry'\nE     \nE   assert 1 == 0\nE    +  where 1 = CompletedProcess(args=['python', 'docs/examples/observability_demo.py'], returncode=1, stdout='', stderr='Traceback (most recent call last):\\n  File \"/workspace/opentelemetry-python/docs/examples/observability_demo.py\", line 31, in <module>\\n    from opentelemetry import baggage, trace\\nModuleNotFoundError: No module named \\'opentelemetry\\'\\n').returncode\n------ generated xml file: /tmp/rgkp-59279c53f2de4c01aa1955cb1bd80cbb.xml ------\n=========================== short test summary info ============================\nFAILED ../tests/test_python_observability.py::TestPythonObservability::test_demo_runs_successfully\n==================== 1 failed, 8 passed, 2 skipped in 0.41s ====================\n",
+      "stderr": "",
+      "status": "fail",
+      "passed": 8,
+      "failed": 1,
+      "errors": 0,
+      "skipped": 2,
+      "pass_rate": 0.8888888888888888,
+      "min_pass_rate": 1.0
+    }
+  ],
+  "verifier_sha256": {
+    "test_python_observability.py": "bf85f6f844b3937aa1d8c63cdbf1ff84a809eb20b7137f3b7f55b098ae072aa9",
+    "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+  }
+}

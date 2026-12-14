@@ -1,0 +1,36 @@
+{
+  "input": {
+    "question": "In a Metabase `defendpoint` binding, you need to validate that a route parameter `:id` is a positive integer using the project's existing schema utilities. Which type from `metabase.util.malli.schema` appears in the codebase for this purpose?",
+    "options": {
+      "A": "ms/NonNegativeInt",
+      "B": "ms/IntGreaterThanZero",
+      "C": "ms/PositiveInt",
+      "D": "ms/IntGreaterThanOrEqualToOne"
+    }
+  },
+  "model": "gpt-6.1-terra",
+  "provider": "openai",
+  "reasoning_effort": "medium",
+  "raw_response": "C",
+  "answer": "C",
+  "valid": true,
+  "stop_reason": "end_turn",
+  "response_status": "completed",
+  "wall_time_sec": 2.967596916947514,
+  "usage": {
+    "input_tokens": 150,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 149,
+    "output_tokens_details": {
+      "reasoning_tokens": 142
+    },
+    "total_tokens": 299
+  }
+}

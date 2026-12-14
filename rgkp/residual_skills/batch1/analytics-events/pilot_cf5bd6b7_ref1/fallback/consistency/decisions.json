@@ -1,0 +1,58 @@
+{
+  "decisions": [
+    {
+      "source_id": "F1",
+      "accept": true,
+      "reason": "The unit specifies exporting the AnalyticsEvent interface with exactly the three fields shown in the task, using snake_case, and defining named payload types. All claims map directly to the task requirements at the cited lines. The unit is atomic (interface shape + payload type naming convention for one file), scope matches the declared file, it is necessary per the task, consistent with the task, and the task lines cited directly support every claim.",
+      "checks": {
+        "atomic": true,
+        "scope_match": true,
+        "necessary": true,
+        "task_consistent": true,
+        "direct_support": true
+      },
+      "support": [
+        {
+          "kind": "task",
+          "line_ids": [
+            28,
+            29,
+            30,
+            31,
+            32,
+            37,
+            38,
+            50
+          ],
+          "quote": "interface AnalyticsEvent {\n  event_name: string;\n  payload: Record<string, unknown>;\n  timestamp: number;\n}\n- Use `snake_case` for event names and payload field names\n- Include TypeScript type definitions for each event payload\n- Event definitions have proper TypeScript types"
+        }
+      ]
+    },
+    {
+      "source_id": "F2",
+      "accept": false,
+      "reason": "The unit makes a specific technical claim that timestamps must be set via `Date.now()`. No repository evidence is provided, and the task requirement says only 'Timestamps are valid Unix timestamps' (line 45) — it does not prescribe `Date.now()` as the implementation mechanism. `Date.now()` is one valid approach but presenting it as mandatory goes beyond what the task specifies. The direct_support check fails because the task does not mandate this specific API.",
+      "checks": {
+        "atomic": true,
+        "scope_match": true,
+        "necessary": true,
+        "task_consistent": true,
+        "direct_support": false
+      },
+      "support": []
+    },
+    {
+      "source_id": "F3",
+      "accept": false,
+      "reason": "The unit introduces a conditional alternative file name (`analytics.unit.spec.ts`) based on a claim about Jest's `testMatch` pattern covering `*.unit.spec.{js,jsx,ts,tsx}`. No repository evidence is supplied to support that Jest is configured with that pattern in this project, and the task explicitly names the file `frontend/test/metabase/lib/analytics.test.ts` (line 10) with no mention of an alternative. The invented fallback file name is an extra assumption unsupported by allowed evidence, making direct_support and task_consistency both fail.",
+      "checks": {
+        "atomic": true,
+        "scope_match": true,
+        "necessary": true,
+        "task_consistent": false,
+        "direct_support": false
+      },
+      "support": []
+    }
+  ]
+}

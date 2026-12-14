@@ -1,0 +1,151 @@
+{
+  "instance_id": "batch1/add-malli-schemas",
+  "repository_url": "https://github.com/metabase/metabase",
+  "repository_commit": "d8bb291939a60c44d8ba6eb7bb132a5e0f271cf1",
+  "gap_evidence": [
+    {
+      "gap_id": "G1",
+      "evidence": [
+        {
+          "evidence_id": "G1_E1",
+          "file_path": "src/metabase/pulse/api/alert.clj",
+          "start_line": 1,
+          "end_line": 9,
+          "retrieval_score": 69.539,
+          "matched_cues": [
+            "alert_condition",
+            "alert_first_only",
+            "api.macros/defendpoint",
+            "card_id",
+            "channels",
+            "metabase.pulse.api.alert",
+            "metabase.util.malli.schema"
+          ],
+          "content": "1: (ns ^:deprecated metabase.pulse.api.alert\n2:   \"/api/alert endpoints.\n3: \n4:   Deprecated: will soon be migrated to notification APIs.\"\n5:   (:require\n6:    [clojure.set :as set]\n7:    [metabase.api.common :as api]\n8:    [metabase.api.macros :as api.macros]\n9:    [metabase.classloader.core :as classloader]",
+          "line_truncated": false
+        },
+        {
+          "evidence_id": "G1_E2",
+          "file_path": "src/metabase/pulse/api/alert.clj",
+          "start_line": 24,
+          "end_line": 40,
+          "retrieval_score": 69.539,
+          "matched_cues": [
+            "alert_condition",
+            "alert_first_only",
+            "api.macros/defendpoint",
+            "card_id",
+            "channels",
+            "metabase.pulse.api.alert",
+            "metabase.util.malli.schema"
+          ],
+          "content": "24:   (let [subscription      (-> notification :subscriptions first)\n25:         notification-card (-> notification :payload)\n26:         card              (->> notification :payload :card_id (t2/select-one :model/Card))]\n27:     (merge\n28:      (select-keys notification [:id :creator_id :creator :created_at :updated_at])\n29:      {:name                nil\n30:       :alert_condition     (if (-> notification-card :send_condition (= :has_result)) \"rows\" \"goal\")\n31:       :alert_above_goal    (if (-> notification-card :send_condition (= :goal_above)) true nil)\n32:       :alert_first_only    (-> notification :payload :send_once)\n33:       :archived            (not (:active notification))\n34:       :collection_position nil\n35:       :collection_id       nil\n36:       :skip_if_empty       true\n37:       :parameters          []\n38:       :dashboard_id        nil\n39:       :card                (merge\n40:                             (select-keys card [:name :description :collection_id :display])",
+          "line_truncated": false
+        },
+        {
+          "evidence_id": "G1_E3",
+          "file_path": "src/metabase/pulse/api/alert.clj",
+          "start_line": 78,
+          "end_line": 94,
+          "retrieval_score": 69.539,
+          "matched_cues": [
+            "alert_condition",
+            "alert_first_only",
+            "api.macros/defendpoint",
+            "card_id",
+            "channels",
+            "metabase.pulse.api.alert",
+            "metabase.util.malli.schema"
+          ],
+          "content": "78: ;; TODO (Cam 10/28/25) -- fix this endpoint so it uses kebab-case for query parameters for consistency with the rest\n79: ;; of the REST API\n80: ;;\n81: ;; TODO (Cam 2025-11-25) please add a response schema to this API endpoint, it makes it easier for our customers to\n82: ;; use our API + we will need it when we make auto-TypeScript-signature generation happen\n83: ;;\n84: #_{:clj-kondo/ignore [:metabase/validate-defendpoint-query-params-use-kebab-case\n85:                       :metabase/validate-defendpoint-has-response-schema]}\n86: (api.macros/defendpoint :get \"/\"\n87:   \"Fetch alerts which the current user has created or will receive, or all alerts if the user is an admin.\n88:   The optional `user_id` will return alerts created by the corresponding user, but is ignored for non-admin users.\"\n89:   [_route-params\n90:    {:keys [archived user_id]} :- [:map\n91:                                   [:archived {:default false} [:maybe ms/BooleanValue]]\n92:                                   [:user_id  {:optional true} [:maybe ms/PositiveInt]]]]\n93:   (let [user-id (if api/*is-superuser?*\n94:                   user_id",
+          "line_truncated": false
+        },
+        {
+          "evidence_id": "G1_E4",
+          "file_path": "src/metabase/notification/api/notification.clj",
+          "start_line": 233,
+          "end_line": 249,
+          "retrieval_score": 41.36,
+          "matched_cues": [
+            "api.macros/defendpoint",
+            "card_id",
+            "create-notification!",
+            "metabase.notification.api.notification",
+            "metabase.util.malli.schema",
+            "update-notification!"
+          ],
+          "content": "233:   \"Update a notification, can also update its subscriptions, handlers.\n234:   Return the updated notification.\"\n235:   [{:keys [id]} :- [:map [:id ms/PositiveInt]]\n236:    _query\n237:    body :- ::NotificationApiInput]\n238:   (check-no-resource-templates! (:handlers body))\n239:   (let [existing-notification (get-notification id)]\n240:     (api/update-check existing-notification body)\n241:     (models.notification/update-notification! existing-notification body)\n242:     (when (card-notification? existing-notification)\n243:       (notify-notification-updates! body existing-notification))\n244:     (u/prog1 (get-notification id)\n245:       (events/publish-event! :event/notification-update {:object          <>\n246:                                                          :previous-object existing-notification\n247:                                                          :user-id         api/*current-user-id*}))))\n248: \n249: ;; TODO (Cam 2025-11-25) please add a response schema to this API endpoint, it makes it easier for our customers to",
+          "line_truncated": false
+        },
+        {
+          "evidence_id": "G1_E5",
+          "file_path": "src/metabase/notification/api/notification.clj",
+          "start_line": 1,
+          "end_line": 9,
+          "retrieval_score": 41.36,
+          "matched_cues": [
+            "api.macros/defendpoint",
+            "card_id",
+            "create-notification!",
+            "metabase.notification.api.notification",
+            "metabase.util.malli.schema",
+            "update-notification!"
+          ],
+          "content": "1: (ns metabase.notification.api.notification\n2:   \"/api/notification endpoints\"\n3:   (:require\n4:    [clojure.data :refer [diff]]\n5:    [honey.sql.helpers :as sql.helpers]\n6:    [medley.core :as m]\n7:    [metabase.api.common :as api]\n8:    [metabase.api.macros :as api.macros]\n9:    [metabase.channel.email.messages :as messages]",
+          "line_truncated": false
+        },
+        {
+          "evidence_id": "G1_E6",
+          "file_path": "src/metabase/notification/api/notification.clj",
+          "start_line": 169,
+          "end_line": 185,
+          "retrieval_score": 41.36,
+          "matched_cues": [
+            "api.macros/defendpoint",
+            "card_id",
+            "create-notification!",
+            "metabase.notification.api.notification",
+            "metabase.util.malli.schema",
+            "update-notification!"
+          ],
+          "content": "169:   (when (channel.settings/email-configured?)\n170:     (let [current-user? #{(:email @api/*current-user*)}]\n171:       (when-let [recipients-except-creator (->> (all-email-recipients notification)\n172:                                                 (remove current-user?)\n173:                                                 seq)]\n174:         (messages/send-you-were-added-card-notification-email!\n175:          (update notification :payload t2/hydrate :card) recipients-except-creator @api/*current-user*)))))\n176: \n177: (mu/defn create-notification! :- ::models.notification/FullyHydratedNotification\n178:   \"Create a notification with permission checks, hydration, email notifications, and event publishing.\"\n179:   [notification-info :- ::models.notification/FullyHydratedNotification]\n180:   (api/create-check :model/Notification notification-info)\n181:   (let [notification (models.notification/hydrate-notification\n182:                       (models.notification/create-notification!\n183:                        (dissoc notification-info :handlers :subscriptions)\n184:                        (:subscriptions notification-info)\n185:                        (:handlers notification-info)))]",
+          "line_truncated": false
+        },
+        {
+          "evidence_id": "G1_E7",
+          "file_path": "src/metabase/pulse/models/pulse.clj",
+          "start_line": 293,
+          "end_line": 309,
+          "retrieval_score": 38.82,
+          "matched_cues": [
+            "alert_condition",
+            "alert_first_only",
+            "card_id",
+            "channels",
+            "metabase.util.malli.schema",
+            "update-notification!"
+          ],
+          "content": "293:   (as-> notifications <>\n294:     (t2/hydrate <> :creator :cards [:channels :recipients])\n295:     (map #(m/dissoc-in % [:details :emails]) <>)))\n296: \n297: (mu/defn- notification->pulse :- (ms/InstanceOf :model/Pulse)\n298:   \"Take a generic `Notification`, and put it in the standard Pulse format the frontend expects. This really just\n299:   consists of removing associated `Alert` columns.\"\n300:   [notification :- (ms/InstanceOf :model/Pulse)]\n301:   (dissoc notification :alert_condition :alert_above_goal :alert_first_only))\n302: \n303: ;; TODO - do we really need this function? Why can't we just use `t2/select` and `hydrate` like we do for everything\n304: ;; else?  (#40016)\n305: (mu/defn retrieve-pulse :- [:maybe (ms/InstanceOf :model/Pulse)]\n306:   \"Fetch a single *Pulse*, and hydrate it with a set of 'standard' hydrations; remove Alert columns, since this is a\n307:   *Pulse* and they will all be unset.\"\n308:   [pulse-or-id]\n309:   (some-> (t2/select-one :model/Pulse :id (u/the-id pulse-or-id))",
+          "line_truncated": false
+        },
+        {
+          "evidence_id": "G1_E8",
+          "file_path": "src/metabase/pulse/models/pulse.clj",
+          "start_line": 589,
+          "end_line": 605,
+          "retrieval_score": 38.82,
+          "matched_cues": [
+            "alert_condition",
+            "alert_first_only",
+            "card_id",
+            "channels",
+            "metabase.util.malli.schema",
+            "update-notification!"
+          ],
+          "content": "589:                     [:collection_position {:optional true} [:maybe ms/PositiveInt]]\n590:                     [:cards               {:optional true} [:sequential CoercibleToCardRef]]\n591:                     [:channels            {:optional true} [:sequential :map]]\n592:                     [:archived            {:optional true} boolean?]\n593:                     [:parameters          {:optional true} [:maybe [:sequential :map]]]]]\n594:   (t2/update! :model/Pulse (u/the-id notification)\n595:               (u/select-keys-when notification\n596:                                   :present [:collection_id :collection_position :archived]\n597:                                   :non-nil [:name :alert_condition :alert_above_goal :alert_first_only :skip_if_empty :parameters]))\n598:   ;; update Cards if the 'refs' have changed\n599:   (when (contains? notification :cards)\n600:     (update-notification-cards-if-changed! notification (map card->ref (:cards notification))))\n601:   ;; update channels as needed\n602:   (when (contains? notification :channels)\n603:     (update-notification-channels! notification (:channels notification))))\n604: \n605: (defn update-pulse!",
+          "line_truncated": false
+        }
+      ]
+    }
+  ]
+}

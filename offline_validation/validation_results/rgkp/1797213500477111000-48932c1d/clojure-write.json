@@ -1,0 +1,98 @@
+{
+  "task_id": "clojure-write",
+  "condition": "rgkp",
+  "commit": "d8bb291939a60c44d8ba6eb7bb132a5e0f271cf1",
+  "image": "zhangyiiiiii/swe-skills-bench-clojure",
+  "image_info": {
+    "id": "sha256:d53c9aedbaaf7e360622af38d4ec2a348466ed9aa35886340960d71424d09ebc",
+    "repo_digests": [
+      "zhangyiiiiii/swe-skills-bench-clojure@sha256:d53c9aedbaaf7e360622af38d4ec2a348466ed9aa35886340960d71424d09ebc"
+    ],
+    "architecture": "amd64"
+  },
+  "workspace": "/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/restored_v2/rgkp/clojure-write",
+  "execution_complete": true,
+  "screening_verdict": "UNVERIFIED",
+  "final_verdict": "NOT_ADJUDICATED",
+  "checks": [
+    {
+      "criterion": "required_path:src/metabase/query_processor/middleware/currency_formatter.clj",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "required_path:test/metabase/query_processor/middleware/currency_formatter_test.clj",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "remaining_core_requirements",
+      "status": "UNVERIFIED",
+      "detail": "Verify actual CSV/JSON export integration, configured rates, nulls, invalid settings and non-currency preservation with independent fixtures.",
+      "kind": "coverage_gap"
+    }
+  ],
+  "evidence": {
+    "tracked_diff_bytes": 4004,
+    "untracked_files": 2,
+    "omitted_untracked": [],
+    "truncated": false,
+    "binary_diff_present": false,
+    "ignored_files_not_collected": true,
+    "benchmark_verifier_executed": false,
+    "judge_api_executed": false
+  },
+  "patch_sha256": "e6e8e9d13d56e23ed5f3558be9a348e4368ba49a9dcc1b299e4402d47c2d2607",
+  "no_diff": false,
+  "source_patch_hash_verified": true,
+  "replayed_patch_sha": "a4549319bd9a30a2ac2c9fa4262b54b3e96d7727c94e12afd9b9854746a7d1a5",
+  "patch_byte_identical": false,
+  "patch_content_verified": true,
+  "restored_status": " M src/metabase/query_processor/api.clj\n M src/metabase/query_processor/postprocess.clj\n M src/metabase/server/settings.clj\n?? src/metabase/query_processor/middleware/currency_formatter.clj\n?? test/metabase/query_processor/middleware/currency_formatter_test.clj\n",
+  "status": "SCREENED",
+  "docker_command": [
+    "docker",
+    "run",
+    "--rm",
+    "--name",
+    "rgkp-offline-84acd346cd704919",
+    "--pull=never",
+    "--platform",
+    "linux/amd64",
+    "--network",
+    "none",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--read-only",
+    "--pids-limit",
+    "256",
+    "--memory",
+    "4g",
+    "--cpus",
+    "2",
+    "--init",
+    "--user",
+    "502:20",
+    "--tmpfs",
+    "/tmp:rw,exec,nosuid,nodev,size=1g",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/validation_runs/clojure-write-tc7j5les/work,dst=/work",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation_v1,dst=/validator,readonly",
+    "--workdir",
+    "/work",
+    "--entrypoint",
+    "/bin/sh",
+    "sha256:d53c9aedbaaf7e360622af38d4ec2a348466ed9aa35886340960d71424d09ebc",
+    "-c",
+    "exec env -i PATH=\"$PATH\" HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 python3 -I -B /validator/worker.py \"$1\"",
+    "offline-validation",
+    "clojure-write"
+  ],
+  "container_exit_code": 0,
+  "container_stderr": ""
+}

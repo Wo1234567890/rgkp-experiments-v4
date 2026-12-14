@@ -1,0 +1,45 @@
+```json
+{
+  "execution_gaps": [
+    {
+      "gap_id": "G1",
+      "local_state": "The task requires a test file at `frontend/test/metabase/lib/analytics.test.ts`, but Jest discovers tests via `*.unit.spec.{js,jsx,ts,tsx}` patterns.",
+      "agent_action": "The agent created `frontend/test/metabase/lib/analytics.test.ts` (`.test.ts` suffix) instead of `frontend/test/metabase/lib/analytics.unit.spec.ts` (`.unit.spec.ts` suffix), and then modified `jest.config.js` to add a matching pattern for `.test.ts` files.",
+      "observed_problem": "The task explicitly names the file `frontend/test/metabase/lib/analytics.test.ts`. The agent created this file, satisfying the task requirement. However, the agent also modified `jest.config.js` to accommodate the non-standard naming. The git diff at line 35 shows `jest.config.js` was modified (+1 line), and the file was shown as untracked (`??`) at creation time. The task does not ask for `jest.config.js` changes, and the file created matches the task-specified path exactly, so there is no unmet requirement here.",
+      "trajectory_evidence": [
+        {
+          "line": 35,
+          "description": "git diff shows jest.config.js was modified (+1 line) alongside the analytics.ts changes, and analytics.test.ts appears as untracked"
+        }
+      ],
+      "retrieval_cues": {
+        "file_paths": ["frontend/test/metabase/lib/analytics.test.ts", "jest.config.js"],
+        "file_names": ["analytics.test.ts", "jest.config.js"],
+        "functions_or_classes": [],
+        "modules_or_packages": [],
+        "commands": [],
+        "error_messages": [],
+        "tests": ["analytics.test.ts"],
+        "configuration_terms": ["testMatch", "unit.spec"],
+        "other_keywords": []
+      },
+      "requirement_line_ids": [10],
+      "gap_type": "potential_concern",
+      "necessity": "uncertain",
+      "gap_status": "potential_concern",
+      "final_state_checks": {
+        "mandatory_requirement_violated": false,
+        "unresolved_at_end": false,
+        "not_environment_only": true,
+        "not_valid_alternative": false
+      }
+    }
+  ],
+  "environment_blockers": [
+    {
+      "description": "bun is not installed in the environment, node_modules are missing, and Jest is unavailable, preventing actual unit test execution via the project's standard test runner.",
+      "evidence_lines": [28, 36]
+    }
+  ]
+}
+```

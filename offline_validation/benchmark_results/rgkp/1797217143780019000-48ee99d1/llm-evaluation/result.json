@@ -1,0 +1,61 @@
+{
+  "task_id": "llm-evaluation",
+  "status": "fail",
+  "execution_complete": true,
+  "patch_sha256": "3556e133a37e4df8e70d88906da478e8699311205964d789ea24e4b5901d96a0",
+  "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+  "commit": "2fd9c305bf6bbcdcd0e86fb5069e185de29f0e41",
+  "replayed_patch_sha": "3556e133a37e4df8e70d88906da478e8699311205964d789ea24e4b5901d96a0",
+  "patch_byte_identical": true,
+  "patch_content_verified": true,
+  "restored_status": "?? scripts/examples/eval_config.yaml\n?? scripts/examples/llm_eval_demo.py\n",
+  "verifier_sha256": {
+    "test_llm_evaluation.py": "8d69e303ac65695ad6cea1ae545464736fd0b2da7bd7a027ed96211fbe69c861",
+    "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+  },
+  "evaluation_config": [
+    {
+      "level": "L2",
+      "method": "unit_test",
+      "enabled": true,
+      "params": {
+        "test_command": "python -m pytest /workspace/tests/test_llm_evaluation.py -v --tb=short",
+        "min_pass_rate": 1.0,
+        "timeout": 300
+      }
+    }
+  ],
+  "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+  "evaluation": {
+    "instance_id": "batch1/llm-evaluation",
+    "status": "fail",
+    "passed": false,
+    "checks": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_llm_evaluation.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        },
+        "command": "python -m pytest /workspace/tests/test_llm_evaluation.py -v --tb=short --junitxml=/tmp/rgkp-ab1cb72629ff45f4bd144940da08902c.xml",
+        "exit_code": 1,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace\nplugins: anyio-4.12.1\ncollecting ... collected 14 items\n\n../tests/test_llm_evaluation.py::TestLlmEvaluation::test_eval_demo_exists FAILED [  7%]\n../tests/test_llm_evaluation.py::TestLlmEvaluation::test_eval_demo_compiles FAILED [ 14%]\n../tests/test_llm_evaluation.py::TestLlmEvaluation::test_eval_config_exists FAILED [ 21%]\n../tests/test_llm_evaluation.py::TestLlmEvaluation::test_config_is_valid_yaml FAILED [ 28%]\n../tests/test_llm_evaluation.py::TestLlmEvaluation::test_demo_loads_config FAILED [ 35%]\n../tests/test_llm_evaluation.py::TestLlmEvaluation::test_demo_has_score_output FAILED [ 42%]\n../tests/test_llm_evaluation.py::TestLlmEvaluation::test_demo_has_labels_or_metrics FAILED [ 50%]\n../tests/test_llm_evaluation.py::TestLlmEvaluation::test_demo_runs_successfully FAILED [ 57%]\n../tests/test_llm_evaluation.py::TestLlmEvaluation::test_output_contains_score SKIPPED [ 64%]\n../tests/test_llm_evaluation.py::TestLlmEvaluation::test_sample_inputs_present FAILED [ 71%]\n../tests/test_llm_evaluation.py::TestLlmEvaluation::test_can_run_without_external_api FAILED [ 78%]\n../tests/test_llm_evaluation.py::TestLlmEvaluation::test_generates_report_file SKIPPED [ 85%]\n../tests/test_llm_evaluation.py::test_runtime_output_contains_labels FAILED [ 92%]\n../tests/test_llm_evaluation.py::test_demo_generates_json_or_csv_report FAILED [100%]\n\n=================================== FAILURES ===================================\n___________________ TestLlmEvaluation.test_eval_demo_exists ____________________\n../tests/test_llm_evaluation.py:25: in test_eval_demo_exists\n    assert os.path.isfile(fpath), \"llm_eval_demo.py not found\"\nE   AssertionError: llm_eval_demo.py not found\nE   assert False\nE    +  where False = <function isfile at 0x7fffff1d0220>('/workspace/helm/examples/llm_eval_demo.py')\nE    +    where <function isfile at 0x7fffff1d0220> = <module 'posixpath' (frozen)>.isfile\nE    +      where <module 'posixpath' (frozen)> = os.path\n__________________ TestLlmEvaluation.test_eval_demo_compiles ___________________\n../tests/test_llm_evaluation.py:36: in test_eval_demo_compiles\n    assert result.returncode == 0, f\"Syntax error:\\n{result.stderr}\"\nE   AssertionError: Syntax error:\nE     [Errno 2] No such file or directory: 'examples/llm_eval_demo.py'\nE   assert 1 == 0\nE    +  where 1 = CompletedProcess(args=['python', '-m', 'py_compile', 'examples/llm_eval_demo.py'], returncode=1, stdout='', stderr=\"[Errno 2] No such file or directory: 'examples/llm_eval_demo.py'\").returncode\n__________________ TestLlmEvaluation.test_eval_config_exists ___________________\n../tests/test_llm_evaluation.py:41: in test_eval_config_exists\n    assert os.path.isfile(fpath), \"eval_config.yaml not found\"\nE   AssertionError: eval_config.yaml not found\nE   assert False\nE    +  where False = <function isfile at 0x7fffff1d0220>('/workspace/helm/examples/eval_config.yaml')\nE    +    where <function isfile at 0x7fffff1d0220> = <module 'posixpath' (frozen)>.isfile\nE    +      where <module 'posixpath' (frozen)> = os.path\n_________________ TestLlmEvaluation.test_config_is_valid_yaml __________________\n../tests/test_llm_evaluation.py:57: in test_config_is_valid_yaml\n    with open(fpath, \"r\") as f:\n         ^^^^^^^^^^^^^^^^\nE   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/helm/examples/eval_config.yaml'\n___________________ TestLlmEvaluation.test_demo_loads_config ___________________\n../tests/test_llm_evaluation.py:63: in test_demo_loads_config\n    source = self._read_demo_source()\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n../tests/test_llm_evaluation.py:49: in _read_demo_source\n    with open(fpath, \"r\", encoding=\"utf-8\") as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/helm/examples/llm_eval_demo.py'\n_________________ TestLlmEvaluation.test_demo_has_score_output _________________\n../tests/test_llm_evaluation.py:70: in test_demo_has_score_output\n    source = self._read_demo_source()\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n../tests/test_llm_evaluation.py:49: in _read_demo_source\n    with open(fpath, \"r\", encoding=\"utf-8\") as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/helm/examples/llm_eval_demo.py'\n______________ TestLlmEvaluation.test_demo_has_labels_or_metrics _______________\n../tests/test_llm_evaluation.py:75: in test_demo_has_labels_or_metrics\n    source = self._read_demo_source()\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n../tests/test_llm_evaluation.py:49: in _read_demo_source\n    with open(fpath, \"r\", encoding=\"utf-8\") as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/helm/examples/llm_eval_demo.py'\n________________ TestLlmEvaluation.test_demo_runs_successfully _________________\n../tests/test_llm_evaluation.py:89: in test_demo_runs_successfully\n    assert result.returncode == 0, f\"Demo failed:\\n{result.stderr}\"\nE   AssertionError: Demo failed:\nE     python: can't open file '/workspace/helm/examples/llm_eval_demo.py': [Errno 2] No such file or directory\nE     \nE   assert 2 == 0\nE    +  where 2 = CompletedProcess(args=['python', 'examples/llm_eval_demo.py'], returncode=2, stdout='', stderr=\"python: can't open file '/workspace/helm/examples/llm_eval_demo.py': [Errno 2] No such file or directory\\n\").returncode\n_________________ TestLlmEvaluation.test_sample_inputs_present _________________\n../tests/test_llm_evaluation.py:109: in test_sample_inputs_present\n    source = self._read_demo_source()\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n../tests/test_llm_evaluation.py:49: in _read_demo_source\n    with open(fpath, \"r\", encoding=\"utf-8\") as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/helm/examples/llm_eval_demo.py'\n_____________ TestLlmEvaluation.test_can_run_without_external_api ______________\n../tests/test_llm_evaluation.py:122: in test_can_run_without_external_api\n    source = self._read_demo_source()\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n../tests/test_llm_evaluation.py:49: in _read_demo_source\n    with open(fpath, \"r\", encoding=\"utf-8\") as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/helm/examples/llm_eval_demo.py'\n_____________________ test_runtime_output_contains_labels ______________________\n../tests/test_llm_evaluation.py:181: in test_runtime_output_contains_labels\n    assert result.returncode == 0, (\nE   AssertionError: Demo failed:\nE     python: can't open file '/workspace/helm/examples/llm_eval_demo.py': [Errno 2] No such file or directory\nE     \nE   assert 2 == 0\nE    +  where 2 = CompletedProcess(args=['python', 'examples/llm_eval_demo.py'], returncode=2, stdout='', stderr=\"python: can't open file '/workspace/helm/examples/llm_eval_demo.py': [Errno 2] No such file or directory\\n\").returncode\n____________________ test_demo_generates_json_or_csv_report ____________________\n../tests/test_llm_evaluation.py:218: in test_demo_generates_json_or_csv_report\n    assert result.returncode == 0, (\nE   AssertionError: Demo failed:\nE     python: can't open file '/workspace/helm/examples/llm_eval_demo.py': [Errno 2] No such file or directory\nE     \nE   assert 2 == 0\nE    +  where 2 = CompletedProcess(args=['python', 'examples/llm_eval_demo.py'], returncode=2, stdout='', stderr=\"python: can't open file '/workspace/helm/examples/llm_eval_demo.py': [Errno 2] No such file or directory\\n\").returncode\n------ generated xml file: /tmp/rgkp-ab1cb72629ff45f4bd144940da08902c.xml ------\n=========================== short test summary info ============================\nFAILED ../tests/test_llm_evaluation.py::TestLlmEvaluation::test_eval_demo_exists\nFAILED ../tests/test_llm_evaluation.py::TestLlmEvaluation::test_eval_demo_compiles\nFAILED ../tests/test_llm_evaluation.py::TestLlmEvaluation::test_eval_config_exists\nFAILED ../tests/test_llm_evaluation.py::TestLlmEvaluation::test_config_is_valid_yaml\nFAILED ../tests/test_llm_evaluation.py::TestLlmEvaluation::test_demo_loads_config\nFAILED ../tests/test_llm_evaluation.py::TestLlmEvaluation::test_demo_has_score_output\nFAILED ../tests/test_llm_evaluation.py::TestLlmEvaluation::test_demo_has_labels_or_metrics\nFAILED ../tests/test_llm_evaluation.py::TestLlmEvaluation::test_demo_runs_successfully\nFAILED ../tests/test_llm_evaluation.py::TestLlmEvaluation::test_sample_inputs_present\nFAILED ../tests/test_llm_evaluation.py::TestLlmEvaluation::test_can_run_without_external_api\nFAILED ../tests/test_llm_evaluation.py::test_runtime_output_contains_labels\nFAILED ../tests/test_llm_evaluation.py::test_demo_generates_json_or_csv_report\n======================== 12 failed, 2 skipped in 0.55s =========================\n",
+        "stderr": "",
+        "status": "fail",
+        "passed": 0,
+        "failed": 12,
+        "errors": 0,
+        "skipped": 2,
+        "pass_rate": 0.0,
+        "min_pass_rate": 1.0
+      }
+    ],
+    "verifier_sha256": {
+      "test_llm_evaluation.py": "8d69e303ac65695ad6cea1ae545464736fd0b2da7bd7a027ed96211fbe69c861",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    }
+  },
+  "offline_dependency_suspected": false
+}

@@ -1,0 +1,13 @@
+task_id,condition,status,screening_verdict,final_verdict,execution_complete,no_diff,source_patch_hash_verified,patch_content_verified,pass_checks,fail_checks,unverified_checks,reason
+analyze-ci,rgkp,SCREENED,UNVERIFIED,NOT_ADJUDICATED,True,False,True,True,2,0,1,
+bash-defensive-patterns,rgkp,SCREENED,FAIL_CANDIDATE,NOT_ADJUDICATED,True,False,True,True,1,2,1,
+distributed-tracing,rgkp,SCREENED,UNVERIFIED,NOT_ADJUDICATED,True,False,True,True,3,0,1,
+github-actions-templates,rgkp,SCREENED,UNVERIFIED,NOT_ADJUDICATED,True,False,True,True,2,0,3,
+gitops-workflow,rgkp,SCREENED,UNVERIFIED,NOT_ADJUDICATED,True,False,True,True,2,0,1,
+grafana-dashboards,rgkp,SCREENED,FAIL_CANDIDATE,NOT_ADJUDICATED,True,False,True,True,4,1,1,
+istio-traffic-management,rgkp,SCREENED,UNVERIFIED,NOT_ADJUDICATED,True,False,True,True,6,0,1,
+k8s-manifest-generator,rgkp,SCREENED,FAIL_CANDIDATE,NOT_ADJUDICATED,True,False,True,True,9,1,1,
+prometheus-configuration,rgkp,SCREENED,FAIL_CANDIDATE,NOT_ADJUDICATED,True,False,True,True,1,4,1,
+python-packaging,rgkp,SCREENED,FAIL_CANDIDATE,NOT_ADJUDICATED,True,False,True,True,1,1,2,
+python-resilience,rgkp,SCREENED,UNVERIFIED,NOT_ADJUDICATED,True,False,True,True,3,0,1,
+tdd-workflow,rgkp,SCREENED,FAIL_CANDIDATE,NOT_ADJUDICATED,True,False,True,True,1,1,2,

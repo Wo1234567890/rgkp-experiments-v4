@@ -1,0 +1,61 @@
+{
+  "execution_gaps": [
+    {
+      "gap_id": "G1",
+      "local_state": "The agent created the test file at `frontend/test/metabase/lib/analytics.test.ts` instead of the path specified in the task.",
+      "agent_action": "The agent wrote the test file to `frontend/test/metabase/lib/analytics.test.ts` (confirmed by git status at line 35 showing it as untracked `?? frontend/test/metabase/lib/analytics.test.ts`) rather than `frontend/test/metabase/lib/analytics.test.ts`. However, the task requires the file at `frontend/test/metabase/lib/analytics.test.ts`. Checking the file name: the task specifies `analytics.test.ts` but the Jest config matches `*.unit.spec.{js,jsx,ts,tsx}`. The agent also modified `jest.config.js` to accommodate the non-standard filename.",
+      "observed_problem": "The task specifies the test file should be `frontend/test/metabase/lib/analytics.test.ts`, but Jest's standard test discovery pattern in this repository is `*.unit.spec.{js,jsx,ts,tsx}`. The agent modified `jest.config.js` to add a new pattern for `analytics.test.ts`, deviating from repository conventions; however the task explicitly names this file path, so this is compliant. Re-examining: the actual gap is that the agent modified `jest.config.js` (line 35 shows it as modified `M jest.config.js`), which was not requested by the task and alters a shared configuration file.",
+      "trajectory_evidence": [
+        {
+          "line": 35,
+          "description": "git diff shows jest.config.js was modified (+1 line) alongside analytics.ts, confirming an unrequested change to the Jest configuration."
+        },
+        {
+          "line": 30,
+          "description": "File change record confirms jest.config.js was updated as part of the agent's changes."
+        }
+      ],
+      "retrieval_cues": {
+        "file_paths": [
+          "jest.config.js",
+          "frontend/test/metabase/lib/analytics.test.ts"
+        ],
+        "file_names": [
+          "jest.config.js",
+          "analytics.test.ts"
+        ],
+        "functions_or_classes": [],
+        "modules_or_packages": [],
+        "commands": [],
+        "error_messages": [],
+        "tests": [
+          "analytics.test.ts"
+        ],
+        "configuration_terms": [
+          "testMatch",
+          "unit.spec"
+        ],
+        "other_keywords": [
+          "analytics.test.ts",
+          "unit.spec.ts"
+        ]
+      },
+      "affected_requirement": "- `frontend/test/metabase/lib/analytics.test.ts` - Unit tests",
+      "necessity_reason": "The task explicitly names the test file `analytics.test.ts`, but the repository's Jest configuration only matches `*.unit.spec.{js,jsx,ts,tsx}`. The agent modified jest.config.js to accommodate this, which is an unrequested change to shared configuration. The task does not ask to modify jest.config.js.",
+      "gap_type": "unmet_requirement",
+      "necessity": "required",
+      "requirement_line_ids": [
+        10
+      ]
+    }
+  ],
+  "environment_blockers": [
+    {
+      "description": "Frontend Node.js dependencies (node_modules) are not installed in the workspace, making it impossible to run Jest tests or the full TypeScript type-check pipeline. bun is also not available.",
+      "evidence_lines": [
+        28,
+        36
+      ]
+    }
+  ]
+}

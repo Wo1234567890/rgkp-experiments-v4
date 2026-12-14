@@ -1,0 +1,45 @@
+{
+  "instance_id": "batch1/springboot-tdd",
+  "status": "fail",
+  "passed": false,
+  "checks": [
+    {
+      "level": "L1",
+      "method": "build_check",
+      "params": {
+        "build_command": "./mvnw compile -DskipTests",
+        "expected_exit_code": 0,
+        "timeout": 600
+      },
+      "command": "./mvnw compile -DskipTests",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "wget: Failed to fetch https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.12/apache-maven-3.9.12-bin.tar.gz\n",
+      "status": "fail"
+    },
+    {
+      "level": "L2",
+      "method": "unit_test",
+      "params": {
+        "test_command": "python -m pytest /workspace/tests/test_springboot_tdd.py -v --tb=short",
+        "min_pass_rate": 1.0,
+        "timeout": 600
+      },
+      "command": "python -m pytest /workspace/tests/test_springboot_tdd.py -v --tb=short --junitxml=/tmp/rgkp-b54a8279269f4779886ff8bada237fb9.xml",
+      "exit_code": 1,
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /bin/python\ncachedir: .pytest_cache\nrootdir: /workspace\nplugins: anyio-4.12.1\ncollecting ... collected 10 items\n\n../tests/test_springboot_tdd.py::TestSpringbootTdd::test_controller_exists PASSED [ 10%]\n../tests/test_springboot_tdd.py::TestSpringbootTdd::test_service_exists FAILED [ 20%]\n../tests/test_springboot_tdd.py::TestSpringbootTdd::test_test_file_exists FAILED [ 30%]\n../tests/test_springboot_tdd.py::TestSpringbootTdd::test_maven_compile FAILED [ 40%]\n../tests/test_springboot_tdd.py::TestSpringbootTdd::test_maven_tests_pass FAILED [ 50%]\n../tests/test_springboot_tdd.py::TestSpringbootTdd::test_controller_has_rest_annotations PASSED [ 60%]\n../tests/test_springboot_tdd.py::TestSpringbootTdd::test_service_has_transactional PASSED [ 70%]\n../tests/test_springboot_tdd.py::TestSpringbootTdd::test_test_uses_spring_testing PASSED [ 80%]\n../tests/test_springboot_tdd.py::TestSpringbootTdd::test_controller_has_validation PASSED [ 90%]\n../tests/test_springboot_tdd.py::TestSpringbootTdd::test_at_least_5_test_methods PASSED [100%]\n\n=================================== FAILURES ===================================\n____________________ TestSpringbootTdd.test_service_exists _____________________\n../tests/test_springboot_tdd.py:39: in test_service_exists\n    assert len(found) >= 1, \"No Visit*Service.java found\"\nE   AssertionError: No Visit*Service.java found\nE   assert 0 >= 1\nE    +  where 0 = len([])\n___________________ TestSpringbootTdd.test_test_file_exists ____________________\n../tests/test_springboot_tdd.py:49: in test_test_file_exists\n    assert len(found) >= 1, \"No Visit*Test.java found\"\nE   AssertionError: No Visit*Test.java found\nE   assert 0 >= 1\nE    +  where 0 = len([])\n_____________________ TestSpringbootTdd.test_maven_compile _____________________\n../tests/test_springboot_tdd.py:64: in test_maven_compile\n    assert (\nE   AssertionError: Maven compile failed:\nE     \nE     wget: Failed to fetch https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.12/apache-maven-3.9.12-bin.tar.gz\nE     \nE   assert 1 == 0\nE    +  where 1 = CompletedProcess(args=['./mvnw', 'compile', '-q', '-B'], returncode=1, stdout='', stderr='wget: Failed to fetch https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.12/apache-maven-3.9.12-bin.tar.gz\\n').returncode\n___________________ TestSpringbootTdd.test_maven_tests_pass ____________________\n../tests/test_springboot_tdd.py:77: in test_maven_tests_pass\n    assert (\nE   AssertionError: Maven tests failed:\nE     \nE     wget: Failed to fetch https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.12/apache-maven-3.9.12-bin.tar.gz\nE     \nE   assert 1 == 0\nE    +  where 1 = CompletedProcess(args=['./mvnw', 'test', '-q', '-B'], returncode=1, stdout='', stderr='wget: Failed to fetch https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.12/apache-maven-3.9.12-bin.tar.gz\\n').returncode\n------ generated xml file: /tmp/rgkp-b54a8279269f4779886ff8bada237fb9.xml ------\n=========================== short test summary info ============================\nFAILED ../tests/test_springboot_tdd.py::TestSpringbootTdd::test_service_exists\nFAILED ../tests/test_springboot_tdd.py::TestSpringbootTdd::test_test_file_exists\nFAILED ../tests/test_springboot_tdd.py::TestSpringbootTdd::test_maven_compile\nFAILED ../tests/test_springboot_tdd.py::TestSpringbootTdd::test_maven_tests_pass\n========================= 4 failed, 6 passed in 0.67s ==========================\n",
+      "stderr": "",
+      "status": "fail",
+      "passed": 6,
+      "failed": 4,
+      "errors": 0,
+      "skipped": 0,
+      "pass_rate": 0.6,
+      "min_pass_rate": 1.0
+    }
+  ],
+  "verifier_sha256": {
+    "test_springboot_tdd.py": "50018c9884db59111b8d789bee2d9eb40ab59da9c2836da0798f3088d8430a5b",
+    "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+  }
+}

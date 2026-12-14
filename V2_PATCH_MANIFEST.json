@@ -1,0 +1,19 @@
+{
+  "method": "targeted_rgkp_v2",
+  "source": "/Users/ttal0464/Desktop/rgkp-experiments",
+  "source_run": "trajectories/no_skill/batch1/add-admin-api-endpoint/pilot_65957cb7",
+  "files": [
+    "rgkp/gap_discovery.py",
+    "configs/prompts/gap_discovery.txt",
+    "configs/prompts/knowledge_target.txt",
+    "rgkp/diagnostic_question.py",
+    "configs/prompts/diagnostic_question.txt",
+    "rgkp/baseline_probing.py",
+    "rgkp/intervention.py",
+    "rgkp/application_check.py",
+    "configs/prompts/application_check.txt",
+    "rgkp/residual_construction.py",
+    "configs/prompts/residual_construction.txt",
+    "configs/experiment.yaml"
+  ]
+}

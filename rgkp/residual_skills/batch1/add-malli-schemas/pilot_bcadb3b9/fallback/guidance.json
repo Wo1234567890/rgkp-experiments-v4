@@ -1,0 +1,13 @@
+{
+  "guidance": [
+    {
+      "source_id": "F2",
+      "content": "Use `AlertConditions` (defined in `metabase.pulse.models.pulse` as `[:enum \"rows\" \"goal\"]`) for `alert_condition`. Use `ms/PositiveInt` for `card_id` and route `:id`. Use `[:+ [:map [:channel_type ms/NonBlankString]]]` to enforce non-empty channels with a `channel_type` string per item. Mark `alert_first_only` with `{:default false}` and `:boolean`.",
+      "evidence_ids": [
+        "G1_E6",
+        "G1_E4",
+        "G1_E7"
+      ]
+    }
+  ]
+}

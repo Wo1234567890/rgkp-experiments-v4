@@ -1,0 +1,11 @@
+```json
+{
+  "execution_gaps": [],
+  "environment_blockers": [
+    {
+      "description": "sudo is blocked by 'no new privileges' flag in the container, preventing system-level package installation via apt-get.",
+      "evidence_lines": [33]
+    }
+  ]
+}
+```

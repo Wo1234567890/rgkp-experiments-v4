@@ -1,0 +1,85 @@
+{
+  "task_id": "grafana-dashboards",
+  "status": "fail",
+  "execution_complete": true,
+  "patch_sha256": "12d25037aae5b21ed0e7ba368f7ae3a44b8f4fa9c9fb016192bb5118a6d37f05",
+  "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+  "commit": "311636cc570127168117962c2f4e258a09d5eb2b",
+  "replayed_patch_sha": "465187941d4af7ef26bbd9a9b09e73733e27b4b6b6d5cdc54a60e3ecdb6913dc",
+  "patch_byte_identical": false,
+  "patch_content_verified": true,
+  "restored_status": "?? devenv/dev-dashboards/infra/service_metrics.json\n?? devenv/provisioning/dashboards/infra.yaml\n?? devenv/provisioning/datasources/prometheus.yaml\n",
+  "verifier_sha256": {
+    "test_grafana_dashboards.py": "8afaebcd46980350db575925697068f15267fc686dd8486e233d3f0affc69b03",
+    "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+  },
+  "evaluation_config": [
+    {
+      "level": "L1",
+      "method": "build_check",
+      "enabled": true,
+      "params": {
+        "build_command": "go build ./...",
+        "expected_exit_code": 0,
+        "timeout": 600
+      }
+    },
+    {
+      "level": "L2",
+      "method": "unit_test",
+      "enabled": true,
+      "params": {
+        "test_command": "python -m pytest /workspace/tests/test_grafana_dashboards.py -v --tb=short",
+        "min_pass_rate": 1.0,
+        "timeout": 300
+      }
+    }
+  ],
+  "image_id": "sha256:b95d3df1ce4cbd4ebe05be2f9801753f211c61ea1f729fe15418341ba233d966",
+  "evaluation": {
+    "instance_id": "batch1/grafana-dashboards",
+    "status": "fail",
+    "passed": false,
+    "checks": [
+      {
+        "level": "L1",
+        "method": "build_check",
+        "params": {
+          "build_command": "go build ./...",
+          "expected_exit_code": 0,
+          "timeout": 600
+        },
+        "command": "go build ./...",
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "go: downloading go1.25.8 (linux/amd64)\ngo: download go1.25.8: golang.org/toolchain@v0.0.1-go1.25.8.linux-amd64: Get \"https://proxy.golang.org/golang.org/toolchain/@v/v0.0.1-go1.25.8.linux-amd64.zip\": dial tcp: lookup proxy.golang.org on 192.168.65.7:53: dial udp 192.168.65.7:53: connect: network is unreachable\n",
+        "status": "fail"
+      },
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_grafana_dashboards.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        },
+        "command": "python -m pytest /workspace/tests/test_grafana_dashboards.py -v --tb=short --junitxml=/tmp/rgkp-5641ee2f4ed2412ca4f30ba34808032f.xml",
+        "exit_code": 1,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace\nplugins: anyio-4.12.1\ncollecting ... collected 15 items\n\n../tests/test_grafana_dashboards.py::TestGrafanaDashboards::test_dashboard_json_exists PASSED [  6%]\n../tests/test_grafana_dashboards.py::TestGrafanaDashboards::test_provisioning_yaml_exists PASSED [ 13%]\n../tests/test_grafana_dashboards.py::TestGrafanaDashboards::test_dashboard_is_valid_json PASSED [ 20%]\n../tests/test_grafana_dashboards.py::TestGrafanaDashboards::test_dashboard_has_title PASSED [ 26%]\n../tests/test_grafana_dashboards.py::TestGrafanaDashboards::test_dashboard_has_panels PASSED [ 33%]\n../tests/test_grafana_dashboards.py::TestGrafanaDashboards::test_panels_have_required_fields PASSED [ 40%]\n../tests/test_grafana_dashboards.py::TestGrafanaDashboards::test_has_graph_or_timeseries_panel PASSED [ 46%]\n../tests/test_grafana_dashboards.py::TestGrafanaDashboards::test_dashboard_has_datasource PASSED [ 53%]\n../tests/test_grafana_dashboards.py::TestGrafanaDashboards::test_has_prometheus_queries PASSED [ 60%]\n../tests/test_grafana_dashboards.py::TestGrafanaDashboards::test_provisioning_yaml_valid PASSED [ 66%]\n../tests/test_grafana_dashboards.py::TestGrafanaDashboards::test_provisioning_references_path PASSED [ 73%]\n../tests/test_grafana_dashboards.py::TestGrafanaDashboards::test_templating_variables PASSED [ 80%]\n../tests/test_grafana_dashboards.py::test_prometheus_datasource_config PASSED [ 86%]\n../tests/test_grafana_dashboards.py::test_dashboard_exact_task_features FAILED [ 93%]\n../tests/test_grafana_dashboards.py::test_dashboard_provisioning_exact_values PASSED [100%]\n\n=================================== FAILURES ===================================\n______________________ test_dashboard_exact_task_features ______________________\n../tests/test_grafana_dashboards.py:157: in test_dashboard_exact_task_features\n    assert (\nE   AssertionError: Latency histogram/heatmap panel missing\nE   assert ('histogram' in {'stat', 'table', 'timeseries'} or 'heatmap' in {'stat', 'table', 'timeseries'})\n------ generated xml file: /tmp/rgkp-5641ee2f4ed2412ca4f30ba34808032f.xml ------\n=========================== short test summary info ============================\nFAILED ../tests/test_grafana_dashboards.py::test_dashboard_exact_task_features\n========================= 1 failed, 14 passed in 0.06s =========================\n",
+        "stderr": "",
+        "status": "fail",
+        "passed": 14,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0,
+        "pass_rate": 0.9333333333333333,
+        "min_pass_rate": 1.0
+      }
+    ],
+    "verifier_sha256": {
+      "test_grafana_dashboards.py": "8afaebcd46980350db575925697068f15267fc686dd8486e233d3f0affc69b03",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    }
+  },
+  "offline_dependency_suspected": true
+}

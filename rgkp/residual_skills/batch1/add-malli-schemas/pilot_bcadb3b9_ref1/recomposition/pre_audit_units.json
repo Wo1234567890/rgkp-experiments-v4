@@ -1,0 +1,22 @@
+{
+  "source_units": [
+    {
+      "source_id": "G1_KT1_EG1",
+      "type": "execution_guidance",
+      "content": "Create src/metabase/api/alert.clj with POST and PUT endpoints. Annotate each body binding inline, e.g. `body :- [:map [:card_id ms/PositiveInt] [:channels [:+ [:map [:channel_type :string]]]] [:alert_condition [:enum \"rows\" \"goal\"]] [:alert_first_only {:default false} :boolean]]`, mirroring the pattern in src/metabase/pulse/api/alert.clj lines 90-92.",
+      "target_id": "G1_KT1"
+    },
+    {
+      "source_id": "G1_KT2_EG1",
+      "type": "execution_guidance",
+      "content": "In the POST/PUT body schema inside src/metabase/api/alert.clj, write `[:card_id ms/PositiveInt]` (no {:optional true}) to enforce the required positive-integer constraint, exactly as done for :id route params at src/metabase/notification/api/notification.clj line 235.",
+      "target_id": "G1_KT2"
+    },
+    {
+      "source_id": "G1_KT3_EG1",
+      "type": "execution_guidance",
+      "content": "Use the already-defined `models.pulse/AlertConditions` (src/metabase/pulse/models/pulse.clj line 196, value `[:enum \"rows\" \"goal\"]`) as the schema for `[:alert_condition models.pulse/AlertConditions]` in the POST body map, matching the historical pattern seen at the fetched GitHub source (line 142).",
+      "target_id": "G1_KT3"
+    }
+  ]
+}

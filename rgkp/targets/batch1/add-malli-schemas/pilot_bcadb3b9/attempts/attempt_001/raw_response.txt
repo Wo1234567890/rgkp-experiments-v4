@@ -1,0 +1,73 @@
+```json
+{
+  "gap_results": [
+    {
+      "gap_id": "G1",
+      "assessment": "grounded",
+      "assessment_reason": "The repository contains the existing GET/DELETE defendpoint patterns in the alert API file, the AlertConditions schema definition, the update-notification! and create-notification! function signatures, and neighboring notification API endpoint examples—all of which provide sufficient grounding to construct the missing POST and PUT endpoints with Malli schema validation.",
+      "evidence_classification": [
+        {
+          "evidence_id": "G1_E1",
+          "type": "descriptive",
+          "reason": "Shows the namespace declaration and requires for metabase.pulse.api.alert, confirming the file location and available imports including api.macros and malli schema utilities."
+        },
+        {
+          "evidence_id": "G1_E2",
+          "type": "descriptive",
+          "reason": "Shows the alert response shape including alert_condition, alert_first_only, and card_id fields, clarifying what the POST/PUT endpoints should accept and return."
+        },
+        {
+          "evidence_id": "G1_E3",
+          "type": "descriptive",
+          "reason": "Shows the existing GET defendpoint pattern in alert.clj using api.macros/defendpoint with ms/BooleanValue and ms/PositiveInt schema types, demonstrating the exact syntax convention to follow for new endpoints."
+        },
+        {
+          "evidence_id": "G1_E4",
+          "type": "descriptive",
+          "reason": "Shows the update-notification! function signature with Malli schemas for all alert fields including AlertConditions, alert_first_only (boolean?), channels (sequential map), and id (ms/PositiveInt)."
+        },
+        {
+          "evidence_id": "G1_E5",
+          "type": "descriptive",
+          "reason": "Shows the notification->pulse helper and retrieve-pulse context, providing background on how alerts relate to notifications but not directly prescriptive for the new endpoints."
+        },
+        {
+          "evidence_id": "G1_E6",
+          "type": "descriptive",
+          "reason": "Defines the AlertConditions schema as [:enum \"rows\" \"goal\"] and the CardBase schema, directly supplying the enum definition needed for the alert_condition field validation."
+        },
+        {
+          "evidence_id": "G1_E7",
+          "type": "descriptive",
+          "reason": "Shows a notification API GET endpoint using ms/PositiveInt and ms/BooleanValue in a [:map ...] schema within defendpoint, demonstrating the pattern to replicate for POST/PUT body schemas."
+        },
+        {
+          "evidence_id": "G1_E8",
+          "type": "descriptive",
+          "reason": "Shows the notification API PUT endpoint pattern using defendpoint with route-param id validated as ms/PositiveInt and a body schema reference, demonstrating how to structure the PUT /api/alert/:id endpoint."
+        }
+      ],
+      "knowledge_targets": [
+        {
+          "knowledge_target": "The `api.macros/defendpoint` form in `metabase.pulse.api.alert` accepts a Malli `[:map ...]` body schema as the third positional binding, using `ms/PositiveInt`, `ms/BooleanValue`, and `AlertConditions` types from the same namespace.",
+          "target_descriptor": "How to declare the Malli body-schema binding in a new POST or PUT defendpoint within the alert API file.",
+          "evidence_ids": ["G1_E3", "G1_E6", "G1_E7", "G1_E8"],
+          "rationale": "G1_E3 shows the exact defendpoint form used in alert.clj; G1_E6 defines AlertConditions; G1_E7 and G1_E8 show body-schema patterns in adjacent notification endpoints. Together they ground how to write the missing POST/PUT schemas."
+        },
+        {
+          "knowledge_target": "The `AlertConditions` schema defined in `metabase.pulse.models.pulse` is `[:enum \"rows\" \"goal\"]` and must be used for `alert_condition` validation in the new endpoints.",
+          "target_descriptor": "What schema type governs the alert_condition field and where it is defined in the repository.",
+          "evidence_ids": ["G1_E6", "G1_E4"],
+          "rationale": "G1_E6 explicitly defines AlertConditions as [:enum \"rows\" \"goal\"]; G1_E4 shows it used in update-notification! confirming it is the correct schema to reference for the alert_condition parameter."
+        },
+        {
+          "knowledge_target": "The PUT endpoint must extract `:id` from route params validated as `ms/PositiveInt`, then delegate to `update-notification!`; the POST endpoint delegates to `create-notification!` with the validated body map.",
+          "target_descriptor": "Which backend functions the new POST and PUT endpoints should call and how route params are validated.",
+          "evidence_ids": ["G1_E8", "G1_E4", "G1_E2"],
+          "rationale": "G1_E8 shows the notification PUT pattern delegating to update-notification! with an id route param; G1_E4 shows update-notification!'s signature; G1_E2 shows the alert field mapping, grounding the delegation pattern for the new write endpoints."
+        }
+      ]
+    }
+  ]
+}
+```

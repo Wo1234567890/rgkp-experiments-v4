@@ -1,0 +1,63 @@
+```json
+{
+  "execution_gaps": [
+    {
+      "gap_id": "G1",
+      "local_state": "The agent created the test file at `frontend/test/metabase/lib/analytics.test.ts` (shown as untracked `??` in git status at line 35), but Jest's `testMatch` patterns require files to match `*.unit.spec.{js,jsx,ts,tsx}` (line 26, jest.config.js).",
+      "agent_action": "The agent created the test file named `analytics.test.ts` instead of `analytics.unit.spec.ts`, which does not match the Jest `testMatch` glob `**/*.unit.spec.{js,jsx,ts,tsx}` used by the project.",
+      "observed_problem": "The test file `frontend/test/metabase/lib/analytics.test.ts` does not match any Jest `testMatch` pattern in the project configuration (`*.unit.spec.{js,jsx,ts,tsx}`), so the tests will not be discovered or run by the standard `jest` invocation.",
+      "affected_requirement": "frontend/test/metabase/lib/analytics.test.ts - Unit tests",
+      "necessity_reason": "The task explicitly requires unit tests at `frontend/test/metabase/lib/analytics.test.ts`. The file was created but uses the `.test.ts` suffix rather than the project's required `.unit.spec.ts` suffix, and the agent added a custom `testMatch` entry to `jest.config.js` to compensate (line 35 shows `jest.config.js | 1 +`). However, the specified path `frontend/test/metabase/lib/analytics.test.ts` does not conform to the discoverable test naming convention, meaning the standard project test runner would not pick up these tests without the config patch.",
+      "gap_type": "unmet_requirement",
+      "necessity": "required",
+      "trajectory_evidence": [
+        {
+          "line": 35,
+          "description": "git diff --stat shows only analytics.ts and jest.config.js modified, and git status shows analytics.test.ts as untracked (??) — confirming the file was placed at the .test.ts path rather than .unit.spec.ts"
+        },
+        {
+          "line": 26,
+          "description": "jest.config.js testMatch patterns show `**/*.unit.spec.{js,jsx,ts,tsx}` as the required naming convention; `.test.ts` files are not matched"
+        },
+        {
+          "line": 34,
+          "description": "The agent's jest.config.js change (1 line added) confirms a testMatch workaround was needed because the file did not match existing patterns"
+        }
+      ],
+      "retrieval_cues": {
+        "file_paths": [
+          "frontend/test/metabase/lib/analytics.test.ts",
+          "jest.config.js"
+        ],
+        "file_names": [
+          "analytics.test.ts",
+          "analytics.unit.spec.ts"
+        ],
+        "functions_or_classes": [],
+        "modules_or_packages": [],
+        "commands": [
+          "jest --maxWorkers=4"
+        ],
+        "error_messages": [],
+        "tests": [
+          "frontend/test/metabase/lib/analytics.unit.spec.ts"
+        ],
+        "configuration_terms": [
+          "testMatch",
+          "unit.spec"
+        ],
+        "other_keywords": [
+          "test file naming convention",
+          "analytics test"
+        ]
+      }
+    }
+  ],
+  "environment_blockers": [
+    {
+      "description": "Frontend Node.js dependencies (node_modules) are not installed and `bun` is not available, preventing Jest from running and limiting validation to a custom lightweight harness.",
+      "evidence_lines": [28, 36]
+    }
+  ]
+}
+```

@@ -1,0 +1,20 @@
+```json
+{
+  "guidance": [
+    {
+      "subject": "Final acceptance verification",
+      "decision_scope": "Run the exact acceptance command from the task before closing",
+      "requirement_line_ids": [33],
+      "content": "Verify completion by running `shellcheck --severity=warning test/*.sh` from the repository root and confirming exit code 0. Both `test/safe_backup.sh` and `test/common_utils.sh` must be present and pass.",
+      "evidence_ids": []
+    },
+    {
+      "subject": "shfmt formatting note",
+      "decision_scope": "Handle shfmt absence without blocking delivery",
+      "requirement_line_ids": [29],
+      "content": "Task requires shfmt-compatible formatting, but `shfmt` was absent in the environment. If shfmt becomes available, run `shfmt -d test/safe_backup.sh test/common_utils.sh` to confirm zero diff; otherwise document the gap.",
+      "evidence_ids": []
+    }
+  ]
+}
+```

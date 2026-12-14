@@ -1,0 +1,127 @@
+{
+  "task_id": "springboot-tdd",
+  "condition": "rgkp",
+  "commit": "edf4db28affcc4741c79850a3d95bc3f177b5ff9",
+  "image": "zhangyiiiiii/swe-skills-bench-jvm",
+  "image_info": {
+    "id": "sha256:ff50205d6692184b5e0516e6e74637a94d590311f861b22dddab9c2cf7bb8355",
+    "repo_digests": [
+      "zhangyiiiiii/swe-skills-bench-jvm@sha256:ff50205d6692184b5e0516e6e74637a94d590311f861b22dddab9c2cf7bb8355"
+    ],
+    "architecture": "amd64"
+  },
+  "workspace": "/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/restored_v2/rgkp/springboot-tdd",
+  "execution_complete": true,
+  "screening_verdict": "UNVERIFIED",
+  "final_verdict": "NOT_ADJUDICATED",
+  "checks": [
+    {
+      "criterion": "required_path:src/main/java/org/springframework/samples/petclinic/owner/WeightRecord.java",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "required_path:src/main/java/org/springframework/samples/petclinic/owner/WeightRecordRepository.java",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "required_path:src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "required_path:src/main/resources/db/h2",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "documented_command_1",
+      "status": "UNVERIFIED",
+      "detail": "Command failed or unavailable; inspect logs and distinguish infrastructure from implementation",
+      "kind": "execution_evidence",
+      "command": {
+        "argv": [
+          "./mvnw",
+          "-o",
+          "compile"
+        ],
+        "cwd": "/work",
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "\nwget: Failed to fetch https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.12/apache-maven-3.9.12-bin.tar.gz\n"
+      }
+    },
+    {
+      "criterion": "remaining_core_requirements",
+      "status": "UNVERIFIED",
+      "detail": "Independent endpoint tests with H2 fixture for 201/404/400 and date ordering; verify positive weight and schema.",
+      "kind": "coverage_gap"
+    }
+  ],
+  "evidence": {
+    "tracked_diff_bytes": 4605,
+    "untracked_files": 3,
+    "omitted_untracked": [],
+    "truncated": false,
+    "binary_diff_present": false,
+    "ignored_files_not_collected": true,
+    "benchmark_verifier_executed": false,
+    "judge_api_executed": false
+  },
+  "patch_sha256": "08de7d7f0da0ced1d55fba92af071863c1b03d987adf35594c32400079162f14",
+  "no_diff": false,
+  "source_patch_hash_verified": true,
+  "replayed_patch_sha": "08de7d7f0da0ced1d55fba92af071863c1b03d987adf35594c32400079162f14",
+  "patch_byte_identical": true,
+  "patch_content_verified": true,
+  "restored_status": " M src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java\n M src/main/resources/db/h2/schema.sql\n?? src/main/java/org/springframework/samples/petclinic/owner/WeightRecord.java\n?? src/main/java/org/springframework/samples/petclinic/owner/WeightRecordDto.java\n?? src/main/java/org/springframework/samples/petclinic/owner/WeightRecordRepository.java\n",
+  "status": "SCREENED",
+  "docker_command": [
+    "docker",
+    "run",
+    "--rm",
+    "--name",
+    "rgkp-offline-601b8ce151474884",
+    "--pull=never",
+    "--platform",
+    "linux/amd64",
+    "--network",
+    "none",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--read-only",
+    "--pids-limit",
+    "256",
+    "--memory",
+    "4g",
+    "--cpus",
+    "2",
+    "--init",
+    "--user",
+    "502:20",
+    "--tmpfs",
+    "/tmp:rw,exec,nosuid,nodev,size=1g",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/validation_runs/springboot-tdd-scwrgnr_/work,dst=/work",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation_v1,dst=/validator,readonly",
+    "--workdir",
+    "/work",
+    "--entrypoint",
+    "/bin/sh",
+    "sha256:ff50205d6692184b5e0516e6e74637a94d590311f861b22dddab9c2cf7bb8355",
+    "-c",
+    "exec env -i PATH=\"$PATH\" HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 python3 -I -B /validator/worker.py \"$1\"",
+    "offline-validation",
+    "springboot-tdd"
+  ],
+  "container_exit_code": 0,
+  "container_stderr": ""
+}

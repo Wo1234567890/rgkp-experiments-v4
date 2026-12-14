@@ -1,0 +1,36 @@
+{
+  "input": {
+    "question": "A developer is implementing logic to translate a notification model's `send_condition` field into the alert API's `alert_condition` string. Based on the existing codebase, which translation is correct?",
+    "options": {
+      "A": "send_condition :has_result → \"rows\"; send_condition :goal_above → \"goal\"",
+      "B": "send_condition :row_count → \"rows\"; send_condition :goal_met → \"goal\"",
+      "C": "send_condition :has_rows → \"rows\"; send_condition :goal_above → \"goal\"",
+      "D": "send_condition :has_result → \"goal\"; send_condition :goal_above → \"rows\""
+    }
+  },
+  "model": "gpt-6.1-terra",
+  "provider": "openai",
+  "reasoning_effort": "medium",
+  "raw_response": "A",
+  "answer": "A",
+  "valid": true,
+  "stop_reason": "end_turn",
+  "response_status": "completed",
+  "wall_time_sec": 1.2978550409898162,
+  "usage": {
+    "input_tokens": 188,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 35,
+    "output_tokens_details": {
+      "reasoning_tokens": 28
+    },
+    "total_tokens": 223
+  }
+}

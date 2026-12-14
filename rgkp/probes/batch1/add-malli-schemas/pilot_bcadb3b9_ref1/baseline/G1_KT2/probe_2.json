@@ -1,0 +1,75 @@
+{
+  "input": {
+    "question": "A developer needs to add a Malli schema for a `card_id` field that must be a positive integer inside a [:map ...] schema in a Metabase API endpoint. Which `metabase.util.malli.schema` type should they use?",
+    "options": {
+      "A": "ms/NonNegativeInt",
+      "B": "ms/IntGreaterThanOrEqualToOne",
+      "C": "ms/IntGreaterThanZero",
+      "D": "ms/PositiveInt"
+    }
+  },
+  "model": "gpt-6.1-terra",
+  "provider": "openai",
+  "reasoning_effort": "medium",
+  "raw_response": "D",
+  "answer": "D",
+  "valid": true,
+  "stop_reason": "end_turn",
+  "response_status": "completed",
+  "wall_time_sec": 5.320069833018351,
+  "usage": {
+    "input_tokens": 147,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 278,
+    "output_tokens_details": {
+      "reasoning_tokens": 271
+    },
+    "total_tokens": 425
+  },
+  "attempt_count": 1,
+  "attempts": [
+    {
+      "input": {
+        "question": "A developer needs to add a Malli schema for a `card_id` field that must be a positive integer inside a [:map ...] schema in a Metabase API endpoint. Which `metabase.util.malli.schema` type should they use?",
+        "options": {
+          "A": "ms/NonNegativeInt",
+          "B": "ms/IntGreaterThanOrEqualToOne",
+          "C": "ms/IntGreaterThanZero",
+          "D": "ms/PositiveInt"
+        }
+      },
+      "model": "gpt-6.1-terra",
+      "provider": "openai",
+      "reasoning_effort": "medium",
+      "raw_response": "D",
+      "answer": "D",
+      "valid": true,
+      "stop_reason": "end_turn",
+      "response_status": "completed",
+      "wall_time_sec": 5.320069833018351,
+      "usage": {
+        "input_tokens": 147,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          }
+        },
+        "output_tokens": 278,
+        "output_tokens_details": {
+          "reasoning_tokens": 271
+        },
+        "total_tokens": 425
+      }
+    }
+  ]
+}

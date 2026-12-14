@@ -1,0 +1,61 @@
+{
+  "task_id": "bash-defensive-patterns",
+  "status": "fail",
+  "execution_complete": true,
+  "patch_sha256": "c226680a8ff936a0b4d636354c40e175d688fdc23bb8cc34721956e6d5303b0d",
+  "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+  "commit": "cd41f794383b6159757575c9debbf198426b21aa",
+  "replayed_patch_sha": "c226680a8ff936a0b4d636354c40e175d688fdc23bb8cc34721956e6d5303b0d",
+  "patch_byte_identical": true,
+  "patch_content_verified": true,
+  "restored_status": "?? test/common_utils.sh\n?? test/safe_backup.sh\n",
+  "verifier_sha256": {
+    "test_bash_defensive_patterns.py": "dc0c9384b1242e414c4a68ffd5ecce306e05a29def2b97938aeed16caca8cb19",
+    "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+  },
+  "evaluation_config": [
+    {
+      "level": "L2",
+      "method": "unit_test",
+      "enabled": true,
+      "params": {
+        "test_command": "python -m pytest /workspace/tests/test_bash_defensive_patterns.py -v --tb=short",
+        "min_pass_rate": 1.0,
+        "timeout": 600
+      }
+    }
+  ],
+  "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+  "evaluation": {
+    "instance_id": "batch1/bash-defensive-patterns",
+    "status": "fail",
+    "passed": false,
+    "checks": [
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_bash_defensive_patterns.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 600
+        },
+        "command": "python -m pytest /workspace/tests/test_bash_defensive_patterns.py -v --tb=short --junitxml=/tmp/rgkp-53b9d854c93a4a9787c34059010a7bd0.xml",
+        "exit_code": 1,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace\nplugins: anyio-4.12.1\ncollecting ... collected 5 items\n\n../tests/test_bash_defensive_patterns.py::test_required_scripts_exist PASSED [ 20%]\n../tests/test_bash_defensive_patterns.py::test_safe_backup_defensive_settings PASSED [ 40%]\n../tests/test_bash_defensive_patterns.py::test_common_utils_features PASSED [ 60%]\n../tests/test_bash_defensive_patterns.py::test_required_scripts_are_valid_bash PASSED [ 80%]\n../tests/test_bash_defensive_patterns.py::test_required_scripts_pass_shellcheck FAILED [100%]\n\n=================================== FAILURES ===================================\n____________________ test_required_scripts_pass_shellcheck _____________________\n../tests/test_bash_defensive_patterns.py:88: in test_required_scripts_pass_shellcheck\n    assert result.returncode == 0, (\nE   AssertionError: shellcheck failed:\nE     \nE     In test/safe_backup.sh line 11:\nE     declare -r SCRIPT_NAME=\"$(basename \"${BASH_SOURCE[0]}\")\"\nE                ^---------^ SC2155 (warning): Declare and assign separately to avoid masking return values.\nE     \nE     \nE     In test/safe_backup.sh line 15:\nE     declare -i MAX_BACKUP_SIZE=0\nE                ^-------------^ SC2034 (warning): MAX_BACKUP_SIZE appears unused. Verify use (or export if used externally).\nE     \nE     \nE     In test/safe_backup.sh line 182:\nE     \t\t\t\tLOG_LEVEL=$LOG_INFO\nE                                     ^-------^ SC2034 (warning): LOG_LEVEL appears unused. Verify use (or export if used externally).\nE     \nE     \nE     In test/common_utils.sh line 13:\nE     declare -r LOG_ERROR=1\nE                ^-------^ SC2034 (warning): LOG_ERROR appears unused. Verify use (or export if used externally).\nE     \nE     \nE     In test/common_utils.sh line 102:\nE     \t\t\t\tARG_NAME=\"$OPTARG\"\nE                                     ^------^ SC2034 (warning): ARG_NAME appears unused. Verify use (or export if used externally).\nE     \nE     \nE     In test/common_utils.sh line 105:\nE     \t\t\t\tARG_VERBOSE=1\nE                                     ^---------^ SC2034 (warning): ARG_VERBOSE appears unused. Verify use (or export if used externally).\nE     \nE     \nE     In test/common_utils.sh line 108:\nE     \t\t\t\tARG_DRY_RUN=1\nE                                     ^---------^ SC2034 (warning): ARG_DRY_RUN appears unused. Verify use (or export if used externally).\nE     \nE     For more information:\nE       https://www.shellcheck.net/wiki/SC2034 -- ARG_DRY_RUN appears unused. Verif...\nE       https://www.shellcheck.net/wiki/SC2155 -- Declare and assign separately to ...\nE     \nE     \nE   assert 1 == 0\nE    +  where 1 = CompletedProcess(args=['shellcheck', '--severity=warning', 'test/safe_backup.sh', 'test/common_utils.sh'], returncode=1, stdout='\\nIn test/safe_backup.sh line 11:\\ndeclare -r SCRIPT_NAME=\"$(basename \"${BASH_SOURCE[0]}\")\"\\n           ^---------^ SC2155 (warning): Declare and assign separately to avoid masking return values.\\n\\n\\nIn test/safe_backup.sh line 15:\\ndeclare -i MAX_BACKUP_SIZE=0\\n           ^-------------^ SC2034 (warning): MAX_BACKUP_SIZE appears unused. Verify use (or export if used externally).\\n\\n\\nIn test/safe_backup.sh line 182:\\n\\t\\t\\t\\tLOG_LEVEL=$LOG_INFO\\n                                ^-------^ SC2034 (warning): LOG_LEVEL appears unused. Verify use (or export if used externally).\\n\\n\\nIn test/common_utils.sh line 13:\\ndeclare -r LOG_ERROR=1\\n           ^-------^ SC2034 (warning): LOG_ERROR appears unused. Verify use (or export if used externally).\\n\\n\\nIn test/common_utils.sh line 102:\\n\\t\\t\\t\\tARG_NAME=\"$OPTARG\"\\n                                ^------^ SC2034 (warning): ARG_NAME appears unused. Verify use (or export if used externally).\\n\\n\\nIn test/common_utils.sh line 105:\\n\\t\\t\\t\\tARG_VERBOSE=1\\n                                ^---------^ SC2034 (warning): ARG_VERBOSE appears unused. Verify use (or export if used externally).\\n\\n\\nIn test/common_utils.sh line 108:\\n\\t\\t\\t\\tARG_DRY_RUN=1\\n                                ^---------^ SC2034 (warning): ARG_DRY_RUN appears unused. Verify use (or export if used externally).\\n\\nFor more information:\\n  https://www.shellcheck.net/wiki/SC2034 -- ARG_DRY_RUN appears unused. Verif...\\n  https://www.shellcheck.net/wiki/SC2155 -- Declare and assign separately to ...\\n', stderr='').returncode\n------ generated xml file: /tmp/rgkp-53b9d854c93a4a9787c34059010a7bd0.xml ------\n=========================== short test summary info ============================\nFAILED ../tests/test_bash_defensive_patterns.py::test_required_scripts_pass_shellcheck\n========================= 1 failed, 4 passed in 0.53s ==========================\n",
+        "stderr": "",
+        "status": "fail",
+        "passed": 4,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0,
+        "pass_rate": 0.8,
+        "min_pass_rate": 1.0
+      }
+    ],
+    "verifier_sha256": {
+      "test_bash_defensive_patterns.py": "dc0c9384b1242e414c4a68ffd5ecce306e05a29def2b97938aeed16caca8cb19",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    }
+  },
+  "offline_dependency_suspected": false
+}

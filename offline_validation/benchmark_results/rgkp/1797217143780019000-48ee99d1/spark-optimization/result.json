@@ -1,0 +1,86 @@
+{
+  "task_id": "spark-optimization",
+  "status": "not_evaluated",
+  "execution_complete": false,
+  "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+  "commit": "932f9f70d2e6b5495c80a6cc53397aa1343d342b",
+  "replayed_patch_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "patch_byte_identical": true,
+  "patch_content_verified": true,
+  "restored_status": "",
+  "verifier_sha256": {
+    "test_spark_optimization.py": "7dfd7240a6da3f3c58a9f7e1439c429d68c9efdde6ecd94a7bb218fb83c60943",
+    "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+  },
+  "evaluation_config": [
+    {
+      "level": "L1",
+      "method": "build_check",
+      "enabled": true,
+      "params": {
+        "build_command": "./build/mvn -DskipTests package",
+        "expected_exit_code": 0,
+        "timeout": 3600
+      }
+    },
+    {
+      "level": "L2",
+      "method": "unit_test",
+      "enabled": true,
+      "params": {
+        "test_command": "python -m pytest /workspace/tests/test_spark_optimization.py -v --tb=short",
+        "min_pass_rate": 1.0,
+        "timeout": 600
+      }
+    }
+  ],
+  "image_id": "sha256:ff50205d6692184b5e0516e6e74637a94d590311f861b22dddab9c2cf7bb8355",
+  "evaluation": {
+    "instance_id": "batch1/spark-optimization",
+    "status": "fail",
+    "passed": false,
+    "checks": [
+      {
+        "level": "L1",
+        "method": "build_check",
+        "params": {
+          "build_command": "./build/mvn -DskipTests package",
+          "expected_exit_code": 0,
+          "timeout": 3600
+        },
+        "command": "./build/mvn -DskipTests package",
+        "exit_code": 2,
+        "stdout": "Falling back to archive.apache.org to download Maven\nBad checksum from https://archive.apache.org/dist/maven/maven-3/3.9.14/binaries/apache-maven-3.9.14-bin.tar.gz.sha512\n",
+        "stderr": "exec: curl --retry 3 --silent --show-error -L https://archive.apache.org/dist/maven/maven-3/3.9.14/binaries/apache-maven-3.9.14-bin.tar.gz\ncurl: (6) Could not resolve host: archive.apache.org\ncurl: (6) Could not resolve host: archive.apache.org\ncurl: (6) Could not resolve host: archive.apache.org\ncurl: (6) Could not resolve host: archive.apache.org\nexec: curl --retry 3 --silent --show-error -L https://archive.apache.org/dist/maven/maven-3/3.9.14/binaries/apache-maven-3.9.14-bin.tar.gz.sha512\ncurl: (6) Could not resolve host: archive.apache.org\ncurl: (6) Could not resolve host: archive.apache.org\ncurl: (6) Could not resolve host: archive.apache.org\ncurl: (6) Could not resolve host: archive.apache.org\nVerifying checksum from /workspace/spark/build/apache-maven-3.9.14-bin.tar.gz.sha512\nshasum: /workspace/spark/build/apache-maven-3.9.14-bin.tar.gz.sha512: no properly formatted SHA checksum lines found\n",
+        "status": "fail"
+      },
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_spark_optimization.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 600
+        },
+        "command": "python -m pytest /workspace/tests/test_spark_optimization.py -v --tb=short --junitxml=/tmp/rgkp-d273fd1f700647c3a0b42791847ebede.xml",
+        "exit_code": 0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /bin/python\ncachedir: .pytest_cache\nrootdir: /workspace\nplugins: anyio-4.12.1\ncollecting ... collected 10 items\n\n../tests/test_spark_optimization.py::TestSparkOptimization::test_demo_script_exists PASSED [ 10%]\n../tests/test_spark_optimization.py::TestSparkOptimization::test_readme_exists PASSED [ 20%]\n../tests/test_spark_optimization.py::TestSparkOptimization::test_broadcast_join PASSED [ 30%]\n../tests/test_spark_optimization.py::TestSparkOptimization::test_caching_strategy PASSED [ 40%]\n../tests/test_spark_optimization.py::TestSparkOptimization::test_partitioning PASSED [ 50%]\n../tests/test_spark_optimization.py::TestSparkOptimization::test_predicate_pushdown PASSED [ 60%]\n../tests/test_spark_optimization.py::TestSparkOptimization::test_explain_plan PASSED [ 70%]\n../tests/test_spark_optimization.py::TestSparkOptimization::test_avoid_shuffle PASSED [ 80%]\n../tests/test_spark_optimization.py::TestSparkOptimization::test_spark_session_creation PASSED [ 90%]\n../tests/test_spark_optimization.py::TestSparkOptimization::test_python_demo_compiles PASSED [100%]\n\n------ generated xml file: /tmp/rgkp-d273fd1f700647c3a0b42791847ebede.xml ------\n============================== 10 passed in 0.36s ==============================\n",
+        "stderr": "",
+        "status": "pass",
+        "passed": 10,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "pass_rate": 1.0,
+        "min_pass_rate": 1.0
+      }
+    ],
+    "verifier_sha256": {
+      "test_spark_optimization.py": "7dfd7240a6da3f3c58a9f7e1439c429d68c9efdde6ecd94a7bb218fb83c60943",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    }
+  },
+  "offline_dependency_suspected": true,
+  "diagnostic_status": "fail"
+}

@@ -1,0 +1,73 @@
+{
+  "seed": 42,
+  "completed": [
+    "add-admin-api-endpoint",
+    "add-malli-schemas",
+    "analytics-events",
+    "analyze-ci",
+    "bash-defensive-patterns",
+    "bazel-build-optimization",
+    "changelog-automation",
+    "clojure-write",
+    "creating-financial-models",
+    "dbt-transformation-patterns",
+    "distributed-tracing",
+    "django-patterns",
+    "fix",
+    "github-actions-templates",
+    "gitlab-ci-patterns",
+    "gitops-workflow",
+    "grafana-dashboards",
+    "implementing-agent-modes",
+    "implementing-jsc-classes-zig",
+    "langsmith-fetch",
+    "linkerd-patterns",
+    "mcp-builder",
+    "nx-workspace-patterns",
+    "prometheus-configuration",
+    "rag-implementation",
+    "service-mesh-observability",
+    "spark-optimization",
+    "springboot-tdd",
+    "vector-index-tuning"
+  ],
+  "eligible": [
+    "istio-traffic-management",
+    "k8s-manifest-generator",
+    "llm-evaluation",
+    "prompt-engineering-patterns",
+    "python-anti-patterns",
+    "python-background-jobs",
+    "python-configuration",
+    "python-observability",
+    "python-packaging",
+    "python-performance-optimization",
+    "python-resilience",
+    "risk-metrics-calculation",
+    "security-review",
+    "similarity-search-patterns",
+    "slo-implementation",
+    "tdd-workflow",
+    "turborepo",
+    "v3-performance-optimization",
+    "xlsx"
+  ],
+  "excluded": [
+    {
+      "task": "add-uint-support",
+      "reason": "Embedded repository or known blocker"
+    }
+  ],
+  "selected": [
+    "prompt-engineering-patterns",
+    "istio-traffic-management",
+    "python-packaging",
+    "python-observability",
+    "xlsx",
+    "llm-evaluation",
+    "risk-metrics-calculation",
+    "k8s-manifest-generator",
+    "python-resilience",
+    "turborepo"
+  ]
+}

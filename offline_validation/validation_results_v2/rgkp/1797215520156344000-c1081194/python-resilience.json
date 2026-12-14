@@ -1,0 +1,140 @@
+{
+  "task_id": "python-resilience",
+  "condition": "rgkp",
+  "commit": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+  "image": "zhangyiiiiii/swe-skills-bench-python",
+  "image_info": {
+    "id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+    "repo_digests": [
+      "zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+    ],
+    "architecture": "amd64"
+  },
+  "workspace": "/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/restored_v2/rgkp/python-resilience",
+  "execution_complete": true,
+  "screening_verdict": "UNVERIFIED",
+  "final_verdict": "NOT_ADJUDICATED",
+  "checks": [
+    {
+      "criterion": "retry_connection_and_backoff",
+      "status": "PASS",
+      "detail": "Independent fixture; imports/ambiguous runtime errors are not automatically classified as failure",
+      "kind": "independent",
+      "command": {
+        "argv": [
+          "python3",
+          "-I",
+          "-c",
+          "import sys, os, traceback\nsys.path.insert(0, \"/work\")\nsys.path.insert(0, \"/work/src\")\ntry:\n    import httpx\n    from httpx._transports.resilient import ResilientTransport\n    from unittest.mock import patch\n    calls=[]\n    def handler(req):\n        calls.append(1)\n        if len(calls)<=3: raise httpx.ConnectError('offline test',request=req)\n        return httpx.Response(200,request=req)\n    with patch('time.sleep') as sleep:\n        with httpx.Client(transport=ResilientTransport(httpx.MockTransport(handler))) as c:\n            r=c.get('http://offline.invalid/')\n            assert r.status_code==200 and len(calls)==4, f'Expected three retries then success, got {len(calls)} calls'\n            assert [x.args[0] for x in sleep.call_args_list]==[1,2,4], 'Backoff differs from 1,2,4 seconds'\nexcept AssertionError as e:\n    print(\"INDEPENDENT_ASSERTION_FAILED:\", str(e), file=sys.stderr); sys.exit(42)\nexcept Exception:\n    traceback.print_exc(); sys.exit(43)\nelse:\n    print(\"INDEPENDENT_PROBE_COMPLETE\")\n"
+        ],
+        "cwd": "/work",
+        "exit_code": 0,
+        "stdout": "INDEPENDENT_PROBE_COMPLETE\n",
+        "stderr": "\n"
+      }
+    },
+    {
+      "criterion": "retry_timeout",
+      "status": "PASS",
+      "detail": "Independent fixture; imports/ambiguous runtime errors are not automatically classified as failure",
+      "kind": "independent",
+      "command": {
+        "argv": [
+          "python3",
+          "-I",
+          "-c",
+          "import sys, os, traceback\nsys.path.insert(0, \"/work\")\nsys.path.insert(0, \"/work/src\")\ntry:\n    import httpx\n    from httpx._transports.resilient import ResilientTransport\n    from unittest.mock import patch\n    calls=[]\n    def handler(req):\n        calls.append(1)\n        if len(calls)==1: raise httpx.ReadTimeout('offline test',request=req)\n        return httpx.Response(200,request=req)\n    with patch('time.sleep'):\n        with httpx.Client(transport=ResilientTransport(httpx.MockTransport(handler))) as c:\n            assert c.get('http://offline.invalid/').status_code==200 and len(calls)==2, 'Timeout retry failed'\nexcept AssertionError as e:\n    print(\"INDEPENDENT_ASSERTION_FAILED:\", str(e), file=sys.stderr); sys.exit(42)\nexcept Exception:\n    traceback.print_exc(); sys.exit(43)\nelse:\n    print(\"INDEPENDENT_PROBE_COMPLETE\")\n"
+        ],
+        "cwd": "/work",
+        "exit_code": 0,
+        "stdout": "INDEPENDENT_PROBE_COMPLETE\n",
+        "stderr": "\n"
+      }
+    },
+    {
+      "criterion": "circuit_breaker_open_and_recovery",
+      "status": "PASS",
+      "detail": "Independent fixture; imports/ambiguous runtime errors are not automatically classified as failure",
+      "kind": "independent",
+      "command": {
+        "argv": [
+          "python3",
+          "-I",
+          "-c",
+          "import sys, os, traceback\nsys.path.insert(0, \"/work\")\nsys.path.insert(0, \"/work/src\")\ntry:\n    import httpx\n    from httpx._transports.resilient import ResilientTransport, CircuitOpenError\n    from unittest.mock import patch\n    calls=[]\n    clock=[1000.0]\n    fail=[True]\n    def handler(req):\n        calls.append(1)\n        if fail[0]: raise httpx.ConnectError('offline test',request=req)\n        return httpx.Response(200,request=req)\n    # Exercise five exhausted requests, then verify no transport call while open.\n    with patch('time.sleep',return_value=None), patch('time.time',side_effect=lambda: clock[0]), patch('time.monotonic',side_effect=lambda: clock[0]):\n        with httpx.Client(transport=ResilientTransport(httpx.MockTransport(handler))) as c:\n            for _ in range(5):\n                try: c.get('http://offline.invalid/')\n                except CircuitOpenError: assert False, 'Circuit opened before five failed requests'\n                except httpx.ConnectError: pass\n                else: assert False, 'Final connection failure was not raised'\n            before=len(calls)\n            try: c.get('http://offline.invalid/')\n            except CircuitOpenError: pass\n            else: assert False, 'Circuit did not open after five failures'\n            assert len(calls)==before, 'Open circuit called underlying transport'\n            clock[0]+=29\n            try: c.get('http://offline.invalid/')\n            except CircuitOpenError: pass\n            else: assert False, 'Circuit recovered before cooldown elapsed'\n            clock[0]+=1\n            fail[0]=False\n            assert c.get('http://offline.invalid/').status_code==200, 'Recovery request failed'\n            assert c.get('http://offline.invalid/').status_code==200, 'Circuit did not allow next successful request'\n            assert len(calls)==before+2, 'Unexpected calls during recovery'\nexcept AssertionError as e:\n    print(\"INDEPENDENT_ASSERTION_FAILED:\", str(e), file=sys.stderr); sys.exit(42)\nexcept Exception:\n    traceback.print_exc(); sys.exit(43)\nelse:\n    print(\"INDEPENDENT_PROBE_COMPLETE\")\n"
+        ],
+        "cwd": "/work",
+        "exit_code": 0,
+        "stdout": "INDEPENDENT_PROBE_COMPLETE\n",
+        "stderr": "\n"
+      }
+    },
+    {
+      "criterion": "remaining_core_requirements",
+      "status": "UNVERIFIED",
+      "detail": "Use mock transport and fake clock to test 5xx/connection retries, no 4xx retry, backoff and circuit threshold/recovery.",
+      "kind": "coverage_gap"
+    }
+  ],
+  "evidence": {
+    "tracked_diff_bytes": 0,
+    "untracked_files": 1,
+    "omitted_untracked": [],
+    "truncated": false,
+    "binary_diff_present": false,
+    "ignored_files_not_collected": true,
+    "benchmark_verifier_executed": false,
+    "judge_api_executed": false
+  },
+  "patch_sha256": "c059c39f8738b76f938522e98f89a0839b1e48cab3515535f65ed9ed664a5ec0",
+  "no_diff": false,
+  "source_patch_hash_verified": true,
+  "replayed_patch_sha": "c059c39f8738b76f938522e98f89a0839b1e48cab3515535f65ed9ed664a5ec0",
+  "patch_byte_identical": true,
+  "patch_content_verified": true,
+  "restored_status": "?? httpx/_transports/resilient.py\n",
+  "status": "SCREENED",
+  "docker_command": [
+    "docker",
+    "run",
+    "--rm",
+    "--name",
+    "rgkp-offline-e1f3811ac11c4ee2",
+    "--pull=never",
+    "--platform",
+    "linux/amd64",
+    "--network",
+    "none",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--read-only",
+    "--pids-limit",
+    "256",
+    "--memory",
+    "4g",
+    "--cpus",
+    "2",
+    "--init",
+    "--user",
+    "502:20",
+    "--tmpfs",
+    "/tmp:rw,exec,nosuid,nodev,size=1g",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/validation_runs/python-resilience-e9qis1vy/work,dst=/work",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation_v2,dst=/validator,readonly",
+    "--workdir",
+    "/work",
+    "--entrypoint",
+    "/bin/sh",
+    "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+    "-c",
+    "exec env -i PATH=\"$PATH\" HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 python3 -I -B /validator/worker.py \"$1\"",
+    "offline-validation",
+    "python-resilience"
+  ],
+  "container_exit_code": 0,
+  "container_stderr": ""
+}

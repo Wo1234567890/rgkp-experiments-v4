@@ -1,0 +1,36 @@
+{
+  "input": {
+    "question": "A developer needs to validate `alert_condition` in a new alert endpoint using the shared schema from the pulse models namespace. Which schema definition matches what is already established in that namespace?",
+    "options": {
+      "A": "`[:enum \"rows\" \"goal\" \"progress\"]`",
+      "B": "`[:or :string :keyword]`",
+      "C": "`[:enum \"rows\" \"goal\"]`",
+      "D": "`ms/NonBlankString`"
+    }
+  },
+  "model": "gpt-6.1-terra",
+  "provider": "openai",
+  "reasoning_effort": "medium",
+  "raw_response": "C",
+  "answer": "C",
+  "valid": true,
+  "stop_reason": "end_turn",
+  "response_status": "completed",
+  "wall_time_sec": 5.102446582983248,
+  "usage": {
+    "input_tokens": 144,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 252,
+    "output_tokens_details": {
+      "reasoning_tokens": 245
+    },
+    "total_tokens": 396
+  }
+}

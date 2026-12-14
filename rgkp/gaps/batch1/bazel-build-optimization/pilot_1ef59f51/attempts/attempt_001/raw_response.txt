@@ -1,0 +1,6 @@
+```json
+{
+  "execution_gaps": [],
+  "environment_blockers": []
+}
+```

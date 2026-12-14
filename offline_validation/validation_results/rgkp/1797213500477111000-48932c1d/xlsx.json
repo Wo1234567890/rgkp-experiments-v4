@@ -1,0 +1,110 @@
+{
+  "task_id": "xlsx",
+  "condition": "rgkp",
+  "commit": "c55988e4904d4337ce4c35ab8b7dc305bca9de23",
+  "image": "zhangyiiiiii/swe-skills-bench-python",
+  "image_info": {
+    "id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+    "repo_digests": [
+      "zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+    ],
+    "architecture": "amd64"
+  },
+  "workspace": "/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/restored_v2/rgkp/xlsx",
+  "execution_complete": false,
+  "screening_verdict": "UNVERIFIED",
+  "final_verdict": "NOT_ADJUDICATED",
+  "checks": [
+    {
+      "criterion": "required_path:openpyxl/utils/report_engine.py",
+      "status": "UNVERIFIED",
+      "detail": "Absent from restored snapshot; ignored artifacts or equivalent repository path unresolved",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "workbook_generation_fixture",
+      "status": "UNVERIFIED",
+      "detail": "Independent fixture; imports/ambiguous runtime errors are not automatically classified as failure",
+      "kind": "independent",
+      "command": {
+        "argv": [
+          "python3",
+          "-I",
+          "-c",
+          "import sys, os, traceback\nsys.path.insert(0, \"/work\")\nsys.path.insert(0, \"/work/src\")\ntry:\n    import tempfile, pathlib, zipfile\n    from openpyxl.utils.report_engine import generate_sales_report\n    from openpyxl import load_workbook\n    with tempfile.TemporaryDirectory() as d:\n        p=pathlib.Path(d)/'report.xlsx'\n        generate_sales_report([{'month':'2025-01','product':'A','amount':100},{'month':'2025-02','product':'A','amount':80},{'month':'2025-03','product':'A','amount':120}],str(p))\n        assert p.is_file(), 'Workbook not created'\n        w=load_workbook(str(p)); assert len(w.worksheets)>=3, 'Required three sheets missing'\n        formulas=[str(c.value).upper() for r in w.worksheets[0].iter_rows() for c in r if c.data_type=='f']\n        assert any('SUM(' in f for f in formulas) and any('AVERAGE(' in f for f in formulas),'Summary formulas missing'\n        with zipfile.ZipFile(p) as z:\n            sheets=[z.read(n) for n in z.namelist() if n.startswith('xl/worksheets/sheet') and n.endswith('.xml')]\n            assert any(b'conditionalFormatting' in x for x in sheets),'Conditional formatting missing'\n            charts=[z.read(n) for n in z.namelist() if n.startswith('xl/charts/chart') and n.endswith('.xml')]\n            assert any(b'lineChart' in x for x in charts),'Line chart missing'\nexcept AssertionError as e:\n    print(\"INDEPENDENT_ASSERTION_FAILED:\", str(e), file=sys.stderr); sys.exit(42)\nexcept Exception:\n    traceback.print_exc(); sys.exit(43)\nelse:\n    print(\"INDEPENDENT_PROBE_COMPLETE\")\n"
+        ],
+        "cwd": "/work",
+        "exit_code": 43,
+        "stdout": "",
+        "stderr": "\n/work/openpyxl/worksheet/worksheet.py:201: SyntaxWarning: invalid escape sequence '\\d'\n  sheet_title_regex=re.compile(\"(?P<title>%s)(?P<count>\\d?),?\" % value)\n/work/openpyxl/cell/cell.py:64: SyntaxWarning: invalid escape sequence '\\d'\n  COORD_RE = re.compile('^[$]?([A-Z]+)[$]?(\\d+)$')\n/work/openpyxl/cell/cell.py:65: SyntaxWarning: invalid escape sequence '\\d'\n  ABSOLUTE_RE = re.compile('^[$]?([A-Z]+)[$]?(\\d+)(:[$]?([A-Z]+)[$]?(\\d+))?$')\n/work/openpyxl/date_time.py:51: SyntaxWarning: invalid escape sequence '\\d'\n  W3CDTF_REGEX = re.compile('(\\d{4})-(\\d{2})-(\\d{2})T(\\d{2}):(\\d{2}):(\\d{2})(.(\\d{2}))?Z?')\nTraceback (most recent call last):\n  File \"<string>\", line 6, in <module>\n  File \"/work/openpyxl/__init__.py\", line 39, in <module>\n    from openpyxl.workbook import Workbook\n  File \"/work/openpyxl/workbook/__init__.py\", line 25, in <module>\n    from .workbook import *\n  File \"/work/openpyxl/workbook/workbook.py\", line 34, in <module>\n    from openpyxl.worksheet import Worksheet\n  File \"/work/openpyxl/worksheet/__init__.py\", line 25, in <module>\n    from .worksheet import *\n  File \"/work/openpyxl/worksheet/worksheet.py\", line 32, in <module>\n    import openpyxl.cell\n  File \"/work/openpyxl/cell/__init__.py\", line 25, in <module>\n    from .cell import *\n  File \"/work/openpyxl/cell/cell.py\", line 47, in <module>\n    from openpyxl.date_time import (\n  File \"/work/openpyxl/date_time.py\", line 34, in <module>\n    from jdcal import (\nModuleNotFoundError: No module named 'jdcal'\n"
+      }
+    },
+    {
+      "criterion": "remaining_core_requirements",
+      "status": "UNVERIFIED",
+      "detail": "Generate independent workbook fixture; inspect sheets, formulas, conditional formatting, chart ranges and axis titles; formula recalculation/rendering may need spreadsheet engine.",
+      "kind": "coverage_gap"
+    }
+  ],
+  "evidence": {
+    "tracked_diff_bytes": 0,
+    "untracked_files": 0,
+    "omitted_untracked": [],
+    "truncated": false,
+    "binary_diff_present": false,
+    "ignored_files_not_collected": true,
+    "benchmark_verifier_executed": false,
+    "judge_api_executed": false
+  },
+  "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "no_diff": true,
+  "source_patch_hash_verified": false,
+  "replayed_patch_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "patch_byte_identical": true,
+  "patch_content_verified": true,
+  "restored_status": "",
+  "status": "SCREENED",
+  "docker_command": [
+    "docker",
+    "run",
+    "--rm",
+    "--name",
+    "rgkp-offline-c175ad4ee1984757",
+    "--pull=never",
+    "--platform",
+    "linux/amd64",
+    "--network",
+    "none",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--read-only",
+    "--pids-limit",
+    "256",
+    "--memory",
+    "4g",
+    "--cpus",
+    "2",
+    "--init",
+    "--user",
+    "502:20",
+    "--tmpfs",
+    "/tmp:rw,exec,nosuid,nodev,size=1g",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/validation_runs/xlsx-9np6mss2/work,dst=/work",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation_v1,dst=/validator,readonly",
+    "--workdir",
+    "/work",
+    "--entrypoint",
+    "/bin/sh",
+    "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+    "-c",
+    "exec env -i PATH=\"$PATH\" HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 python3 -I -B /validator/worker.py \"$1\"",
+    "offline-validation",
+    "xlsx"
+  ],
+  "container_exit_code": 0,
+  "container_stderr": ""
+}

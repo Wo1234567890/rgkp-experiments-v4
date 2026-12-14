@@ -1,0 +1,31 @@
+{
+  "instance_id": "batch1/risk-metrics-calculation",
+  "status": "fail",
+  "passed": false,
+  "checks": [
+    {
+      "level": "L2",
+      "method": "unit_test",
+      "params": {
+        "test_command": "python -m pytest /workspace/tests/test_risk_metrics_calculation.py -v --tb=short",
+        "min_pass_rate": 1.0,
+        "timeout": 300
+      },
+      "command": "python -m pytest /workspace/tests/test_risk_metrics_calculation.py -v --tb=short --junitxml=/tmp/rgkp-91b6363c3d0648ab99dbf00b2000e710.xml",
+      "exit_code": 1,
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace\nplugins: anyio-4.12.1\ncollecting ... collected 10 items\n\n../tests/test_risk_metrics_calculation.py::TestRiskMetricsCalculation::test_demo_script_exists PASSED [ 10%]\n../tests/test_risk_metrics_calculation.py::TestRiskMetricsCalculation::test_demo_script_compiles PASSED [ 20%]\n../tests/test_risk_metrics_calculation.py::TestRiskMetricsCalculation::test_demo_script_runs FAILED [ 30%]\n../tests/test_risk_metrics_calculation.py::TestRiskMetricsCalculation::test_demo_produces_output FAILED [ 40%]\n../tests/test_risk_metrics_calculation.py::TestRiskMetricsCalculation::test_sharpe_ratio_in_source PASSED [ 50%]\n../tests/test_risk_metrics_calculation.py::TestRiskMetricsCalculation::test_max_drawdown_in_source PASSED [ 60%]\n../tests/test_risk_metrics_calculation.py::TestRiskMetricsCalculation::test_sortino_ratio_in_source PASSED [ 70%]\n../tests/test_risk_metrics_calculation.py::TestRiskMetricsCalculation::test_calmar_ratio_in_source PASSED [ 80%]\n../tests/test_risk_metrics_calculation.py::TestRiskMetricsCalculation::test_output_contains_numeric_metrics SKIPPED [ 90%]\n../tests/test_risk_metrics_calculation.py::TestRiskMetricsCalculation::test_output_or_file_has_json_csv PASSED [100%]\n\n=================================== FAILURES ===================================\n_______________ TestRiskMetricsCalculation.test_demo_script_runs _______________\n../tests/test_risk_metrics_calculation.py:51: in test_demo_script_runs\n    assert result.returncode == 0, f\"Demo failed:\\n{result.stderr}\"\nE   AssertionError: Demo failed:\nE     Traceback (most recent call last):\nE       File \"/workspace/pyfolio/examples/risk_metrics_demo.py\", line 14, in <module>\nE         import numpy as np\nE     ModuleNotFoundError: No module named 'numpy'\nE     \nE   assert 1 == 0\nE    +  where 1 = CompletedProcess(args=['python', 'examples/risk_metrics_demo.py'], returncode=1, stdout='', stderr='Traceback (most recent call last):\\n  File \"/workspace/pyfolio/examples/risk_metrics_demo.py\", line 14, in <module>\\n    import numpy as np\\nModuleNotFoundError: No module named \\'numpy\\'\\n').returncode\n_____________ TestRiskMetricsCalculation.test_demo_produces_output _____________\n../tests/test_risk_metrics_calculation.py:62: in test_demo_produces_output\n    assert len(result.stdout.strip()) > 0, \"Demo produced no output\"\nE   AssertionError: Demo produced no output\nE   assert 0 > 0\nE    +  where 0 = len('')\nE    +    where '' = <built-in method strip of str object at 0xb3b3f0>()\nE    +      where <built-in method strip of str object at 0xb3b3f0> = ''.strip\nE    +        where '' = CompletedProcess(args=['python', 'examples/risk_metrics_demo.py'], returncode=1, stdout='', stderr='Traceback (most recent call last):\\n  File \"/workspace/pyfolio/examples/risk_metrics_demo.py\", line 14, in <module>\\n    import numpy as np\\nModuleNotFoundError: No module named \\'numpy\\'\\n').stdout\n------ generated xml file: /tmp/rgkp-91b6363c3d0648ab99dbf00b2000e710.xml ------\n=========================== short test summary info ============================\nFAILED ../tests/test_risk_metrics_calculation.py::TestRiskMetricsCalculation::test_demo_script_runs\nFAILED ../tests/test_risk_metrics_calculation.py::TestRiskMetricsCalculation::test_demo_produces_output\n==================== 2 failed, 7 passed, 1 skipped in 0.38s ====================\n",
+      "stderr": "",
+      "status": "fail",
+      "passed": 7,
+      "failed": 2,
+      "errors": 0,
+      "skipped": 1,
+      "pass_rate": 0.7777777777777778,
+      "min_pass_rate": 1.0
+    }
+  ],
+  "verifier_sha256": {
+    "test_risk_metrics_calculation.py": "2c434204a6be521845e8c0fc322741153735332071ccc28a77ca09686d9ac4ae",
+    "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+  }
+}

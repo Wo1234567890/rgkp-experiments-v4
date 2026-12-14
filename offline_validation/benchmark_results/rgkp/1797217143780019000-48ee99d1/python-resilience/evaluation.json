@@ -1,0 +1,31 @@
+{
+  "instance_id": "batch1/python-resilience",
+  "status": "pass",
+  "passed": true,
+  "checks": [
+    {
+      "level": "L2",
+      "method": "unit_test",
+      "params": {
+        "test_command": "python -m pytest /workspace/tests/test_python_resilience.py -v --tb=short",
+        "min_pass_rate": 1.0,
+        "timeout": 300
+      },
+      "command": "python -m pytest /workspace/tests/test_python_resilience.py -v --tb=short --junitxml=/tmp/rgkp-dff36a32ede34c29bca5d39c2c96796a.xml",
+      "exit_code": 0,
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace\nplugins: anyio-4.12.1\ncollecting ... collected 12 items\n\n../tests/test_python_resilience.py::TestPythonResilience::test_resilient_module_exists PASSED [  8%]\n../tests/test_python_resilience.py::TestPythonResilience::test_resilient_compiles PASSED [ 16%]\n../tests/test_python_resilience.py::TestPythonResilience::test_resilient_transport_class_exists PASSED [ 25%]\n../tests/test_python_resilience.py::TestPythonResilience::test_circuit_open_error_defined PASSED [ 33%]\n../tests/test_python_resilience.py::TestPythonResilience::test_retry_max_attempts_configured PASSED [ 41%]\n../tests/test_python_resilience.py::TestPythonResilience::test_exponential_backoff_defined PASSED [ 50%]\n../tests/test_python_resilience.py::TestPythonResilience::test_circuit_breaker_states PASSED [ 58%]\n../tests/test_python_resilience.py::TestPythonResilience::test_circuit_breaker_failure_threshold PASSED [ 66%]\n../tests/test_python_resilience.py::TestPythonResilience::test_circuit_breaker_cooldown PASSED [ 75%]\n../tests/test_python_resilience.py::TestPythonResilience::test_no_retry_on_4xx PASSED [ 83%]\n../tests/test_python_resilience.py::TestPythonResilience::test_import_resilient_transport PASSED [ 91%]\n../tests/test_python_resilience.py::TestPythonResilience::test_import_circuit_open_error PASSED [100%]\n\n------ generated xml file: /tmp/rgkp-dff36a32ede34c29bca5d39c2c96796a.xml ------\n============================== 12 passed in 0.40s ==============================\n",
+      "stderr": "",
+      "status": "pass",
+      "passed": 12,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "pass_rate": 1.0,
+      "min_pass_rate": 1.0
+    }
+  ],
+  "verifier_sha256": {
+    "test_python_resilience.py": "dac427fe07692d03d9d1fc92f83d9912198df9b56208207431cef0b9b8d94c13",
+    "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+  }
+}

@@ -1,0 +1,59 @@
+```json
+{
+  "execution_gaps": [
+    {
+      "gap_id": "G1",
+      "local_state": "The agent created the test file at `frontend/test/metabase/lib/analytics.test.ts` but the Jest config uses `testMatch` patterns that only match files ending in `.unit.spec.{js,jsx,ts,tsx}` or `.unit.spec.js`.",
+      "agent_action": "The agent created the test file as `analytics.test.ts` (not `analytics.unit.spec.ts`), which does not match the project's Jest `testMatch` patterns.",
+      "observed_problem": "The test file will not be discovered or executed by Jest because its filename suffix `.test.ts` does not satisfy the existing `testMatch` patterns (`*.unit.spec.js`, `*.unit.spec.{js,jsx,ts,tsx}`).",
+      "trajectory_evidence": [
+        {
+          "line": 19,
+          "description": "Jest config shows testMatch patterns require `*.unit.spec.{js,jsx,ts,tsx}` or `*.unit.spec.js`"
+        },
+        {
+          "line": 30,
+          "description": "File change recorded: the test file was added as `frontend/test/metabase/lib/analytics.test.ts`"
+        },
+        {
+          "line": 35,
+          "description": "git status confirms the new file is `frontend/test/metabase/lib/analytics.test.ts`, not `analytics.unit.spec.ts`"
+        }
+      ],
+      "retrieval_cues": {
+        "file_paths": [
+          "frontend/test/metabase/lib/analytics.test.ts",
+          "jest.config.js"
+        ],
+        "file_names": [
+          "analytics.test.ts",
+          "analytics.unit.spec.ts"
+        ],
+        "functions_or_classes": [],
+        "modules_or_packages": [],
+        "commands": [],
+        "error_messages": [],
+        "tests": [
+          "analytics.test.ts",
+          "analytics.unit.spec.ts"
+        ],
+        "configuration_terms": [
+          "testMatch",
+          "unit.spec"
+        ],
+        "other_keywords": []
+      },
+      "affected_requirement": "frontend/test/metabase/lib/analytics.test.ts - Unit tests",
+      "necessity_reason": "The task explicitly specifies the file to create as `frontend/test/metabase/lib/analytics.test.ts`. However, the agent created a file with this name that does not match the project's Jest `testMatch` patterns, which require `*.unit.spec.{js,jsx,ts,tsx}`. As a result the unit tests will not be run by the test runner, making the test file non-functional as a unit test.",
+      "gap_type": "incorrect_implementation",
+      "necessity": "required"
+    }
+  ],
+  "environment_blockers": [
+    {
+      "description": "Frontend Node/bun dependencies are not installed (`node_modules` absent, `bun` command not found), preventing Jest and full TypeScript project type-checking from running.",
+      "evidence_lines": [28, 36]
+    }
+  ]
+}
+```

@@ -1,0 +1,31 @@
+{
+  "instance_id": "batch1/python-background-jobs",
+  "status": "pass",
+  "passed": true,
+  "checks": [
+    {
+      "level": "L2",
+      "method": "unit_test",
+      "params": {
+        "test_command": "python -m pytest /workspace/tests/test_python_background_jobs.py -v --tb=short",
+        "min_pass_rate": 1.0,
+        "timeout": 300
+      },
+      "command": "python -m pytest /workspace/tests/test_python_background_jobs.py -v --tb=short --junitxml=/tmp/rgkp-7ffbf60af1c048db9e041721238afd51.xml",
+      "exit_code": 0,
+      "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace\nplugins: anyio-4.12.1\ncollecting ... collected 16 items\n\n../tests/test_python_background_jobs.py::TestPythonBackgroundJobs::test_tasks_file_exists PASSED [  6%]\n../tests/test_python_background_jobs.py::TestPythonBackgroundJobs::test_workflow_file_exists PASSED [ 12%]\n../tests/test_python_background_jobs.py::TestPythonBackgroundJobs::test_tasks_compiles PASSED [ 18%]\n../tests/test_python_background_jobs.py::TestPythonBackgroundJobs::test_workflow_compiles PASSED [ 25%]\n../tests/test_python_background_jobs.py::TestPythonBackgroundJobs::test_extract_audio_task_defined PASSED [ 31%]\n../tests/test_python_background_jobs.py::TestPythonBackgroundJobs::test_transcode_video_task_defined PASSED [ 37%]\n../tests/test_python_background_jobs.py::TestPythonBackgroundJobs::test_generate_thumbnail_task_defined PASSED [ 43%]\n../tests/test_python_background_jobs.py::TestPythonBackgroundJobs::test_bind_true_on_tasks PASSED [ 50%]\n../tests/test_python_background_jobs.py::TestPythonBackgroundJobs::test_update_state_used PASSED [ 56%]\n../tests/test_python_background_jobs.py::TestPythonBackgroundJobs::test_retry_configured PASSED [ 62%]\n../tests/test_python_background_jobs.py::TestPythonBackgroundJobs::test_max_retries_set PASSED [ 68%]\n../tests/test_python_background_jobs.py::TestPythonBackgroundJobs::test_chain_in_workflow PASSED [ 75%]\n../tests/test_python_background_jobs.py::TestPythonBackgroundJobs::test_signatures_in_workflow PASSED [ 81%]\n../tests/test_python_background_jobs.py::test_transcoding_test_file_exists PASSED [ 87%]\n../tests/test_python_background_jobs.py::test_exact_retry_and_progress_requirements PASSED [ 93%]\n../tests/test_python_background_jobs.py::test_exact_workflow_order_present PASSED [100%]\n\n------ generated xml file: /tmp/rgkp-7ffbf60af1c048db9e041721238afd51.xml ------\n============================== 16 passed in 0.20s ==============================\n",
+      "stderr": "",
+      "status": "pass",
+      "passed": 16,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "pass_rate": 1.0,
+      "min_pass_rate": 1.0
+    }
+  ],
+  "verifier_sha256": {
+    "test_python_background_jobs.py": "78246fddc22a2adff0426e7f612f1326ac3a2cdab77d96aff91f1365f296656e",
+    "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+  }
+}

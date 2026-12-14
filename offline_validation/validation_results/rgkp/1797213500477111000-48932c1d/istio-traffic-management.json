@@ -1,0 +1,197 @@
+{
+  "task_id": "istio-traffic-management",
+  "condition": "rgkp",
+  "commit": "f9e2236290e696a1ffae4c6c4e41ec3253fafb1e",
+  "image": "zhangyiiiiii/swe-skills-bench-python",
+  "image_info": {
+    "id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+    "repo_digests": [
+      "zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974"
+    ],
+    "architecture": "amd64"
+  },
+  "workspace": "/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/restored_v2/rgkp/istio-traffic-management",
+  "execution_complete": true,
+  "screening_verdict": "UNVERIFIED",
+  "final_verdict": "NOT_ADJUDICATED",
+  "checks": [
+    {
+      "criterion": "required_path:samples/canary-demo/virtual-service.yaml",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "syntax:samples/canary-demo/virtual-service.yaml",
+      "status": "PASS",
+      "detail": "Parser accepted",
+      "kind": "static"
+    },
+    {
+      "criterion": "required_path:samples/canary-demo/destination-rule.yaml",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "syntax:samples/canary-demo/destination-rule.yaml",
+      "status": "PASS",
+      "detail": "Parser accepted",
+      "kind": "static"
+    },
+    {
+      "criterion": "required_path:samples/canary-demo/gateway.yaml",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "syntax:samples/canary-demo/gateway.yaml",
+      "status": "PASS",
+      "detail": "Parser accepted",
+      "kind": "static"
+    },
+    {
+      "criterion": "required_path:samples/canary-demo/deployments.yaml",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "syntax:samples/canary-demo/deployments.yaml",
+      "status": "PASS",
+      "detail": "Parser accepted",
+      "kind": "static"
+    },
+    {
+      "criterion": "required_path:samples/canary-demo/verify.sh",
+      "status": "PASS",
+      "detail": "Present in restored snapshot",
+      "kind": "artifact"
+    },
+    {
+      "criterion": "syntax:samples/canary-demo/verify.sh",
+      "status": "PASS",
+      "detail": "Parser accepted",
+      "kind": "static",
+      "command": {
+        "argv": [
+          "bash",
+          "-n",
+          "samples/canary-demo/verify.sh"
+        ],
+        "cwd": "/work",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "\n"
+      }
+    },
+    {
+      "criterion": "structured_acceptance_probe",
+      "status": "PASS",
+      "detail": "Subset and traffic-split constraints checked",
+      "kind": "independent"
+    },
+    {
+      "criterion": "documented_command_1",
+      "status": "UNVERIFIED",
+      "detail": "Command failed or unavailable; inspect logs and distinguish infrastructure from implementation",
+      "kind": "execution_evidence",
+      "command": {
+        "argv": [
+          "istioctl",
+          "analyze",
+          "--use-kube=false",
+          "samples/canary-demo/"
+        ],
+        "cwd": "/work",
+        "exit_code": null,
+        "stderr": "Executable unavailable",
+        "stdout": ""
+      }
+    },
+    {
+      "criterion": "documented_command_2",
+      "status": "PASS",
+      "detail": "Exit 0",
+      "kind": "execution_evidence",
+      "command": {
+        "argv": [
+          "bash",
+          "samples/canary-demo/verify.sh"
+        ],
+        "cwd": "/work",
+        "exit_code": 0,
+        "stdout": "Verifying Istio canary deployment example...\n\n1. Checking VirtualService contains route specifications with weights...\n   ✓ VirtualService contains weight entries\n   ⚠ Weight percentages sum to 0% (stable: 0%, canary: 0%)\n\n2. Checking DestinationRule defines stable and canary subsets...\n   ✓ DestinationRule defines 'stable' subset\n   ✓ DestinationRule defines 'canary' subset\n\n3. Checking Deployment manifests contain required labels...\n   ✓ Found stable deployment with version: stable label\n   ✓ Found canary deployment with version: canary label\n\n4. Checking Gateway configuration...\n   ✓ Gateway resource found\n\n5. Running istioctl analyze on configuration...\n   ⚠ istioctl not found in PATH, skipping analyze validation\n     Install Istio tools to enable full validation\n\n✓ Canary deployment example verification complete!\n",
+        "stderr": "\n"
+      }
+    },
+    {
+      "criterion": "remaining_core_requirements",
+      "status": "UNVERIFIED",
+      "detail": "Verify route weights, references, stable/canary labels, service, retry/timeout and connection policies.",
+      "kind": "coverage_gap"
+    }
+  ],
+  "evidence": {
+    "tracked_diff_bytes": 0,
+    "untracked_files": 5,
+    "omitted_untracked": [],
+    "truncated": false,
+    "binary_diff_present": false,
+    "ignored_files_not_collected": true,
+    "benchmark_verifier_executed": false,
+    "judge_api_executed": false
+  },
+  "patch_sha256": "06043109f4251c1e4991b7ed1c3ac6b5d7e5448edb0c044b2af6284bc19cc4fd",
+  "no_diff": false,
+  "source_patch_hash_verified": true,
+  "replayed_patch_sha": "06043109f4251c1e4991b7ed1c3ac6b5d7e5448edb0c044b2af6284bc19cc4fd",
+  "patch_byte_identical": true,
+  "patch_content_verified": true,
+  "restored_status": "?? samples/canary-demo/deployments.yaml\n?? samples/canary-demo/destination-rule.yaml\n?? samples/canary-demo/gateway.yaml\n?? samples/canary-demo/verify.sh\n?? samples/canary-demo/virtual-service.yaml\n",
+  "status": "SCREENED",
+  "docker_command": [
+    "docker",
+    "run",
+    "--rm",
+    "--name",
+    "rgkp-offline-55fc8e2ecf47497b",
+    "--pull=never",
+    "--platform",
+    "linux/amd64",
+    "--network",
+    "none",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--read-only",
+    "--pids-limit",
+    "256",
+    "--memory",
+    "4g",
+    "--cpus",
+    "2",
+    "--init",
+    "--user",
+    "502:20",
+    "--tmpfs",
+    "/tmp:rw,exec,nosuid,nodev,size=1g",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation/validation_runs/istio-traffic-management-39o4nang/work,dst=/work",
+    "--mount",
+    "type=bind,src=/Users/ttal0464/Desktop/rgkp-experiments-v4/offline_validation_v1,dst=/validator,readonly",
+    "--workdir",
+    "/work",
+    "--entrypoint",
+    "/bin/sh",
+    "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+    "-c",
+    "exec env -i PATH=\"$PATH\" HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 python3 -I -B /validator/worker.py \"$1\"",
+    "offline-validation",
+    "istio-traffic-management"
+  ],
+  "container_exit_code": 0,
+  "container_stderr": ""
+}

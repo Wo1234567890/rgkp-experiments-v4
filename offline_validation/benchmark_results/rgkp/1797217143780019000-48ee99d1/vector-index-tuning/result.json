@@ -1,0 +1,86 @@
+{
+  "task_id": "vector-index-tuning",
+  "status": "not_evaluated",
+  "execution_complete": false,
+  "patch_sha256": "b1e060d7f7e0777147da97d97276c422bd4f226f13db45d1bcc041a4817e4af8",
+  "artifact_completeness": "UNKNOWN_IGNORED_FILES",
+  "commit": "0759009bd7ddf290170c930c70a722badd05aa7d",
+  "replayed_patch_sha": "b1e060d7f7e0777147da97d97276c422bd4f226f13db45d1bcc041a4817e4af8",
+  "patch_byte_identical": true,
+  "patch_content_verified": true,
+  "restored_status": "?? benchs/index_tuning_demo.py\n?? benchs/test_index_tuning_demo.py\n?? examples/index_tuning/QUICKSTART.md\n?? examples/index_tuning/README.md\n?? examples/index_tuning/STRUCTURE.md\n?? examples/index_tuning/__init__.py\n?? examples/index_tuning/custom_benchmark.py\n?? examples/index_tuning/example_flat_vs_ivf.py\n?? examples/index_tuning/example_hnsw_tuning.py\n?? examples/index_tuning/example_pq_compression.py\n",
+  "verifier_sha256": {
+    "test_vector_index_tuning.py": "edaec5b3ca1808fce712b9612d922255057f2d9612737701c9f7b031db4157b5",
+    "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+  },
+  "evaluation_config": [
+    {
+      "level": "L1",
+      "method": "build_check",
+      "enabled": true,
+      "params": {
+        "build_command": "cmake -B build && cmake --build build",
+        "expected_exit_code": 0,
+        "timeout": 1200
+      }
+    },
+    {
+      "level": "L2",
+      "method": "unit_test",
+      "enabled": true,
+      "params": {
+        "test_command": "python -m pytest /workspace/tests/test_vector_index_tuning.py -v --tb=short",
+        "min_pass_rate": 1.0,
+        "timeout": 300
+      }
+    }
+  ],
+  "image_id": "sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+  "evaluation": {
+    "instance_id": "batch1/vector-index-tuning",
+    "status": "fail",
+    "passed": false,
+    "checks": [
+      {
+        "level": "L1",
+        "method": "build_check",
+        "params": {
+          "build_command": "cmake -B build && cmake --build build",
+          "expected_exit_code": 0,
+          "timeout": 1200
+        },
+        "command": "cmake -B build && cmake --build build",
+        "exit_code": 1,
+        "stdout": "-- The CXX compiler identification is GNU 13.3.0\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/c++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Configuring incomplete, errors occurred!\n",
+        "stderr": "CMake Error at /usr/share/cmake-3.28/Modules/Internal/CMakeCUDAFindToolkit.cmake:104 (message):\n  Failed to find nvcc.\n\n  Compiler requires the CUDA toolkit.  Please set the CUDAToolkit_ROOT\n  variable.\nCall Stack (most recent call first):\n  /usr/share/cmake-3.28/Modules/CMakeDetermineCUDACompiler.cmake:89 (cmake_cuda_find_toolkit)\n  CMakeLists.txt:85 (enable_language)\n\n\n",
+        "status": "fail"
+      },
+      {
+        "level": "L2",
+        "method": "unit_test",
+        "params": {
+          "test_command": "python -m pytest /workspace/tests/test_vector_index_tuning.py -v --tb=short",
+          "min_pass_rate": 1.0,
+          "timeout": 300
+        },
+        "command": "python -m pytest /workspace/tests/test_vector_index_tuning.py -v --tb=short --junitxml=/tmp/rgkp-8e437696271048e2af7059a7d20f17cf.xml",
+        "exit_code": 1,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace\nplugins: anyio-4.12.1\ncollecting ... collected 10 items\n\n../tests/test_vector_index_tuning.py::TestVectorIndexTuning::test_tuning_script_exists PASSED [ 10%]\n../tests/test_vector_index_tuning.py::TestVectorIndexTuning::test_config_or_readme_exists PASSED [ 20%]\n../tests/test_vector_index_tuning.py::TestVectorIndexTuning::test_faiss_import PASSED [ 30%]\n../tests/test_vector_index_tuning.py::TestVectorIndexTuning::test_index_factory PASSED [ 40%]\n../tests/test_vector_index_tuning.py::TestVectorIndexTuning::test_parameter_sweep PASSED [ 50%]\n../tests/test_vector_index_tuning.py::TestVectorIndexTuning::test_training PASSED [ 60%]\n../tests/test_vector_index_tuning.py::TestVectorIndexTuning::test_search_operation PASSED [ 70%]\n../tests/test_vector_index_tuning.py::TestVectorIndexTuning::test_recall_metric PASSED [ 80%]\n../tests/test_vector_index_tuning.py::TestVectorIndexTuning::test_benchmark_timing PASSED [ 90%]\n../tests/test_vector_index_tuning.py::TestVectorIndexTuning::test_python_scripts_compile FAILED [100%]\n\n=================================== FAILURES ===================================\n______________ TestVectorIndexTuning.test_python_scripts_compile _______________\n../tests/test_vector_index_tuning.py:183: in test_python_scripts_compile\n    assert result.returncode == 0, f\"{fpath} compile error:\\n{result.stderr}\"\nE   AssertionError: /workspace/faiss/demos/index_pq_flat_separate_codes_from_codebook.py compile error:\nE       File \"/workspace/faiss/demos/index_pq_flat_separate_codes_from_codebook.py\", line 102\nE         !rm /tmp/ids.npy /tmp/codes.npy\nE         ^\nE     SyntaxError: invalid syntax\nE     \nE   assert 1 == 0\nE    +  where 1 = CompletedProcess(args=['python', '-m', 'py_compile', '/workspace/faiss/demos/index_pq_flat_separate_codes_from_codebook.py'], returncode=1, stdout='', stderr='  File \"/workspace/faiss/demos/index_pq_flat_separate_codes_from_codebook.py\", line 102\\n    !rm /tmp/ids.npy /tmp/codes.npy\\n    ^\\nSyntaxError: invalid syntax\\n').returncode\n------ generated xml file: /tmp/rgkp-8e437696271048e2af7059a7d20f17cf.xml ------\n=========================== short test summary info ============================\nFAILED ../tests/test_vector_index_tuning.py::TestVectorIndexTuning::test_python_scripts_compile\n========================= 1 failed, 9 passed in 26.73s =========================\n",
+        "stderr": "",
+        "status": "fail",
+        "passed": 9,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0,
+        "pass_rate": 0.9,
+        "min_pass_rate": 1.0
+      }
+    ],
+    "verifier_sha256": {
+      "test_vector_index_tuning.py": "edaec5b3ca1808fce712b9612d922255057f2d9612737701c9f7b031db4157b5",
+      "_dependency_utils.py": "a369df72df02d7eeb4dad3697a6962f8cc510079941876bfd121824485c8690b"
+    }
+  },
+  "offline_dependency_suspected": false,
+  "diagnostic_status": "fail"
+}

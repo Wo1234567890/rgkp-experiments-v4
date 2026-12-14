@@ -1,0 +1,30 @@
+{
+  "decisions": [
+    {
+      "source_id": "F1",
+      "accept": false,
+      "reason": "No allowed_evidence is provided for this unit, so there is no direct support for any technical claim—including that the specified commands exit 0, that tests pass, or that .bazelrc contains the described commented entries. Task lines alone describe requirements but cannot confirm runtime outcomes or file contents.",
+      "checks": {
+        "atomic": true,
+        "scope_match": true,
+        "necessary": true,
+        "task_consistent": true,
+        "direct_support": false
+      },
+      "support": []
+    },
+    {
+      "source_id": "F2",
+      "accept": false,
+      "reason": "No allowed_evidence is provided for this unit, so there is no direct support for any technical claim—including that all listed files exist, that src/BUILD.bazel contains a //src:main py_binary, that tests/BUILD.bazel contains a //tests:all test suite with at least one py_test, or that a hermetic Python toolchain is registered. Task lines state requirements but cannot serve as evidence that those files and targets actually exist.",
+      "checks": {
+        "atomic": false,
+        "scope_match": true,
+        "necessary": true,
+        "task_consistent": true,
+        "direct_support": false
+      },
+      "support": []
+    }
+  ]
+}

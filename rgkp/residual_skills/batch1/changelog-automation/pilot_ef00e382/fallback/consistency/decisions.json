@@ -1,0 +1,43 @@
+{
+  "decisions": [
+    {
+      "source_id": "F1",
+      "accept": false,
+      "reason": "No allowed_evidence is provided for this unit, so there is no direct support for any of the technical claims made: that the file uses key=value lines, that labels are comma-separated with no spaces, that ParserFile can parse it without raising, or that all listed keys are present. Task support alone cannot justify these new technical claims about file content and parser behaviour.",
+      "checks": {
+        "atomic": false,
+        "scope_match": true,
+        "necessary": true,
+        "task_consistent": true,
+        "direct_support": false
+      },
+      "support": []
+    },
+    {
+      "source_id": "F2",
+      "accept": false,
+      "reason": "No allowed_evidence is provided for this unit, so there is no direct support for the claim that argv_parser.rb registers both --config and --config-file on the same option block, nor for the specific ruby invocation command that is asserted to exit 0. Task line 43 only states the acceptance criterion ('validates') without supplying any implementation detail about argv_parser.rb.",
+      "checks": {
+        "atomic": true,
+        "scope_match": true,
+        "necessary": true,
+        "task_consistent": true,
+        "direct_support": false
+      },
+      "support": []
+    },
+    {
+      "source_id": "F3",
+      "accept": false,
+      "reason": "No allowed_evidence is provided for this unit, so there is no direct support for the claim that examples/advanced_config/README.md contains documentation entries for each of the listed options (unreleased, base, header, include_labels, breaking_prefix, since_tag, due_tag, exclude_labels, enhancement_labels, bug_labels, breaking_labels, date_format, compare_link) or that each entry states what the option does. The task lines referenced describe what should be demonstrated but do not constitute evidence that the README content exists or is complete.",
+      "checks": {
+        "atomic": false,
+        "scope_match": true,
+        "necessary": true,
+        "task_consistent": true,
+        "direct_support": false
+      },
+      "support": []
+    }
+  ]
+}
